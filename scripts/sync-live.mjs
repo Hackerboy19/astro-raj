@@ -120,12 +120,17 @@ function extractTestimonials(rsc) {
     const after = rsc.slice(idx, idx + 3000);
     const quotes = [...before.matchAll(/\["“","((?:[^"\\]|\\.)*)","”"\]/g)];
     const names = [...before.matchAll(/"children":"((?:[^"\\]|\\.)*)"\}\]/g)];
-    const meta = after.match(/"children":"((?:[^"\\]|\\.)*•(?:[^"\\]|\\.)*)"/);
     const date = after.match(/"children":"((?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4})"/);
+    // the "location • service" line may be one string or an array of fragments
+    const texts = [...after.slice(marker.length, 1800).matchAll(/"((?:[^"\\]|\\.){2,160})"/g)]
+      .map((m) => m[1])
+      .filter((s) => !/^(\$|children|className|title|ref|icon|span|div|p|null)$/.test(s) && !/[{}]|^\$|\b(?:text|flex|w-|h-|font|border|items|gap)-?/.test(s) && !/Verified Consultation/.test(s));
+    let metaLine = texts.find((s) => s.includes("•") && s.replace(/[•\s]/g, "").length > 3) || "";
+    if (!metaLine) { const i2 = texts.findIndex((s) => s.trim() === "•"); if (i2 > 0) metaLine = texts[i2 - 1] + " • " + (texts[i2 + 1] || ""); }
     const q = quotes.at(-1)?.[1];
     const n = names.at(-1)?.[1];
     if (q && n) {
-      const [location, service] = (meta?.[1] || "").split("•").map((s) => JSON.parse('"' + s.trim() + '"'));
+      const [location, service] = metaLine.split("•").map((s) => { try { return JSON.parse('"' + s.trim() + '"'); } catch { return s.trim(); } });
       out.push({ quote: JSON.parse('"' + q + '"'), name: JSON.parse('"' + n + '"'), location: location || "", service: service || "", date: date?.[1] || "", verified: true });
     }
     idx += marker.length;
