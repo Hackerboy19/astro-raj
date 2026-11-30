@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { inr, discountPct, cn } from "@/lib/format";
+import { inr, discountPct, cn, absoluteUrl } from "@/lib/format";
 
 export function SectionHeading({
   eyebrow, title, lead, align = "center", tone = "dark", className = "",
@@ -38,8 +38,13 @@ export function Price({ price, original, size = "md", tone = "dark" }: { price: 
 }
 
 export function Breadcrumbs({ items, tone = "dark" }: { items: { label: string; href?: string }[]; tone?: "dark" | "light" }) {
+  const jsonLd = {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.label, ...(it.href ? { item: absoluteUrl(it.href) } : {}) })),
+  };
   return (
     <nav aria-label="Breadcrumb" className="mb-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <ol className={cn("flex flex-wrap items-center gap-1.5 text-xs", tone === "dark" ? "text-lavender/80" : "text-ink/60")}>
         {items.map((it, i) => (
           <li key={i} className="flex items-center gap-1.5">

@@ -63,7 +63,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <section className="bg-midnight py-20">
         <div className="container-x grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="space-y-10">
-            <div data-reveal><h2 className="display-md">About this sacred article</h2><p className="mt-4 leading-relaxed text-lavender">{p.description}</p></div>
+            <div data-reveal><h2 className="display-md">About this sacred article</h2><p className="mt-4 whitespace-pre-line leading-relaxed text-lavender">{p.description}</p></div>
             {!!p.spiritualBenefits?.length && (
               <div data-reveal>
                 <h2 className="display-md">Spiritual benefits</h2>

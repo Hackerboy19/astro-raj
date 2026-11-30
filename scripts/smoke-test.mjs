@@ -78,7 +78,10 @@ try {
   }
 
   // 3. offline consultation request
-  const off = await j("POST", "/api/bookings", { ...booking, mode: "offline", callType: undefined, duration: undefined, urgency: undefined, slotDate: addDays(istToday, 5), slotTime: "11:00" });
+  const offDate = addDays(istToday, 3 + Math.floor(Math.random() * 25));
+  const offSlots = await j("GET", `/api/slots?date=${offDate}&urgency=offline`);
+  const offTime = offSlots.data.slots[Math.floor(Math.random() * offSlots.data.slots.length)];
+  const off = await j("POST", "/api/bookings", { ...booking, mode: "offline", callType: undefined, duration: undefined, urgency: undefined, slotDate: offDate, slotTime: offTime });
   ok("offline consultation request saved without payment", off.status === 200 && off.data.payment === null, off.data?.error);
 
   // 4. service booking (pooja)

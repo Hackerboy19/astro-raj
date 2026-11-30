@@ -63,7 +63,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               </div>
             </aside>
             <div className="space-y-12 pt-4">
-              <div data-reveal><h2 className="display-md">About the course</h2><p className="mt-4 leading-relaxed text-lavender">{c.fullDescription}</p></div>
+              <div data-reveal><h2 className="display-md">About the course</h2><p className="mt-4 whitespace-pre-line leading-relaxed text-lavender">{c.fullDescription}</p></div>
               <div data-reveal>
                 <h2 className="display-md">What you will learn</h2>
                 <ul className="mt-5 grid gap-3 sm:grid-cols-2">{c.learningOutcomes.map((o) => <li key={o} className="flex gap-3 text-sm text-lavender"><Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" />{o}</li>)}</ul>
