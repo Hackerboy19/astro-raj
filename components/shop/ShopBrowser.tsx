@@ -60,6 +60,7 @@ export default function ShopBrowser({ products, categories }: { products: Produc
         <label className="mt-3 inline-flex items-center gap-2 text-xs text-lavender"><input type="checkbox" checked={inStockOnly} onChange={(e) => setInStockOnly(e.target.checked)} className="accent-[#d8b978]" />In stock only</label>
       </div>
 
+      <h2 className="sr-only">Products</h2>
       <p className="mb-5 text-sm text-lavender" aria-live="polite">{list.length} item{list.length === 1 ? "" : "s"}</p>
       {list.length === 0 ? (
         <div className="card-cosmic p-10 text-center text-lavender">No products match your search. Try another term or category.</div>

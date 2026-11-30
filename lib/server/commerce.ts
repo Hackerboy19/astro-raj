@@ -69,3 +69,13 @@ export async function applyCoupon(code: string | undefined, lines: PricedLine[],
 }
 
 export const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/** Storefront view of the catalogue with admin price/stock overrides applied (ISR-refreshed). */
+export async function applyOverrides<T extends { slug: string; price: number; inStock: boolean }>(list: T[]): Promise<T[]> {
+  const o = await productOverrides();
+  if (!o.size) return list;
+  return list.map((p) => {
+    const x = o.get(p.slug);
+    return x ? { ...p, price: x.price != null ? Number(x.price) : p.price, inStock: x.in_stock ?? p.inStock } : p;
+  });
+}

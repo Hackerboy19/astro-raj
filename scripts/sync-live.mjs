@@ -38,6 +38,38 @@ function rscText(html) {
   }
   return out.join("");
 }
+/**
+ * Long strings in the RSC stream are emitted as text rows  `<id>:T<hexByteLength>,<text>`  and referenced as "$<id>".
+ * Build an id → text map so those references can be resolved.
+ */
+function rscTextRows(rsc) {
+  const rows = new Map();
+  const re = /([0-9a-f]{1,6}):T([0-9a-f]+),/g;
+  let m, lastEnd = -1;
+  while ((m = re.exec(rsc))) {
+    const prev = rsc[m.index - 1];
+    // a row starts at the beginning, after a newline / closing bracket, or exactly where the previous text row ended
+    if (!(m.index === 0 || prev === "\n" || prev === "]" || prev === "}" || m.index === lastEnd)) continue;
+    const len = parseInt(m[2], 16);
+    const start = m.index + m[0].length;
+    const text = Buffer.from(rsc.slice(start, start + len + 16), "utf8").subarray(0, len).toString("utf8");
+    rows.set(m[1], text);
+    lastEnd = start + text.length;
+    re.lastIndex = lastEnd; // never match inside the text body
+  }
+  return rows;
+}
+function resolveRefs(value, rows) {
+  if (typeof value === "string") {
+    const r = /^\$([0-9a-f]+)$/.exec(value);
+    return r && rows.has(r[1]) ? rows.get(r[1]) : value;
+  }
+  if (Array.isArray(value)) return value.map((v) => resolveRefs(v, rows));
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, resolveRefs(v, rows)]));
+  return value;
+}
+const unresolved = (o) => JSON.stringify(o).match(/"\$[0-9a-f]+"/g)?.length ?? 0;
+
 function balanced(t, idx) {
   let d = 0, s = null, esc = false, j = idx;
   for (; j < t.length; j++) {
@@ -157,9 +189,11 @@ async function main() {
   try { await fs.writeFile(path.join(OUT, "robots.txt"), await getText("/robots.txt")); } catch { /* optional */ }
 
   // products, courses, faqs from RSC payloads
-  const shopObjs = jsonObjects(rscText(html["/shop"] || ""));
+  const shopRsc = rscText(html["/shop"] || "");
+  const shopObjs = resolveRefs(jsonObjects(shopRsc), rscTextRows(shopRsc));
   let products = byKey(shopObjs.filter((o) => o.slug && o.price !== undefined), "slug");
-  const courses = byKey(jsonObjects(rscText(html["/courses"] || "")).filter((o) => o.slug && o.curriculum), "slug");
+  const coursesRsc = rscText(html["/courses"] || "");
+  const courses = byKey(resolveRefs(jsonObjects(coursesRsc), rscTextRows(coursesRsc)).filter((o) => o.slug && o.curriculum), "slug");
   const homeRsc = rscText(html["/"] || "");
   const faqs = byKey(jsonObjects(homeRsc).filter((o) => o.question && o.answer), "id");
   const testimonials = extractTestimonials(homeRsc);
@@ -170,10 +204,24 @@ async function main() {
     const slug = u.split("/")[2];
     if (shopSlugs.has(slug)) continue;
     try {
-      const found = jsonObjects(rscText(await getText(u))).find((o) => o.slug === slug && o.price !== undefined);
+      const pr = rscText(await getText(u));
+      const found = resolveRefs(jsonObjects(pr), rscTextRows(pr)).find((o) => o.slug === slug && o.price !== undefined);
       if (found) products.push(found); else report.warnings.push("product not found " + slug);
     } catch (e) { report.warnings.push("product page " + e.message); }
   }
+
+  // Any reference still unresolved (string emitted on another page) → read the item's own page.
+  for (const [list, base] of [[products, "/shop/"], [courses, "/courses/"]]) {
+    for (let i = 0; i < list.length; i++) {
+      if (!unresolved(list[i])) continue;
+      try {
+        const pr = rscText(await getText(base + list[i].slug));
+        const own = resolveRefs(jsonObjects(pr), rscTextRows(pr)).find((o) => o.slug === list[i].slug);
+        if (own && unresolved(own) < unresolved(list[i])) list[i] = own;
+      } catch (e) { report.warnings.push("detail page " + e.message); }
+    }
+  }
+  report.unresolvedReferences = [...products, ...courses].reduce((a, o) => a + unresolved(o), 0);
 
   // JS bundles -> pricing matrix, nav, settings, services, categories, packages
   const chunkUrls = new Set();
@@ -226,6 +274,12 @@ async function main() {
     "pages.json": pages,
     "other-exports.json": Object.fromEntries(Object.entries(ns).filter(([k]) => !["SITE_SETTINGS", "NAV_LINKS", "CONSULTATION_PRICING_MATRIX"].includes(k))),
   };
+  // Safety guard: never overwrite good data with an empty/partial import (e.g. after the domain points at the new site).
+  const minimums = { "products.json": 50, "services.json": 10, "courses.json": 3, "consultation-pricing.json": 4 };
+  for (const [f, min] of Object.entries(minimums)) {
+    const n = Array.isArray(files[f]) ? files[f].length : 0;
+    if (n < min && process.env.FORCE_SYNC !== "1") throw new Error(`Refusing to write: ${f} has ${n} records (< ${min}). Is LIVE_ORIGIN still the old site? Set FORCE_SYNC=1 to override.`);
+  }
   for (const [f, v] of Object.entries(files)) {
     await fs.writeFile(path.join(OUT, f), JSON.stringify(v, null, 2));
     report.counts[f] = Array.isArray(v) ? v.length : v ? Object.keys(v).length : 0;

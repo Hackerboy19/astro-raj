@@ -8,6 +8,9 @@ import ProductBuyBox from "@/components/shop/ProductBuyBox";
 import { ProductCard } from "@/components/cards/Cards";
 import { getProduct, products, whatsappLink } from "@/lib/content";
 import { absoluteUrl } from "@/lib/format";
+import { applyOverrides } from "@/lib/server/commerce";
+
+export const revalidate = 300;
 
 export const dynamicParams = false;
 export const generateStaticParams = () => products.map((p) => ({ slug: p.slug }));
@@ -19,8 +22,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
-  const p = getProduct((await params).slug);
-  if (!p) notFound();
+  const base = getProduct((await params).slug);
+  if (!base) notFound();
+  const [p] = await applyOverrides([base]);
   const related = products.filter((x) => x.category === p.category && x.slug !== p.slug && x.inStock).slice(0, 4);
   const jsonLd = {
     "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.shortDescription, sku: p.sku, image: p.images.map((i) => absoluteUrl(i)),

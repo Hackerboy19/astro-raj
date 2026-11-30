@@ -63,12 +63,18 @@ export async function POST(req: Request) {
     ];
 
     if (v.mode === "online" && razorpayEnabled()) {
-      const order = await createRazorpayOrder(amount, id, { entity: "consultation", id, service: service.slug });
-      if (sql) {
-        await sql`update consultation_bookings set razorpay_order_id = ${order.id} where id = ${id}`;
-        await recordPaymentIntent("consultation", id, order.id, amount);
+      try {
+        const order = await createRazorpayOrder(amount, id, { entity: "consultation", id, service: service.slug });
+        if (sql) {
+          await sql`update consultation_bookings set razorpay_order_id = ${order.id} where id = ${id}`;
+          await recordPaymentIntent("consultation", id, order.id, amount);
+        }
+        return NextResponse.json({ id, amount, payment: { provider: "razorpay", keyId: publicKeyId(), orderId: order.id, amount: order.amount, currency: order.currency } });
+      } catch (e) {
+        // Gateway unreachable: keep the booking as a request so the customer is never lost.
+        console.error("razorpay order failed", id, (e as Error).message);
+        if (sql) await sql`update consultation_bookings set status = 'request', admin_notes = 'Payment gateway unavailable at booking time — send payment link' where id = ${id}`;
       }
-      return NextResponse.json({ id, amount, payment: { provider: "razorpay", keyId: publicKeyId(), orderId: order.id, amount: order.amount, currency: order.currency } });
     }
 
     // Offline request, or online payment gateway not configured yet: save + notify, team confirms on WhatsApp.

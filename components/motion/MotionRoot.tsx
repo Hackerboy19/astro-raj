@@ -16,7 +16,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
-const fmt = new Intl.NumberFormat("en-IN");
+const fmt = new Intl.NumberFormat("en-US");
 
 export default function MotionRoot() {
   const pathname = usePathname();

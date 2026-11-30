@@ -13,7 +13,7 @@ export default function ProductGallery({ images, name }: { images: string[]; nam
         onPointerMove={(e) => { if (e.pointerType !== "mouse") return; const r = e.currentTarget.getBoundingClientRect(); setZoom({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 }); }}
         onPointerLeave={() => setZoom(null)}
       >
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div key={i} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }} className="absolute inset-0">
             <Image src={images[i]} alt={`${name} — photo ${i + 1} of ${images.length}`} fill priority={i === 0} sizes="(min-width:1024px) 50vw, 100vw"
               className="object-cover transition-transform duration-300" style={zoom ? { transform: "scale(1.8)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : undefined} />

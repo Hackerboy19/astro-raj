@@ -11,7 +11,7 @@ export function db(): Sql | null {
   if (!g.__astroSql) {
     g.__astroSql = postgres(url, {
       ssl: url.includes("localhost") || url.includes("127.0.0.1") ? false : "require",
-      max: 5, idle_timeout: 20, connect_timeout: 10, prepare: false,
+      max: 5, idle_timeout: 20, connect_timeout: 10, prepare: false, onnotice: () => {},
     });
   }
   return g.__astroSql;

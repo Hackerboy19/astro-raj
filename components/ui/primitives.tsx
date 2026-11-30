@@ -29,7 +29,7 @@ export function Price({ price, original, size = "md", tone = "dark" }: { price: 
         size === "lg" ? "text-4xl" : size === "md" ? "text-2xl" : "text-xl")}>{inr(price)}</span>
       {off > 0 && original && (
         <>
-          <s className={cn("text-sm", tone === "dark" ? "text-lavender/60" : "text-ink/45")}>{inr(original)}</s>
+          <s className={cn("text-sm", tone === "dark" ? "text-lavender/85" : "text-ink/60")}>{inr(original)}</s>
           <span className="text-xs font-semibold text-success">{off}% off</span>
         </>
       )}
@@ -59,7 +59,7 @@ export function PageHero({
     <section className="relative overflow-hidden bg-cosmic-radial pt-32 pb-16 sm:pt-40 sm:pb-24">
       {image && (
         <div className="absolute inset-0 -z-0 opacity-25">
-          <Image src={image} alt="" fill priority sizes="100vw" className="object-cover" data-parallax="0.12" />
+          <Image src={image} alt="" fill priority quality={45} sizes="100vw" className="object-cover" data-parallax="0.12" />
           <div className="absolute inset-0 bg-gradient-to-b from-midnight/70 via-midnight/80 to-midnight" />
         </div>
       )}

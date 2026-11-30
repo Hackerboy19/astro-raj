@@ -12,11 +12,14 @@ import { SectionHeading, GoldDivider } from "@/components/ui/primitives";
 import { CourseCard, ProductCard, TestimonialCard } from "@/components/cards/Cards";
 import { CATEGORY_PAGES, STATS, consultationPackages, courses, faqs, products, site, testimonials, whatsappLink } from "@/lib/content";
 import { inr } from "@/lib/format";
+import { applyOverrides } from "@/lib/server/commerce";
+
+export const revalidate = 300;
 
 const CATEGORY_ICONS = { astrology: Sparkles, vastu: HomeIcon, puja: Flame, "mantra-diksha": ScrollText, ayurveda: HeartPulse, gemstones: Gem } as const;
 
-export default function HomePage() {
-  const gemstones = products.filter((p) => p.category === "gemstones" && p.inStock).sort((a, b) => Number(!!b.featured) - Number(!!a.featured)).slice(0, 4);
+export default async function HomePage() {
+  const gemstones = (await applyOverrides(products)).filter((p) => p.category === "gemstones" && p.inStock).sort((a, b) => Number(!!b.featured) - Number(!!a.featured)).slice(0, 4);
   const featuredCourses = courses.filter((c) => c.featured).slice(0, 3);
   const academy = featuredCourses.length >= 3 ? featuredCourses : courses.slice(0, 3);
 
@@ -25,27 +28,27 @@ export default function HomePage() {
       {/* 1 — Cinematic hero */}
       <section className="relative isolate overflow-hidden bg-cosmic-radial noise pt-28 sm:pt-36 lg:min-h-[100svh]">
         <Starfield />
-        <SacredGeometry spin="rev" className="pointer-events-none absolute -left-48 top-1/3 -z-10 h-[620px] w-[620px] text-purple/50" />
+        <SacredGeometry spin="rev" className="pointer-events-none absolute -left-48 top-[18rem] -z-10 h-[620px] w-[620px] text-purple/50" />
         <div className="container-x grid items-center gap-10 pb-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6 lg:pb-0">
           <div className="relative z-10 py-6 lg:py-16">
-            <p className="chip mb-6"><span className="h-1.5 w-1.5 rounded-full bg-gold" />Authentic Vedic Astrology & Shri Vidya Parampara</p>
+            <p className="chip mb-6 rise-in"><span className="h-1.5 w-1.5 rounded-full bg-gold" />Authentic Vedic Astrology & Shri Vidya Parampara</p>
             <SplitHeadline className="display-xl">
               Find Clarity in Your Career, Relationships & Life Through <em className="gold-text italic">Vedic Astrology</em>
             </SplitHeadline>
-            <p className="lead mt-6 max-w-xl" data-reveal>
+            <p className="lead mt-6 max-w-xl rise-in" style={{ animationDelay: "0.55s" }}>
               Personalized Vedic Astrology, Kundli Analysis, Sacred Pujas & Spiritual Guidance by <strong className="font-semibold text-ivory">Astrologer Rajat Thakur</strong>. Compassionate, non-fear-based insights from the banks of holy Maa Ganga in Rishikesh.
             </p>
-            <ul className="mt-7 flex flex-wrap gap-2.5" data-reveal>
+            <ul className="mt-7 flex flex-wrap gap-2.5 rise-in" style={{ animationDelay: "0.7s" }}>
               {[[Video, "Audio & Video Call"], [ShieldCheck, "100% Confidential"], [Check, "No Fear Predictions"]].map(([Icon, label]) => {
                 const I = Icon as typeof Video;
                 return <li key={label as string} className="chip"><I className="h-3.5 w-3.5" />{label as string}</li>;
               })}
             </ul>
-            <div className="mt-9 flex flex-wrap items-center gap-4" data-reveal>
+            <div className="mt-9 flex flex-wrap items-center gap-4 rise-in" style={{ animationDelay: "0.85s" }}>
               <MagneticButton href="/book-consultation">Book a Consultation <ArrowRight className="h-4 w-4" /></MagneticButton>
               <MagneticButton href="/services" variant="ghost">Explore Services</MagneticButton>
             </div>
-            <p className="mt-7 flex flex-wrap items-center gap-2 text-sm text-lavender" data-reveal>
+            <p className="mt-7 flex flex-wrap items-center gap-2 text-sm text-lavender rise-in" style={{ animationDelay: "1s" }}>
               Have an urgent question?
               <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-gold hover:underline">
                 <MessageCircle className="h-4 w-4" />Chat on WhatsApp ({site.phone})
@@ -62,7 +65,7 @@ export default function HomePage() {
           {STATS.map((s) => (
             <div key={s.label} data-reveal className="px-4 py-8 text-center sm:py-10">
               <p className="font-[family-name:var(--font-display)] text-4xl text-gold-bright sm:text-5xl">
-                <span data-count={s.value} data-suffix={s.suffix}>{s.value.toLocaleString("en-IN")}{s.suffix}</span>
+                <span data-count={s.value} data-suffix={s.suffix}>{s.value.toLocaleString("en-US")}{s.suffix}</span>
               </p>
               <p className="mt-2 text-sm font-semibold text-ivory">{s.label}</p>
               <p className="mt-1 text-xs text-lavender">{s.sub}</p>
@@ -199,9 +202,9 @@ export default function HomePage() {
       <section className="relative bg-ivory-2 py-24 text-ink sm:py-32">
         <div className="container-x">
           <SectionHeading tone="light" eyebrow="Client Experiences" title="Real stories, real transformations" lead="Feedback from individuals, families, and professionals across India and abroad who sought clarity from Astrologer Rajat Thakur." />
-          <div className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {testimonials.map((t, i) => (
-              <div key={t.name} data-reveal className={i === 0 ? "lg:row-span-2" : ""}><TestimonialCard t={t} /></div>
+          <div className="mt-16 gap-5 md:columns-2 lg:columns-3">
+            {testimonials.map((t) => (
+              <div key={t.name} data-reveal className="mb-5 break-inside-avoid"><TestimonialCard t={t} /></div>
             ))}
           </div>
         </div>

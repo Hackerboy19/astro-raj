@@ -61,7 +61,7 @@ export default function PlaceSearch({ value, onChange, required, id: idProp }: {
             <li key={`${p.latitude},${p.longitude}`} role="option" aria-selected={i === active}
               onMouseDown={(e) => { e.preventDefault(); pick(p); }} onMouseEnter={() => setActive(i)}
               className={`cursor-pointer rounded-lg px-3 py-2.5 text-sm ${i === active ? "bg-gold/15 text-ivory" : "text-lavender"}`}>
-              {p.label}<span className="ml-2 text-[11px] text-lavender/60">{p.latitude.toFixed(2)}, {p.longitude.toFixed(2)} · {p.timezone}</span>
+              {p.label}<span className="ml-2 text-[11px] text-lavender/85">{p.latitude.toFixed(2)}, {p.longitude.toFixed(2)} · {p.timezone}</span>
             </li>
           ))}
         </ul>

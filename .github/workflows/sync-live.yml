@@ -1,12 +1,13 @@
 name: Sync content from live astroraj.org
 
+# Manual only. Imports content from the PREVIOUS site; the script refuses to overwrite data with a partial import.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/sync-live.mjs
-      - .github/workflows/sync-live.yml
+    inputs:
+      origin:
+        description: "Origin to import from (the old site)"
+        default: "https://astroraj.org"
+        required: true
 
 permissions:
   contents: write
@@ -28,13 +29,14 @@ jobs:
         run: npm i --no-save --no-package-lock --no-audit --no-fund node-html-parser@6
       - name: Pull live content and images
         run: node scripts/sync-live.mjs
+        env:
+          LIVE_ORIGIN: ${{ inputs.origin }}
       - name: Commit results
         if: always()
         run: |
           git config user.name "astroraj-sync-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/live public/images public/*.png public/*.ico public/*.svg 2>/dev/null || true
-          git add data/live public 2>/dev/null || true
+          git add data/live public/images 2>/dev/null || true
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "chore: sync content & images from live astroraj.org"
           git pull --rebase origin main || true

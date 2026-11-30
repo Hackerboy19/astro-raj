@@ -56,10 +56,17 @@ export async function POST(req: Request) {
       return NextResponse.json({ id, ...quote, payment: null, status });
     }
 
-    const rzp = await createRazorpayOrder(total, id, { entity: "order", id });
-    await sql`update orders set razorpay_order_id = ${rzp.id} where id = ${id}`;
-    await recordPaymentIntent("order", id, rzp.id, total);
-    return NextResponse.json({ id, ...quote, status, payment: { provider: "razorpay", keyId: publicKeyId(), orderId: rzp.id, amount: rzp.amount, currency: rzp.currency } });
+    try {
+      const rzp = await createRazorpayOrder(total, id, { entity: "order", id });
+      await sql`update orders set razorpay_order_id = ${rzp.id} where id = ${id}`;
+      await recordPaymentIntent("order", id, rzp.id, total);
+      return NextResponse.json({ id, ...quote, status, payment: { provider: "razorpay", keyId: publicKeyId(), orderId: rzp.id, amount: rzp.amount, currency: rzp.currency } });
+    } catch (e) {
+      console.error("razorpay order failed", id, (e as Error).message);
+      await sql`update orders set admin_notes = concat_ws(E'\n', admin_notes, 'Payment gateway unavailable at checkout — send payment link') where id = ${id}`;
+      await notify("order", { id, email: o.email, name: o.name, title: "Order received", rows: [["Items", lines.map((l) => `${l.name} × ${l.qty}`).join(", ")], ["Total", inr(total)]], customerFooter: "Our team will share a secure payment link shortly." });
+      return NextResponse.json({ id, ...quote, payment: null, status });
+    }
   } catch (e) {
     console.error("order failed", id, (e as Error).message);
     return NextResponse.json({ error: "We could not place your order. Please try again." }, { status: 500 });

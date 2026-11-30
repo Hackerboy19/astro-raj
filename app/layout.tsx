@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
+import { cinzel, cormorant, manrope } from "./fonts";
 import { CartProvider } from "@/lib/cart";
 import MotionRoot from "@/components/motion/MotionRoot";
 import { site } from "@/lib/content";
@@ -46,7 +47,7 @@ const orgJsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const ga = process.env.NEXT_PUBLIC_GA_ID || site.gaMeasurementId;
   return (
-    <html lang="en-IN" suppressHydrationWarning>
+    <html lang="en-IN" suppressHydrationWarning className={`${cormorant.variable} ${manrope.variable} ${cinzel.variable}`}>
       <head>
         {/* Hide reveal targets before first paint only when JS runs; fail-safe un-hides after 3s */}
         <script

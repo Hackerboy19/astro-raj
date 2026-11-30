@@ -53,7 +53,7 @@ export default function AboutPage() {
             <div data-reveal className="grid grid-cols-2 gap-3 pt-4 sm:grid-cols-4">
               {STATS.map((s) => (
                 <div key={s.label} className="rounded-2xl border border-gold-deep/25 bg-white/60 p-4 text-center">
-                  <p className="font-[family-name:var(--font-display)] text-3xl text-gold-deep"><span data-count={s.value} data-suffix={s.suffix}>{s.value.toLocaleString("en-IN")}{s.suffix}</span></p>
+                  <p className="font-[family-name:var(--font-display)] text-3xl text-gold-deep"><span data-count={s.value} data-suffix={s.suffix}>{s.value.toLocaleString("en-US")}{s.suffix}</span></p>
                   <p className="mt-1 text-[11px] leading-tight text-ink/70">{s.label}</p>
                 </div>
               ))}

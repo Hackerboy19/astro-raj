@@ -23,7 +23,7 @@ export default function Starfield({ density = 0.00018, className = "" }: { densi
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const mobile = w < 768;
-      const n = Math.min(Math.round(w * h * density * (mobile ? 0.6 : 1)), 420);
+      const n = Math.min(Math.round(w * h * density * (mobile ? 0.5 : 1)), mobile ? 140 : 420);
       stars = Array.from({ length: n }, () => ({
         x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.15 + 0.2,
         a: Math.random() * 0.7 + 0.2, s: Math.random() * 0.04 + 0.01, tw: Math.random() * Math.PI * 2, gold: Math.random() < 0.18,
@@ -44,9 +44,10 @@ export default function Starfield({ density = 0.00018, className = "" }: { densi
 
     const loop = (t: number) => { draw(t); if (visible && !reduce) raf = requestAnimationFrame(loop); };
 
-    build();
-    draw(0);
-    if (!reduce) raf = requestAnimationFrame(loop);
+    // Start after the browser is idle so the canvas never competes with first paint / hydration.
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    const startId = ric ? ric(() => { build(); draw(0); if (!reduce) raf = requestAnimationFrame(loop); }, { timeout: 1500 })
+      : window.setTimeout(() => { build(); draw(0); if (!reduce) raf = requestAnimationFrame(loop); }, 300);
 
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting && document.visibilityState === "visible";
@@ -59,7 +60,11 @@ export default function Starfield({ density = 0.00018, className = "" }: { densi
     const ro = new ResizeObserver(() => { build(); draw(0); });
     ro.observe(canvas);
 
-    return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); document.removeEventListener("visibilitychange", onVis); };
+    return () => {
+      const cic = (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
+      if (cic) cic(startId); else window.clearTimeout(startId);
+      cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); document.removeEventListener("visibilitychange", onVis);
+    };
   }, [density]);
 
   return <canvas ref={ref} aria-hidden className={"pointer-events-none absolute inset-0 h-full w-full " + className} />;

@@ -8,10 +8,12 @@ const KEY_SECRET = () => process.env.RAZORPAY_KEY_SECRET ?? "";
 export const razorpayEnabled = () => Boolean(KEY_ID() && KEY_SECRET());
 export const publicKeyId = () => KEY_ID();
 
+/** Overridable for automated tests against a mock gateway; always https://api.razorpay.com in production. */
+const API = () => (process.env.NODE_ENV !== "production" || process.env.RAZORPAY_API_BASE_ALLOW === "1" ? process.env.RAZORPAY_API_BASE : undefined) ?? "https://api.razorpay.com";
 const auth = () => "Basic " + Buffer.from(`${KEY_ID()}:${KEY_SECRET()}`).toString("base64");
 
 export async function createRazorpayOrder(amountInr: number, receipt: string, notes: Record<string, string>) {
-  const r = await fetch("https://api.razorpay.com/v1/orders", {
+  const r = await fetch(`${API()}/v1/orders`, {
     method: "POST",
     headers: { Authorization: auth(), "Content-Type": "application/json" },
     body: JSON.stringify({ amount: Math.round(amountInr * 100), currency: "INR", receipt: receipt.slice(0, 40), notes }),
@@ -37,13 +39,13 @@ export function verifyWebhookSignature(rawBody: string, signature: string) {
 }
 
 export async function fetchPayment(paymentId: string) {
-  const r = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}`, { headers: { Authorization: auth() }, cache: "no-store" });
+  const r = await fetch(`${API()}/v1/payments/${encodeURIComponent(paymentId)}`, { headers: { Authorization: auth() }, cache: "no-store" });
   if (!r.ok) throw new Error("Could not fetch payment");
   return (await r.json()) as { id: string; order_id: string; amount: number; status: string; method: string };
 }
 
 export async function refundPayment(paymentId: string, amountInr?: number) {
-  const r = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}/refund`, {
+  const r = await fetch(`${API()}/v1/payments/${encodeURIComponent(paymentId)}/refund`, {
     method: "POST",
     headers: { Authorization: auth(), "Content-Type": "application/json" },
     body: JSON.stringify(amountInr ? { amount: Math.round(amountInr * 100) } : {}),

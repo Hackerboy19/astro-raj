@@ -4,6 +4,9 @@ import { BadgeCheck, Flame, PackageCheck, ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/ui/primitives";
 import ShopBrowser from "@/components/shop/ShopBrowser";
 import { SHOP_CATEGORIES, products } from "@/lib/content";
+import { applyOverrides } from "@/lib/server/commerce";
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Sacred Shop — Certified Gemstones, Rudraksha, Yantras & Malas",
@@ -11,7 +14,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/shop" },
 };
 
-export default function ShopPage() {
+export default async function ShopPage() {
+  const live = await applyOverrides(products);
   return (
     <>
       <PageHero crumbs={[{ label: "Home", href: "/" }, { label: "Shop" }]} eyebrow="Consecrated Store"
@@ -27,7 +31,7 @@ export default function ShopPage() {
       </PageHero>
       <section className="bg-midnight pb-24 pt-6">
         <div className="container-x">
-          <Suspense fallback={<div className="h-96" />}><ShopBrowser products={products} categories={SHOP_CATEGORIES} /></Suspense>
+          <Suspense fallback={<div className="h-96" />}><ShopBrowser products={live} categories={SHOP_CATEGORIES} /></Suspense>
         </div>
       </section>
     </>

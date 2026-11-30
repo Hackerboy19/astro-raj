@@ -47,6 +47,8 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
   const [done, setDone] = useState<{ id: string; paid: boolean; amount: number } | null>(null);
   const [pendingPay, setPendingPay] = useState<{ id: string; payment: { keyId: string; orderId: string; amount: number; currency: string } } | null>(null);
   const userTz = typeof window !== "undefined" ? Intl.DateTimeFormat().resolvedOptions().timeZone : "Asia/Kolkata";
+  // IST has no DST, so a fixed −330 min offset identifies Indian visitors regardless of tz alias (Asia/Calcutta vs Asia/Kolkata).
+  const istUser = typeof window === "undefined" || new Date().getTimezoneOffset() === -330;
 
   // Birth details saved from the Kundli tool (stays on this device)
   useEffect(() => {
@@ -127,7 +129,7 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
     } finally { setBusy(false); }
   }
 
-  if (done) return <Confirmation done={done} service={service.title} mode={mode} slotDate={slotDate} slotTime={slotTime} userTz={userTz} whatsapp={whatsapp} name={name} />;
+  if (done) return <Confirmation done={done} service={service.title} mode={mode} slotDate={slotDate} slotTime={slotTime} userTz={userTz} istUser={istUser} whatsapp={whatsapp} name={name} />;
 
   return (
     <div id="booking-top" className="grid gap-8 lg:grid-cols-[1fr_340px]">
@@ -137,7 +139,7 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
           {steps.map((s, i) => (
             <li key={s} className="flex-1">
               <div className={`h-1 transition-colors duration-500 ${i <= idx ? "bg-gold" : "bg-gold/10"}`} />
-              <p className={`hidden px-2 py-3 text-center text-[11px] uppercase tracking-[0.14em] sm:block ${i === idx ? "text-gold" : i < idx ? "text-ivory/80" : "text-lavender/50"}`} aria-current={i === idx ? "step" : undefined}>{STEP_LABELS[s]}</p>
+              <p className={`hidden px-2 py-3 text-center text-[11px] uppercase tracking-[0.14em] sm:block ${i === idx ? "text-gold" : i < idx ? "text-ivory/80" : "text-lavender/75"}`} aria-current={i === idx ? "step" : undefined}>{STEP_LABELS[s]}</p>
             </li>
           ))}
         </ol>
@@ -241,7 +243,7 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
                     </div>
                   </Field>
                   {slotDate && (
-                    <Field error={errors.slotTime} id="slotTime" label="Time (IST)" hint={userTz !== "Asia/Kolkata" && slotTime ? `That is ${localTimeLabel(slotDate, slotTime, userTz)} your time (${userTz}).` : undefined}>
+                    <Field error={errors.slotTime} id="slotTime" label="Time (IST)" hint={!istUser && slotTime ? `That is ${localTimeLabel(slotDate, slotTime, userTz)} your time (${userTz}).` : undefined}>
                       {slots === null ? <p className="flex items-center gap-2 text-sm text-lavender"><Loader2 className="h-4 w-4 animate-spin" />Checking availability…</p>
                         : slots.length === 0 ? <p className="text-sm text-lavender">No slots left on this date — please choose another day.</p>
                         : (
@@ -302,7 +304,7 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
                     {[
                       ["Service", service.title],
                       ["Format", mode === "offline" ? "In-person / on-site" : `${callType === "audio" ? "Audio call" : "HD video call"} · ${duration} minutes · ${urgency === "urgent" ? "Urgent (within 24 hours)" : "Normal (7–15 days)"}`],
-                      ["Preferred slot", `${new Date(slotDate + "T12:00:00+05:30").toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })} · ${slotTime} IST${userTz !== "Asia/Kolkata" ? ` (${localTimeLabel(slotDate, slotTime, userTz)} your time)` : ""}`],
+                      ["Preferred slot", `${new Date(slotDate + "T12:00:00+05:30").toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })} · ${slotTime} IST${!istUser ? ` (${localTimeLabel(slotDate, slotTime, userTz)} your time)` : ""}`],
                       ["Birth details", `${birthDate} · ${unsure ? "time uncertain" : birthTime} · ${place?.label ?? ""}`],
                       ["Contact", `${name} · ${email} · ${phoneNo}`],
                     ].map(([k, v]) => (
@@ -343,7 +345,7 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
               <p className="mt-2 text-sm text-lavender">{callType === "audio" ? "Audio" : "Video"} · {duration} min · {urgency}</p>
               <div className="mt-5 flex items-baseline gap-2">
                 <span className="font-[family-name:var(--font-display)] text-4xl text-gold-bright">{inr(tier.price)}</span>
-                {tier.originalPrice > tier.price && <s className="text-sm text-lavender/60">{inr(tier.originalPrice)}</s>}
+                {tier.originalPrice > tier.price && <s className="text-sm text-lavender/85">{inr(tier.originalPrice)}</s>}
                 {discountPct(tier.price, tier.originalPrice) > 0 && <span className="text-xs text-success">{discountPct(tier.price, tier.originalPrice)}% off</span>}
               </div>
               <p className="mt-1 text-xs text-lavender">{tier.turnaroundDays}</p>
@@ -372,7 +374,7 @@ function Field({ id, label, children, hint, error }: { id: string; label: string
   );
 }
 
-function Confirmation({ done, service, mode, slotDate, slotTime, userTz, whatsapp, name }: { done: { id: string; paid: boolean; amount: number }; service: string; mode: string; slotDate: string; slotTime: string; userTz: string; whatsapp: string; name: string }) {
+function Confirmation({ done, service, mode, slotDate, slotTime, userTz, istUser, whatsapp, name }: { done: { id: string; paid: boolean; amount: number }; service: string; mode: string; slotDate: string; slotTime: string; userTz: string; istUser: boolean; whatsapp: string; name: string }) {
   const wa = `${whatsapp.split("?")[0]}?text=${encodeURIComponent(`Hari Om Guruji! My booking ID is ${done.id} (${service}, ${slotDate} ${slotTime} IST).`)}`;
   return (
     <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -382,7 +384,7 @@ function Confirmation({ done, service, mode, slotDate, slotTime, userTz, whatsap
       <p className="eyebrow mt-8">{done.paid ? "Payment received" : "Request received"}</p>
       <h2 className="display-md mt-3">Hari Om, {name.split(" ")[0]}. {done.paid ? "Your consultation is confirmed." : "We have your booking request."}</h2>
       <p className="mt-4 text-lavender">Booking ID <strong className="text-gold-bright">{done.id}</strong> · {service}</p>
-      <p className="mt-1 text-lavender">{slotDate} · {slotTime} IST{userTz !== "Asia/Kolkata" ? ` (${localTimeLabel(slotDate, slotTime, userTz)} your time)` : ""}</p>
+      <p className="mt-1 text-lavender">{slotDate} · {slotTime} IST{!istUser ? ` (${localTimeLabel(slotDate, slotTime, userTz)} your time)` : ""}</p>
       {done.paid && <p className="mt-1 text-lavender">Amount paid: {inr(done.amount)}</p>}
       <p className="mx-auto mt-6 max-w-lg text-sm text-lavender">
         {done.paid

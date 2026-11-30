@@ -93,7 +93,7 @@ function ServiceDetail({ s }: { s: Service }) {
               ) : <a href="#book" className="btn-gold">Request Booking <ArrowRight className="h-4 w-4" /></a>}
             </div>
           </div>
-          <div data-reveal="scale" className="frame-gold relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-gold/20">
+          <div className="frame-gold rise-in relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-gold/20" style={{ animationDelay: "0.2s" }}>
             <Image src={s.image} alt={s.title} fill priority sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
           </div>
         </div>
