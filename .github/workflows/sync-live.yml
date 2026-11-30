@@ -1,0 +1,41 @@
+name: Sync content from live astroraj.org
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/sync-live.mjs
+      - .github/workflows/sync-live.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-live
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install parser
+        run: npm i --no-save --no-package-lock --no-audit --no-fund node-html-parser@6
+      - name: Pull live content and images
+        run: node scripts/sync-live.mjs
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "astroraj-sync-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/live public/images public/*.png public/*.ico public/*.svg 2>/dev/null || true
+          git add data/live public 2>/dev/null || true
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "chore: sync content & images from live astroraj.org"
+          git pull --rebase origin main || true
+          git push origin HEAD:main
