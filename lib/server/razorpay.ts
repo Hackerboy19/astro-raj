@@ -1,0 +1,60 @@
+import "server-only";
+import crypto from "node:crypto";
+
+/** Razorpay REST integration (https://razorpay.com/docs/api/). Amounts are in paise. */
+const KEY_ID = () => process.env.RAZORPAY_KEY_ID ?? "";
+const KEY_SECRET = () => process.env.RAZORPAY_KEY_SECRET ?? "";
+
+export const razorpayEnabled = () => Boolean(KEY_ID() && KEY_SECRET());
+export const publicKeyId = () => KEY_ID();
+
+const auth = () => "Basic " + Buffer.from(`${KEY_ID()}:${KEY_SECRET()}`).toString("base64");
+
+export async function createRazorpayOrder(amountInr: number, receipt: string, notes: Record<string, string>) {
+  const r = await fetch("https://api.razorpay.com/v1/orders", {
+    method: "POST",
+    headers: { Authorization: auth(), "Content-Type": "application/json" },
+    body: JSON.stringify({ amount: Math.round(amountInr * 100), currency: "INR", receipt: receipt.slice(0, 40), notes }),
+    cache: "no-store",
+  });
+  const data = await r.json();
+  if (!r.ok) throw new Error(`Razorpay order failed: ${data?.error?.description ?? r.status}`);
+  return data as { id: string; amount: number; currency: string; receipt: string; status: string };
+}
+
+/** Checkout handler signature: HMAC_SHA256(order_id + "|" + payment_id, key_secret). */
+export function verifyPaymentSignature(orderId: string, paymentId: string, signature: string) {
+  const expected = crypto.createHmac("sha256", KEY_SECRET()).update(`${orderId}|${paymentId}`).digest("hex");
+  return safeEqual(expected, signature);
+}
+
+/** Webhook signature: HMAC_SHA256(raw_body, webhook_secret). */
+export function verifyWebhookSignature(rawBody: string, signature: string) {
+  const secret = process.env.RAZORPAY_WEBHOOK_SECRET;
+  if (!secret) return false;
+  const expected = crypto.createHmac("sha256", secret).update(rawBody).digest("hex");
+  return safeEqual(expected, signature);
+}
+
+export async function fetchPayment(paymentId: string) {
+  const r = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}`, { headers: { Authorization: auth() }, cache: "no-store" });
+  if (!r.ok) throw new Error("Could not fetch payment");
+  return (await r.json()) as { id: string; order_id: string; amount: number; status: string; method: string };
+}
+
+export async function refundPayment(paymentId: string, amountInr?: number) {
+  const r = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}/refund`, {
+    method: "POST",
+    headers: { Authorization: auth(), "Content-Type": "application/json" },
+    body: JSON.stringify(amountInr ? { amount: Math.round(amountInr * 100) } : {}),
+    cache: "no-store",
+  });
+  const data = await r.json();
+  if (!r.ok) throw new Error(data?.error?.description ?? "Refund failed");
+  return data as { id: string; amount: number; status: string };
+}
+
+function safeEqual(a: string, b: string) {
+  const ab = Buffer.from(a), bb = Buffer.from(b ?? "");
+  return ab.length === bb.length && crypto.timingSafeEqual(ab, bb);
+}

@@ -1,0 +1,85 @@
+import { NextResponse } from "next/server";
+import { consultationBookingSchema, fieldErrors } from "@/lib/validation";
+import { getService, getTier, isConsultationService } from "@/lib/content";
+import { db, newId, upsertCustomer } from "@/lib/server/db";
+import { createRazorpayOrder, publicKeyId, razorpayEnabled } from "@/lib/server/razorpay";
+import { recordPaymentIntent } from "@/lib/server/payments";
+import { emailEnabled, notify } from "@/lib/server/notify";
+import { isSlotAllowed } from "@/lib/scheduling";
+import { rateLimit } from "@/lib/server/rate-limit";
+import { inr } from "@/lib/format";
+
+export async function POST(req: Request) {
+  const limited = rateLimit(req, "bookings", 8, 10 * 60_000);
+  if (limited) return limited;
+
+  const body = await req.json().catch(() => null);
+  const parsed = consultationBookingSchema.safeParse(body);
+  if (!parsed.success) return NextResponse.json({ error: "Please check the highlighted fields", fields: fieldErrors(parsed.error) }, { status: 422 });
+  const v = parsed.data;
+
+  const service = getService(v.serviceSlug);
+  if (!service || (v.mode === "online" && !isConsultationService(service))) {
+    return NextResponse.json({ error: "This service cannot be booked through the consultation engine." }, { status: 400 });
+  }
+
+  // Price is always resolved on the server from the published pricing matrix.
+  const tier = v.mode === "online" ? getTier(`${v.callType}-${v.duration}-${v.urgency}`) : undefined;
+  if (v.mode === "online" && !tier) return NextResponse.json({ error: "Unknown consultation option" }, { status: 400 });
+  const amount = tier?.price ?? 0;
+
+  const urgencyRule = v.mode === "offline" ? "offline" : v.urgency!;
+  if (!isSlotAllowed(v.slotDate, v.slotTime, urgencyRule)) {
+    return NextResponse.json({ error: "That date or time is no longer available. Please choose another slot.", fields: { slotTime: "Slot unavailable" } }, { status: 409 });
+  }
+
+  const sql = db();
+  if (!sql && !emailEnabled()) {
+    return NextResponse.json({ error: "Online booking is temporarily unavailable. Please WhatsApp us to book your slot." }, { status: 503 });
+  }
+
+  const id = newId("C");
+  try {
+    if (sql) {
+      const [{ taken }] = await sql<{ taken: number }[]>`
+        select count(*)::int as taken from consultation_bookings
+        where slot_date = ${v.slotDate} and slot_time = ${v.slotTime} and status not in ('cancelled','refunded')
+          and (payment_status = 'paid' or created_at > now() - interval '20 minutes')`;
+      if (taken > 0) return NextResponse.json({ error: "Someone just booked this slot. Please choose another time.", fields: { slotTime: "Slot taken" } }, { status: 409 });
+      const customerId = await upsertCustomer(sql, { email: v.email, name: v.name, phone: v.phone, country: v.country });
+      await sql`
+        insert into consultation_bookings (id, customer_id, name, email, phone, country, service_slug, mode, call_type, duration_minutes, urgency, tier_id, amount,
+          slot_date, slot_time, user_timezone, birth_date, birth_time, birth_time_unsure, birth_place, query, status, payment_status)
+        values (${id}, ${customerId}, ${v.name}, ${v.email}, ${v.phone}, ${v.country}, ${service.slug}, ${v.mode}, ${v.callType ?? null}, ${v.duration ?? null},
+          ${v.urgency ?? null}, ${tier?.id ?? null}, ${amount}, ${v.slotDate}, ${v.slotTime}, ${v.userTimezone ?? null}, ${v.birthDate}, ${v.birthTime || null},
+          ${v.birthTimeUnsure}, ${sql.json(v.birthPlace)}, ${v.query}, ${v.mode === "offline" ? "request" : "pending_payment"}, 'unpaid')`;
+    }
+
+    const summary: [string, string][] = [
+      ["Service", service.title],
+      ["Format", v.mode === "offline" ? "In-person (office / on-site)" : `${v.callType} · ${v.duration} min · ${v.urgency}`],
+      ["Preferred slot (IST)", `${v.slotDate} ${v.slotTime}`],
+      ["Phone", v.phone],
+    ];
+
+    if (v.mode === "online" && razorpayEnabled()) {
+      const order = await createRazorpayOrder(amount, id, { entity: "consultation", id, service: service.slug });
+      if (sql) {
+        await sql`update consultation_bookings set razorpay_order_id = ${order.id} where id = ${id}`;
+        await recordPaymentIntent("consultation", id, order.id, amount);
+      }
+      return NextResponse.json({ id, amount, payment: { provider: "razorpay", keyId: publicKeyId(), orderId: order.id, amount: order.amount, currency: order.currency } });
+    }
+
+    // Offline request, or online payment gateway not configured yet: save + notify, team confirms on WhatsApp.
+    await notify("booking", {
+      id, email: v.email, name: v.name, title: v.mode === "offline" ? "In-person consultation request received" : "Consultation request received",
+      rows: [...summary, ["Amount", amount ? inr(amount) : "To be confirmed"]],
+      customerFooter: "Our Rishikesh team will confirm your slot and share payment details on WhatsApp shortly.",
+    });
+    return NextResponse.json({ id, amount, payment: null });
+  } catch (e) {
+    console.error("booking failed", id, (e as Error).message);
+    return NextResponse.json({ error: "We could not save your booking. Please try again or WhatsApp us." }, { status: 500 });
+  }
+}
