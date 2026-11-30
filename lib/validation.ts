@@ -14,6 +14,7 @@ export const contactFields = { name, email, phone, country: z.string().trim().ma
 
 export const consultationBookingSchema = z.object({
   serviceSlug: z.string().max(80),
+  currency: z.string().length(3).toUpperCase().optional(),
   mode: z.enum(["online", "offline"]),
   callType: z.enum(["audio", "video"]).optional(),
   duration: z.union([z.literal(15), z.literal(30)]).optional(),
@@ -63,6 +64,7 @@ export const orderSchema = z.object({
   items: z.array(z.object({ kind: z.enum(["product", "course"]), slug: z.string().max(140), qty: z.number().int().min(1).max(10) })).min(1).max(40),
   name, email, phone,
   address: addressSchema.optional(),
+  currency: z.string().length(3).toUpperCase().optional(),
   coupon: z.string().trim().toUpperCase().max(30).optional().or(z.literal("")),
   notes: z.string().trim().max(800).optional(),
   consent: z.literal(true, { message: "Please accept the terms to continue" }),
@@ -78,7 +80,7 @@ export const enquirySchema = z.object({
 }).refine((v) => v.email || v.phone, { message: "Share an email or phone so we can reply", path: ["email"] });
 
 export const verifySchema = z.object({
-  entity: z.enum(["consultation", "service", "order"]),
+  entity: z.enum(["consultation", "service", "order", "report", "membership"]),
   id: z.string().max(40),
   razorpay_order_id: z.string().max(60),
   razorpay_payment_id: z.string().max(60),
@@ -90,3 +92,20 @@ export const fieldErrors = (e: z.ZodError) => {
   for (const i of e.issues) { const k = String(i.path[0] ?? "form"); if (!out[k]) out[k] = i.message; }
   return out;
 };
+
+export const birthSchema = z.object({
+  name: z.string().trim().min(2, "Enter the name").max(80),
+  date: isoDate, time: hhmm.optional().or(z.literal("")), unsure: z.boolean().default(false),
+  place: placeSchema.extend({ label: z.string().max(160) }),
+}).refine((b) => b.unsure || !!b.time, { message: "Enter birth time or tick 'not sure'", path: ["time"] });
+
+export const reportOrderSchema = z.object({
+  code: z.string().max(40), currency: z.string().length(3).toUpperCase().optional(),
+  birth: birthSchema, partner: birthSchema.optional().nullable(), questions: z.string().trim().max(2000).optional(),
+  ...contactFields, consent: z.literal(true, { message: "Please accept the terms to continue" }),
+});
+
+export const membershipSchema = z.object({
+  plan: z.string().max(40), currency: z.string().length(3).toUpperCase().optional(),
+  ...contactFields, consent: z.literal(true, { message: "Please accept the terms to continue" }),
+});

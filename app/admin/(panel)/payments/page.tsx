@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin/auth";
 import { AdminHeader, Badge, DbNotice, Table, Td } from "@/components/admin/ui";
 import { PromptAction } from "@/components/admin/AdminControls";
 import { q, fmtDateTime } from "@/lib/admin/queries";
@@ -6,6 +7,7 @@ import { inr } from "@/lib/format";
 export const metadata = { title: "Payments & Refunds" };
 
 export default async function Payments() {
+  await requireAdmin("payments");
   const { rows, error } = await q(`select * from payments order by created_at desc limit 300`);
   return (
     <>

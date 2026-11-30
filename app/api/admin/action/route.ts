@@ -1,50 +1,79 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { currentRole } from "@/lib/admin/auth";
+import { currentAdmin, hashPassword, MODULES, type Module } from "@/lib/admin/auth";
 import { db } from "@/lib/server/db";
 import { refundPayment, razorpayEnabled } from "@/lib/server/razorpay";
-import { getProduct } from "@/lib/content";
+import { getCourse, getProduct } from "@/lib/content";
+import { invalidatePrices, supportedCurrencies } from "@/lib/server/prices";
+import { CMS_KEYS } from "@/lib/cms";
+import { deliverReport, generateAutomatedReport } from "@/lib/server/reports";
+import { issueCertificate } from "@/lib/server/academy";
 
-const STATUS = {
+const ENT = z.enum(["consultation", "service", "order", "report", "membership"]);
+const STATUS: Record<z.infer<typeof ENT>, string[]> = {
   consultation: ["request", "pending_payment", "confirmed", "completed", "cancelled", "refunded"],
   service: ["request", "confirmed", "scheduled", "completed", "cancelled", "refunded"],
   order: ["pending_payment", "awaiting_shipping_quote", "paid", "processing", "shipped", "delivered", "cancelled", "refunded"],
-} as const;
-const TABLE = { consultation: "consultation_bookings", service: "service_bookings", order: "orders" } as const;
+  report: ["pending_payment", "paid", "in_preparation", "delivered", "cancelled", "refunded"],
+  membership: ["pending_payment", "active", "expired", "cancelled", "refunded"],
+};
+const TABLE = { consultation: "consultation_bookings", service: "service_bookings", order: "orders", report: "report_orders", membership: "memberships" } as const;
+const ENT_MODULE: Record<z.infer<typeof ENT>, Module> = { consultation: "bookings", service: "rituals", order: "orders", report: "reports", membership: "memberships" };
+const priceKey = z.string().regex(/^(consult|service|course|product|report|membership):[a-z0-9-]+$/);
 
 const Action = z.discriminatedUnion("action", [
-  z.object({ action: z.literal("status"), entity: z.enum(["consultation", "service", "order"]), id: z.string().max(40), status: z.string().max(40), notes: z.string().max(2000).optional() }),
-  z.object({ action: z.literal("markPaidManual"), entity: z.enum(["consultation", "service", "order"]), id: z.string().max(40), reference: z.string().min(3).max(80) }),
+  z.object({ action: z.literal("status"), entity: ENT, id: z.string().max(40), status: z.string().max(40), notes: z.string().max(2000).optional() }),
+  z.object({ action: z.literal("markPaidManual"), entity: ENT, id: z.string().max(40), reference: z.string().min(3).max(80) }),
   z.object({ action: z.literal("tracking"), id: z.string().max(40), courier: z.string().max(60), tracking: z.string().max(80) }),
   z.object({ action: z.literal("serviceAmount"), id: z.string().max(40), amount: z.number().min(0).max(10_000_000) }),
   z.object({ action: z.literal("refund"), paymentId: z.string().max(60), amount: z.number().positive().optional() }),
   z.object({ action: z.literal("override"), slug: z.string().max(140), price: z.number().positive().nullable().optional(), inStock: z.boolean().nullable().optional() }),
-  z.object({ action: z.literal("coupon"), code: z.string().trim().toUpperCase().regex(/^[A-Z0-9_-]{3,30}$/), type: z.enum(["percent", "flat"]), value: z.number().positive(), appliesTo: z.enum(["all", "products", "courses"]), minAmount: z.number().min(0).default(0), maxUses: z.number().int().positive().nullable().optional(), expiresAt: z.string().nullable().optional() }),
+  z.object({ action: z.literal("coupon"), code: z.string().trim().toUpperCase().regex(/^[A-Z0-9_-]{3,30}$/), type: z.enum(["percent", "flat"]), value: z.number().positive(), appliesTo: z.enum(["all", "products", "courses"]), minAmount: z.number().min(0).default(0), maxUses: z.number().int().positive().nullable().optional(), expiresAt: z.string().nullable().optional(), referrerEmail: z.string().email().nullable().optional(), referrerName: z.string().max(80).nullable().optional() }),
   z.object({ action: z.literal("couponToggle"), code: z.string().max(30), active: z.boolean() }),
   z.object({ action: z.literal("enquiry"), id: z.number().int(), status: z.enum(["new", "in_progress", "resolved", "spam"]) }),
+  z.object({ action: z.literal("price"), key: priceKey, currency: z.string().length(3), amount: z.number().min(0).nullable(), compareAt: z.number().min(0).nullable().optional(), active: z.boolean().default(true) }),
+  z.object({ action: z.literal("cms"), key: z.string().max(60), value: z.unknown() }),
+  z.object({ action: z.literal("reportType"), code: z.string().max(40), active: z.boolean(), turnaround: z.string().max(80).optional() }),
+  z.object({ action: z.literal("reportGenerate"), id: z.string().max(40) }),
+  z.object({ action: z.literal("reportDeliver"), id: z.string().max(40) }),
+  z.object({ action: z.literal("plan"), code: z.string().regex(/^[a-z0-9-]{2,40}$/), name: z.string().min(2).max(80), summary: z.string().max(300).default(""), benefits: z.array(z.string().max(160)).max(20), durationDays: z.number().int().min(1).max(3660), active: z.boolean(), sort: z.number().int().default(0) }),
+  z.object({ action: z.literal("lesson"), id: z.number().int().optional(), courseSlug: z.string().max(140), moduleTitle: z.string().min(1).max(160), title: z.string().min(1).max(200), videoUrl: z.string().url().max(500).nullable().optional(), duration: z.string().max(40).nullable().optional(), sort: z.number().int().default(0), freePreview: z.boolean().default(false) }),
+  z.object({ action: z.literal("lessonDelete"), id: z.number().int() }),
+  z.object({ action: z.literal("certificate"), email: z.string().email(), name: z.string().min(2).max(120), courseSlug: z.string().max(140) }),
+  z.object({ action: z.literal("certificateRevoke"), id: z.string().max(40), revoked: z.boolean() }),
+  z.object({ action: z.literal("staff"), id: z.number().int().optional(), email: z.string().email(), name: z.string().min(2).max(80), role: z.enum(["owner", "manager", "staff"]), permissions: z.array(z.string()).max(30), active: z.boolean(), password: z.string().min(10).max(200).optional() }),
 ]);
-const OWNER_ONLY = new Set(["refund", "override", "coupon", "couponToggle", "serviceAmount", "markPaidManual"]);
+
+const MODULE_FOR: Record<string, Module | ((a: Record<string, unknown>) => Module)> = {
+  status: (a) => ENT_MODULE[a.entity as keyof typeof ENT_MODULE], markPaidManual: "payments", tracking: "orders", serviceAmount: "rituals", refund: "refunds",
+  override: "inventory", coupon: "coupons", couponToggle: "coupons", enquiry: "enquiries", price: "pricing", cms: "cms", reportType: "pricing",
+  reportGenerate: "reports", reportDeliver: "reports", plan: "memberships", lesson: "academy", lessonDelete: "academy", certificate: "academy",
+  certificateRevoke: "academy", staff: "staff",
+};
 
 export async function POST(req: Request) {
-  const role = await currentRole();
-  if (!role) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
+  const admin = await currentAdmin();
+  if (!admin) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
   const parsed = Action.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Invalid request" }, { status: 400 });
   const a = parsed.data;
-  if (OWNER_ONLY.has(a.action) && role !== "owner") return NextResponse.json({ error: "Only the owner account can do this" }, { status: 403 });
+  const m = MODULE_FOR[a.action];
+  const needed = typeof m === "function" ? m(a as Record<string, unknown>) : m;
+  if (!admin.perms.has(needed)) return NextResponse.json({ error: "You do not have permission for this action" }, { status: 403 });
   const sql = db();
   if (!sql) return NextResponse.json({ error: "Database not configured" }, { status: 503 });
 
   try {
     switch (a.action) {
-      case "status": {
-        if (!(STATUS[a.entity] as readonly string[]).includes(a.status)) return NextResponse.json({ error: "Invalid status" }, { status: 400 });
-        await sql.unsafe(`update ${TABLE[a.entity]} set status = $1, admin_notes = coalesce($2, admin_notes), updated_at = now() where id = $3`, [a.status, a.notes ?? null, a.id]);
+      case "status":
+        if (!STATUS[a.entity].includes(a.status)) return NextResponse.json({ error: "Invalid status" }, { status: 400 });
+        if (a.entity === "membership") await sql.unsafe(`update memberships set status = $1, updated_at = now() where id = $2`, [a.status, a.id]);
+        else await sql.unsafe(`update ${TABLE[a.entity]} set status = $1, admin_notes = coalesce($2, admin_notes), updated_at = now() where id = $3`, [a.status, a.notes ?? null, a.id]);
         break;
-      }
       case "markPaidManual":
-        await sql.unsafe(`update ${TABLE[a.entity]} set payment_status = 'paid', status = case when $1 = 'order' then 'paid' else 'confirmed' end,
-          admin_notes = concat_ws(E'\\n', admin_notes, $2::text), updated_at = now() where id = $3`, [a.entity, `Manual payment: ${a.reference}`, a.id]);
+        await sql.unsafe(`update ${TABLE[a.entity]} set payment_status = 'paid', status = case when $1 = 'order' then 'paid' when $1 = 'report' then 'in_preparation' when $1 = 'membership' then 'active' else 'confirmed' end, updated_at = now() where id = $2`, [a.entity, a.id]);
+        if (a.entity === "membership") await sql`update memberships m set starts_at = coalesce(m.starts_at, now()), expires_at = coalesce(m.expires_at, now() + (p.duration_days || ' days')::interval) from membership_plans p where m.id = ${a.id} and p.code = m.plan_code`;
         break;
       case "tracking":
         await sql`update orders set courier = ${a.courier}, tracking_number = ${a.tracking}, status = 'shipped', updated_at = now() where id = ${a.id}`;
@@ -57,22 +86,23 @@ export async function POST(req: Request) {
         const [p] = await sql<{ amount: string; refunded_amount: string; entity_type: keyof typeof TABLE; entity_id: string }[]>`select amount, refunded_amount, entity_type, entity_id from payments where razorpay_payment_id = ${a.paymentId}`;
         if (!p) return NextResponse.json({ error: "Payment not found" }, { status: 404 });
         const remaining = Number(p.amount) - Number(p.refunded_amount);
-        if ((a.amount ?? remaining) > remaining + 0.001) return NextResponse.json({ error: `Maximum refundable is ₹${remaining}` }, { status: 400 });
+        if ((a.amount ?? remaining) > remaining + 0.001) return NextResponse.json({ error: `Maximum refundable is ${remaining}` }, { status: 400 });
         const r = await refundPayment(a.paymentId, a.amount);
         const refunded = r.amount / 100;
         await sql`update payments set refunded_amount = refunded_amount + ${refunded}, status = case when refunded_amount + ${refunded} >= amount then 'refunded' else 'partially_refunded' end, updated_at = now() where razorpay_payment_id = ${a.paymentId}`;
         if (refunded >= remaining) await sql.unsafe(`update ${TABLE[p.entity_type]} set status = 'refunded', payment_status = 'refunded', updated_at = now() where id = $1`, [p.entity_id]);
         break;
       }
-      case "override": {
+      case "override":
         if (!getProduct(a.slug)) return NextResponse.json({ error: "Unknown product" }, { status: 404 });
         await sql`insert into product_overrides (slug, price, in_stock) values (${a.slug}, ${a.price ?? null}, ${a.inStock ?? null})
                   on conflict (slug) do update set price = excluded.price, in_stock = excluded.in_stock, updated_at = now()`;
+        invalidatePrices(); revalidatePath(`/shop/${a.slug}`); revalidatePath("/shop");
         break;
-      }
       case "coupon":
         if (a.type === "percent" && a.value > 90) return NextResponse.json({ error: "Percentage coupons are capped at 90%" }, { status: 400 });
-        await sql`insert into coupons (code, type, value, applies_to, min_amount, max_uses, expires_at) values (${a.code}, ${a.type}, ${a.value}, ${a.appliesTo}, ${a.minAmount}, ${a.maxUses ?? null}, ${a.expiresAt ?? null})`;
+        await sql`insert into coupons (code, type, value, applies_to, min_amount, max_uses, expires_at, referrer_email, referrer_name)
+                  values (${a.code}, ${a.type}, ${a.value}, ${a.appliesTo}, ${a.minAmount}, ${a.maxUses ?? null}, ${a.expiresAt ?? null}, ${a.referrerEmail?.toLowerCase() ?? null}, ${a.referrerName ?? null})`;
         break;
       case "couponToggle":
         await sql`update coupons set active = ${a.active} where code = ${a.code}`;
@@ -80,11 +110,76 @@ export async function POST(req: Request) {
       case "enquiry":
         await sql`update enquiries set status = ${a.status} where id = ${a.id}`;
         break;
+      case "price": {
+        const ccy = a.currency.toUpperCase();
+        if (!supportedCurrencies().includes(ccy)) return NextResponse.json({ error: `${ccy} is not enabled (SUPPORTED_CURRENCIES)` }, { status: 400 });
+        if (a.amount == null) await sql`delete from price_list where key = ${a.key} and currency = ${ccy}`;
+        else await sql`insert into price_list (key, currency, amount, compare_at, active) values (${a.key}, ${ccy}, ${a.amount}, ${a.compareAt ?? null}, ${a.active})
+                       on conflict (key, currency) do update set amount = excluded.amount, compare_at = excluded.compare_at, active = excluded.active, updated_at = now()`;
+        invalidatePrices(); revalidatePath("/", "layout");
+        break;
+      }
+      case "cms": {
+        const def = CMS_KEYS.find((k) => k.key === a.key);
+        if (!def) return NextResponse.json({ error: "Unknown content key" }, { status: 400 });
+        const v = def.schema.safeParse(a.value);
+        if (!v.success) return NextResponse.json({ error: v.error.issues[0]?.message ?? "Invalid value" }, { status: 400 });
+        if (v.data === null) await sql`delete from site_content where key = ${a.key}`;
+        else await sql`insert into site_content (key, value) values (${a.key}, ${sql.json(v.data as never)}) on conflict (key) do update set value = excluded.value, updated_at = now()`;
+        revalidatePath("/", "layout");
+        break;
+      }
+      case "reportType":
+        await sql`update report_types set active = ${a.active}, turnaround = coalesce(${a.turnaround ?? null}, turnaround) where code = ${a.code}`;
+        revalidatePath("/reports");
+        break;
+      case "reportGenerate":
+        await generateAutomatedReport(a.id);
+        break;
+      case "reportDeliver": {
+        const r = await deliverReport(a.id);
+        if (!r.ok) return NextResponse.json({ error: r.error }, { status: 400 });
+        break;
+      }
+      case "plan":
+        await sql`insert into membership_plans (code, name, summary, benefits, duration_days, active, sort) values (${a.code}, ${a.name}, ${a.summary}, ${sql.json(a.benefits)}, ${a.durationDays}, ${a.active}, ${a.sort})
+                  on conflict (code) do update set name = excluded.name, summary = excluded.summary, benefits = excluded.benefits, duration_days = excluded.duration_days, active = excluded.active, sort = excluded.sort`;
+        revalidatePath("/membership");
+        break;
+      case "lesson":
+        if (!getCourse(a.courseSlug)) return NextResponse.json({ error: "Unknown course" }, { status: 404 });
+        if (a.id) await sql`update course_lessons set module_title = ${a.moduleTitle}, title = ${a.title}, video_url = ${a.videoUrl ?? null}, duration = ${a.duration ?? null}, sort = ${a.sort}, free_preview = ${a.freePreview} where id = ${a.id}`;
+        else await sql`insert into course_lessons (course_slug, module_title, title, video_url, duration, sort, free_preview) values (${a.courseSlug}, ${a.moduleTitle}, ${a.title}, ${a.videoUrl ?? null}, ${a.duration ?? null}, ${a.sort}, ${a.freePreview})`;
+        break;
+      case "lessonDelete":
+        await sql`delete from course_lessons where id = ${a.id}`;
+        break;
+      case "certificate":
+        if (!getCourse(a.courseSlug)) return NextResponse.json({ error: "Unknown course" }, { status: 404 });
+        await issueCertificate(a.email, a.name, a.courseSlug);
+        break;
+      case "certificateRevoke":
+        await sql`update certificates set revoked = ${a.revoked} where id = ${a.id}`;
+        break;
+      case "staff": {
+        if (a.role === "owner" && admin.role !== "owner") return NextResponse.json({ error: "Only an owner can create owners" }, { status: 403 });
+        const perms = a.permissions.filter((p) => MODULES.some((m) => m[0] === p));
+        if (a.id) {
+          await sql`update staff_users set name = ${a.name}, email = ${a.email.toLowerCase()}, role = ${a.role}, permissions = ${perms}, active = ${a.active} where id = ${a.id}`;
+          if (a.password) await sql`update staff_users set password_hash = ${hashPassword(a.password)} where id = ${a.id}`;
+        } else {
+          if (!a.password) return NextResponse.json({ error: "Set an initial password (10+ characters)" }, { status: 400 });
+          await sql`insert into staff_users (email, name, password_hash, role, permissions, active) values (${a.email.toLowerCase()}, ${a.name}, ${hashPassword(a.password)}, ${a.role}, ${perms}, ${a.active})`;
+        }
+        break;
+      }
     }
-    await sql`insert into admin_audit (actor, action, entity, entity_id, details) values (${role}, ${a.action}, ${"entity" in a ? a.entity : a.action}, ${"id" in a ? String(a.id) : "slug" in a ? a.slug : "code" in a ? a.code : "paymentId" in a ? a.paymentId : null}, ${sql.json(a as never)})`;
+    const { password: _pw, ...safe } = a as Record<string, unknown>; void _pw;
+    await sql`insert into admin_audit (actor, action, entity, entity_id, details) values (${admin.email ?? admin.role}, ${a.action}, ${"entity" in a ? String(a.entity) : a.action},
+              ${"id" in a && a.id != null ? String(a.id) : "slug" in a ? a.slug : "code" in a ? a.code : "key" in a ? a.key : "paymentId" in a ? a.paymentId : "email" in a ? a.email : null}, ${sql.json(safe as never)})`;
     return NextResponse.json({ ok: true });
   } catch (e) {
     const msg = (e as Error).message;
-    return NextResponse.json({ error: /duplicate key/.test(msg) ? "That code already exists" : msg }, { status: 500 });
+    return NextResponse.json({ error: /duplicate key/.test(msg) ? "That record already exists" : msg }, { status: 500 });
   }
 }

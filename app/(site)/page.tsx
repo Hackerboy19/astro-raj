@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Check, Flame, Gem, GraduationCap, HeartPulse, Home as HomeIcon, MessageCircle, ScrollText, ShieldCheck, Sparkles, Video, Phone } from "lucide-react";
 import Starfield from "@/components/motion/Starfield";
 import SacredGeometry from "@/components/motion/SacredGeometry";
+import ZodiacWheel from "@/components/motion/ZodiacWheel";
 import SplitHeadline from "@/components/motion/SplitHeadline";
 import MagneticButton from "@/components/ui/MagneticButton";
 import HeroVisual from "@/components/home/HeroVisual";
@@ -10,7 +11,12 @@ import BookingSteps from "@/components/home/BookingSteps";
 import Faq from "@/components/ui/Faq";
 import { SectionHeading, GoldDivider } from "@/components/ui/primitives";
 import { CourseCard, ProductCard, TestimonialCard } from "@/components/cards/Cards";
-import { CATEGORY_PAGES, STATS, consultationPackages, courses, faqs, products, site, testimonials, whatsappLink } from "@/lib/content";
+import { CATEGORY_PAGES, STATS, consultationPackages, courses, faqs, pricingMatrix, products, site, testimonials, whatsappLink } from "@/lib/content";
+import ConsultationSelector from "@/components/home/ConsultationSelector";
+import TestimonialShowcase from "@/components/home/TestimonialShowcase";
+import { getContent } from "@/lib/server/content-store";
+import type { Metadata } from "next";
+import { BadgeCheck, Clock3, Globe2, Landmark, Lock, FileText } from "lucide-react";
 import { inr } from "@/lib/format";
 import { applyOverrides } from "@/lib/server/commerce";
 
@@ -18,7 +24,13 @@ export const revalidate = 300;
 
 const CATEGORY_ICONS = { astrology: Sparkles, vastu: HomeIcon, puja: Flame, "mantra-diksha": ScrollText, ayurveda: HeartPulse, gemstones: Gem } as const;
 
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getContent("homeSeo");
+  return { title: { absolute: seo.title }, description: seo.description, alternates: { canonical: "/" } };
+}
+
 export default async function HomePage() {
+  const [hero, note] = await Promise.all([getContent("hero"), getContent("consultationNote")]);
   const gemstones = (await applyOverrides(products)).filter((p) => p.category === "gemstones" && p.inStock).sort((a, b) => Number(!!b.featured) - Number(!!a.featured)).slice(0, 4);
   const featuredCourses = courses.filter((c) => c.featured).slice(0, 3);
   const academy = featuredCourses.length >= 3 ? featuredCourses : courses.slice(0, 3);
@@ -26,17 +38,17 @@ export default async function HomePage() {
   return (
     <>
       {/* 1 — Cinematic hero */}
-      <section className="relative isolate overflow-hidden bg-cosmic-radial noise pt-28 sm:pt-36 lg:min-h-[100svh]">
+      <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-cosmic-radial noise pt-28 sm:pt-32">
         <Starfield />
         <SacredGeometry spin="rev" className="pointer-events-none absolute -left-48 top-[18rem] -z-10 h-[620px] w-[620px] text-purple/50" />
         <div className="container-x grid items-center gap-10 pb-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6 lg:pb-0">
           <div className="relative z-10 py-6 lg:py-16">
-            <p className="chip mb-6 rise-in"><span className="h-1.5 w-1.5 rounded-full bg-gold" />Authentic Vedic Astrology & Shri Vidya Parampara</p>
+            <p className="chip mb-6 rise-in"><span className="h-1.5 w-1.5 rounded-full bg-gold" />{hero.eyebrow}</p>
             <SplitHeadline className="display-xl">
-              Find Clarity in Your Career, Relationships & Life Through <em className="gold-text italic">Vedic Astrology</em>
+              {hero.headline} <em className="gold-text italic">{hero.highlight}</em>
             </SplitHeadline>
             <p className="lead mt-6 max-w-xl rise-in" style={{ animationDelay: "0.55s" }}>
-              Personalized Vedic Astrology, Kundli Analysis, Sacred Pujas & Spiritual Guidance by <strong className="font-semibold text-ivory">Astrologer Rajat Thakur</strong>. Compassionate, non-fear-based insights from the banks of holy Maa Ganga in Rishikesh.
+              {hero.lead}
             </p>
             <ul className="mt-7 flex flex-wrap gap-2.5 rise-in" style={{ animationDelay: "0.7s" }}>
               {[[Video, "Audio & Video Call"], [ShieldCheck, "100% Confidential"], [Check, "No Fear Predictions"]].map(([Icon, label]) => {
@@ -74,13 +86,33 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Trust indicators — verified business facts only */}
+      <section aria-label="Why seekers trust Astro Raj" className="border-b border-gold/10 bg-midnight">
+        <ul className="container-x grid grid-cols-2 gap-x-6 gap-y-4 py-6 text-xs text-lavender sm:text-sm lg:grid-cols-5">
+          {[[Landmark, "Shri Vidya Diksha — Shankaracharya tradition"], [Globe2, "Clients in India & 35+ countries"], [Clock3, "9 AM – 8 PM IST, every day"], [Lock, "Secure payments by Razorpay"], [BadgeCheck, "100% confidential, no fear predictions"]].map(([I, t]) => {
+            const Icon = I as typeof Lock;
+            return <li key={t as string} className="flex items-center gap-2.5"><Icon className="h-4 w-4 shrink-0 text-gold" />{t as string}</li>;
+          })}
+        </ul>
+      </section>
+
+      {/* Primary conversion — interactive consultation selector with live slots */}
+      <section id="book" className="relative scroll-mt-24 bg-cosmic-radial py-24 sm:py-36">
+        <div className="container-x">
+          <SectionHeading eyebrow="Book a private consultation" title={<>Choose your session, <em className="gold-text">see Guruji&apos;s next slots</em></>} lead="Audio or HD video, 15 or 30 minutes, standard or 24-hour urgent — transparent pricing, real availability." />
+          <div className="mt-14" data-reveal>
+            <ConsultationSelector tiers={pricingMatrix} whatsapp={whatsappLink()} note={note} features={Object.fromEntries(consultationPackages.map((p) => [p.id, p.features]))} />
+          </div>
+        </div>
+      </section>
+
       {/* 3 — Introduction to Astrologer Rajat Thakur (ivory editorial) */}
       <section className="relative overflow-hidden bg-ivory py-24 text-ink sm:py-32">
         <SacredGeometry spin="slower" className="pointer-events-none absolute -right-32 top-10 h-[520px] w-[520px] text-gold-deep/20" />
         <div className="container-x grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
           <div data-reveal="scale" className="relative mx-auto w-full max-w-md">
-            <div className="frame-gold relative aspect-[5/6] overflow-hidden rounded-[2rem]">
-              <Image src="/images/astrologer-rajat-study-portrait-framed.jpg" alt="Astrologer Rajat Thakur in his study" fill sizes="(min-width:1024px) 420px, 90vw" className="object-cover" data-parallax="0.08" />
+            <div data-mask className="frame-gold relative aspect-[5/6] overflow-hidden rounded-[2rem]">
+              <Image src="/images/astrologer-rajat-study-portrait-framed.jpg" alt="Astrologer Rajat Thakur in his study" fill sizes="(min-width:1024px) 420px, 90vw" className="object-cover" />
             </div>
             <div className="absolute -bottom-6 -right-4 rounded-2xl border border-gold-deep/30 bg-ivory px-5 py-4 shadow-xl sm:-right-8">
               <p className="font-[family-name:var(--font-label)] text-[10px] tracking-[0.24em] text-gold-deep">SHRI VIDYA SADHAK</p>
@@ -109,7 +141,7 @@ export default async function HomePage() {
       </section>
 
       {/* 4 — Services */}
-      <section className="relative overflow-hidden bg-midnight py-24 sm:py-32">
+      <section className="relative overflow-hidden bg-midnight py-24 sm:py-36">
         <div className="container-x">
           <SectionHeading eyebrow="Sacred Offerings" title={<>What guidance are <em className="gold-text not-italic">you seeking?</em></>}
             lead="Choose from our core spiritual offerings designed to bring authentic Vedic wisdom, sacred remedies, and harmonious wellness into your life." />
@@ -118,7 +150,7 @@ export default async function HomePage() {
               const Icon = CATEGORY_ICONS[c.id];
               return (
                 <Link key={c.slug} href={`/services/${c.slug}`} data-reveal data-reveal-delay={i * 0.05}
-                  className="group relative isolate flex min-h-[340px] flex-col justify-end overflow-hidden rounded-[var(--radius-card)] border border-gold/15 p-7">
+                  className="group relative isolate flex min-h-[380px] flex-col justify-end overflow-hidden rounded-[var(--radius-card)] border border-gold/15 p-7 transition-[border-color,box-shadow] duration-700 hover:border-gold/45 hover:shadow-[var(--shadow-glow)] sm:min-h-[420px]">
                   <Image src={c.image} alt="" fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="-z-10 object-cover transition duration-[1.4s] ease-[var(--ease-cosmic)] group-hover:scale-110" />
                   <div className="absolute inset-0 -z-10 bg-gradient-to-t from-midnight via-midnight/75 to-midnight/10 transition-opacity duration-700 group-hover:opacity-90" />
                   <span className="mb-auto grid h-12 w-12 place-items-center rounded-full border border-gold/40 bg-midnight/60 text-gold backdrop-blur transition group-hover:bg-gold group-hover:text-midnight"><Icon className="h-5 w-5" /></span>
@@ -134,36 +166,11 @@ export default async function HomePage() {
       </section>
 
       {/* 5 — Consultation booking process */}
-      <section className="relative bg-cosmic-radial py-24 sm:py-32">
+      <section className="relative bg-cosmic-radial py-24 sm:py-36">
         <div className="container-x">
           <SectionHeading eyebrow="Seamless Experience" title="How consultation booking works" lead="A transparent 5-step journey designed for maximum convenience, privacy, and spiritual depth." />
           <div className="mt-16"><BookingSteps /></div>
           <div className="mt-12 text-center" data-reveal><Link href="/book-consultation" className="btn-gold">Book Your Consultation Slot Now <ArrowRight className="h-4 w-4" /></Link></div>
-        </div>
-      </section>
-
-      {/* 6 — Popular consultation packages */}
-      <section className="relative bg-midnight py-24 sm:py-32">
-        <div className="container-x">
-          <SectionHeading eyebrow="Consultation Packages" title="Transparent pricing, personal attention" lead="Every consultation is conducted personally by Guruji. Choose standard (7–15 days) or urgent (within 24 hours) scheduling." />
-          <div className="mt-16 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {consultationPackages.map((p) => (
-              <article key={p.id} data-reveal className={`card-cosmic flex flex-col p-7 ${p.popular ? "ring-1 ring-gold/60" : ""}`}>
-                {p.popular && <span className="absolute -top-3 left-7 rounded-full bg-gold px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-midnight">Most chosen</span>}
-                <span className="grid h-11 w-11 place-items-center rounded-full border border-gold/30 text-gold">{p.mode === "video" ? <Video className="h-5 w-5" /> : <Phone className="h-5 w-5" />}</span>
-                <h3 className="mt-5 font-[family-name:var(--font-display)] text-2xl">{p.title}</h3>
-                <p className="mt-1 text-sm text-lavender">{p.tagline}</p>
-                <div className="mt-6 space-y-2 rounded-xl border border-gold/10 bg-midnight/50 p-4">
-                  <p className="flex items-baseline justify-between"><span className="text-xs text-lavender">Normal · {p.normalTurnaround}</span><span className="font-[family-name:var(--font-display)] text-2xl text-gold-bright">{inr(p.normalPrice)}</span></p>
-                  <p className="flex items-baseline justify-between"><span className="text-xs text-lavender">Urgent · {p.urgentTurnaround}</span><span className="font-[family-name:var(--font-display)] text-xl text-ivory">{inr(p.urgentPrice)}</span></p>
-                </div>
-                <ul className="mt-6 flex-1 space-y-2.5">
-                  {p.features.map((f) => <li key={f} className="flex gap-2 text-sm text-lavender"><Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" />{f}</li>)}
-                </ul>
-                <Link href={`/book-consultation?mode=online&type=${p.mode}&duration=${p.id.split("-")[1]}`} className={`${p.popular ? "btn-gold" : "btn-ghost"} mt-7 w-full`}>Select & Book</Link>
-              </article>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -192,7 +199,8 @@ export default async function HomePage() {
             </div>
           </div>
           <div data-reveal="scale" className="relative mx-auto hidden aspect-square w-full max-w-md lg:block">
-            <SacredGeometry className="absolute inset-0 text-gold/40" />
+            <ZodiacWheel className="absolute inset-0 text-gold/30" />
+            <SacredGeometry spin="rev" className="absolute inset-[12%] text-gold/40" />
             <Image src="/images/guruji-meditation.png" alt="Guruji seated in meditation" fill sizes="440px" className="object-contain p-10" />
           </div>
         </div>
@@ -202,16 +210,23 @@ export default async function HomePage() {
       <section className="relative bg-ivory-2 py-24 text-ink sm:py-32">
         <div className="container-x">
           <SectionHeading tone="light" eyebrow="Client Experiences" title="Real stories, real transformations" lead="Feedback from individuals, families, and professionals across India and abroad who sought clarity from Astrologer Rajat Thakur." />
-          <div className="mt-16 gap-5 md:columns-2 lg:columns-3">
-            {testimonials.map((t) => (
-              <div key={t.name} data-reveal className="mb-5 break-inside-avoid"><TestimonialCard t={t} /></div>
-            ))}
+          <div className="mt-14" data-reveal><TestimonialShowcase items={testimonials} /></div>
+        </div>
+      </section>
+
+      {/* Free Kundli report — lead magnet into paid reports & consultations */}
+      <section className="relative overflow-hidden bg-midnight py-20">
+        <div className="container-x">
+          <div data-reveal className="card-cosmic grid items-center gap-8 overflow-hidden p-8 sm:p-12 lg:grid-cols-[auto_1fr_auto]">
+            <span className="grid h-16 w-16 place-items-center rounded-2xl border border-gold/40 text-gold"><FileText className="h-7 w-7" /></span>
+            <div><p className="eyebrow">Free · instant PDF</p><h2 className="mt-2 font-[family-name:var(--font-display)] text-3xl sm:text-4xl">Download your Janma Kundli</h2><p className="mt-2 text-sm text-lavender">Rashi & Navamsa charts, planetary positions, nakshatra and Mahadasha timeline — calculated precisely, delivered instantly.</p></div>
+            <Link href="/reports" className="btn-gold whitespace-nowrap">Get my free Kundli <ArrowRight className="h-4 w-4" /></Link>
           </div>
         </div>
       </section>
 
       {/* 9 — Certified gemstones */}
-      <section className="relative bg-midnight py-24 sm:py-32">
+      <section className="relative bg-midnight py-24 sm:py-36">
         <div className="container-x">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading align="left" eyebrow="Consecrated Store" title="Certified gemstone collections" lead="100% natural, lab-tested gemstones and Siddh spiritual articles energized in Rishikesh with Vedic mantras." />
@@ -224,7 +239,7 @@ export default async function HomePage() {
       </section>
 
       {/* 10 — Astro Raj Academy */}
-      <section className="relative overflow-hidden bg-cosmic-radial py-24 sm:py-32">
+      <section className="relative overflow-hidden bg-cosmic-radial py-24 sm:py-36">
         <div className="container-x">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading align="left" eyebrow="Astro Raj Vedic Academy" title="Master Vedic science with live mentorship" lead="Practical, authentic certification courses — live interactive batches, certificate of completion and lifetime recording access." />
@@ -237,7 +252,7 @@ export default async function HomePage() {
       </section>
 
       {/* 11 — FAQ */}
-      <section className="relative bg-midnight py-24 sm:py-32">
+      <section className="relative bg-midnight py-24 sm:py-36">
         <div className="container-x grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <SectionHeading align="left" eyebrow="Got Questions?" title="Frequently asked questions" lead="Everything you need to know about our Vedic consultations, Kundli requirements, online pujas, and certified gemstones." />

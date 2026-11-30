@@ -33,7 +33,7 @@ export async function payWithRazorpay(p: { keyId: string; orderId: string; amoun
   });
 }
 
-export async function verifyPayment(entity: "consultation" | "service" | "order", id: string, r: RzpResponse) {
+export async function verifyPayment(entity: "consultation" | "service" | "order" | "report" | "membership", id: string, r: RzpResponse) {
   const res = await fetch("/api/payments/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ entity, id, ...r }) });
   if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "We could not verify the payment. Please contact us with your reference.");
 }

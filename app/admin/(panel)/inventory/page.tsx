@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { requireAdmin } from "@/lib/admin/auth";
 import { AdminHeader, DbNotice, Table, Td } from "@/components/admin/ui";
 import { OverrideForm } from "@/components/admin/AdminControls";
 import { q } from "@/lib/admin/queries";
@@ -8,6 +9,7 @@ import { inr } from "@/lib/format";
 export const metadata = { title: "Products & Inventory" };
 
 export default async function Inventory({ searchParams }: { searchParams: Promise<{ category?: string; q?: string }> }) {
+  await requireAdmin("inventory");
   const sp = await searchParams;
   const { rows, error } = await q<{ slug: string; price: string | null; in_stock: boolean | null }>(`select slug, price, in_stock from product_overrides`);
   const ov = new Map(rows.map((r) => [r.slug, r]));

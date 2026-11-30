@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { inr, discountPct, cn, absoluteUrl } from "@/lib/format";
+import { Money } from "@/lib/prices-client";
 
 export function SectionHeading({
   eyebrow, title, lead, align = "center", tone = "dark", className = "",
@@ -21,7 +22,8 @@ export function SectionHeading({
   );
 }
 
-export function Price({ price, original, size = "md", tone = "dark" }: { price: number; original?: number; size?: "sm" | "md" | "lg"; tone?: "dark" | "light" }) {
+export function Price({ price, original, size = "md", tone = "dark", k }: { price: number; original?: number; size?: "sm" | "md" | "lg"; tone?: "dark" | "light"; k?: string }) {
+  if (k) return <Money k={k} inr={price} compare={original ?? null} className={cn("font-[family-name:var(--font-display)] font-semibold", tone === "dark" ? "text-gold-bright" : "text-ink", size === "lg" ? "text-4xl" : size === "md" ? "text-2xl" : "text-xl")} />;
   const off = discountPct(price, original);
   return (
     <span className="inline-flex flex-wrap items-baseline gap-x-2">

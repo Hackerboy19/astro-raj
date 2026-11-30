@@ -16,7 +16,7 @@ export async function POST(req: Request) {
   try {
     if (evt.event === "payment.captured" && evt.payload.payment) {
       const p = evt.payload.payment.entity;
-      let entity = p.notes?.entity as "consultation" | "service" | "order" | undefined;
+      let entity = p.notes?.entity as import("@/lib/server/payments").Entity | undefined;
       let id = p.notes?.id;
       if ((!entity || !id) && sql) {
         const [row] = await sql<{ entity_type: string; entity_id: string }[]>`select entity_type, entity_id from payments where razorpay_order_id = ${p.order_id}`;

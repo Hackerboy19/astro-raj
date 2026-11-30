@@ -12,11 +12,11 @@ export const publicKeyId = () => KEY_ID();
 const API = () => (process.env.NODE_ENV !== "production" || process.env.RAZORPAY_API_BASE_ALLOW === "1" ? process.env.RAZORPAY_API_BASE : undefined) ?? "https://api.razorpay.com";
 const auth = () => "Basic " + Buffer.from(`${KEY_ID()}:${KEY_SECRET()}`).toString("base64");
 
-export async function createRazorpayOrder(amountInr: number, receipt: string, notes: Record<string, string>) {
+export async function createRazorpayOrder(amount: number, receipt: string, notes: Record<string, string>, currency = "INR") {
   const r = await fetch(`${API()}/v1/orders`, {
     method: "POST",
     headers: { Authorization: auth(), "Content-Type": "application/json" },
-    body: JSON.stringify({ amount: Math.round(amountInr * 100), currency: "INR", receipt: receipt.slice(0, 40), notes }),
+    body: JSON.stringify({ amount: Math.round(amount * 100), currency, receipt: receipt.slice(0, 40), notes }),
     cache: "no-store",
   });
   const data = await r.json();

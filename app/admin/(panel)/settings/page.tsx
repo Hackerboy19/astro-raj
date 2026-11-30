@@ -9,7 +9,8 @@ import { site } from "@/lib/content";
 export const metadata = { title: "System & Roles" };
 
 export default async function Settings() {
-  const role = await requireAdmin();
+  const admin = await requireAdmin("settings");
+  const role = admin.role;
   const dbCheck = await q(`select 1 as ok from consultation_bookings limit 1`);
   const audit = await q(`select * from admin_audit order by created_at desc limit 40`);
   const checks: [string, boolean, string][] = [

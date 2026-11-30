@@ -21,7 +21,7 @@ function useAction() {
   return { run, pending, err };
 }
 
-export function StatusSelect({ entity, id, value, options }: { entity: "consultation" | "service" | "order"; id: string; value: string; options: string[] }) {
+export function StatusSelect({ entity, id, value, options }: { entity: "consultation" | "service" | "order" | "report" | "membership"; id: string; value: string; options: string[] }) {
   const { run, pending, err } = useAction();
   return (
     <span className="inline-flex flex-col">
@@ -76,10 +76,10 @@ export function OverrideForm({ slug, price, inStock, basePrice, baseInStock }: {
 
 export function CouponForm() {
   const { run, pending, err } = useAction();
-  const [f, setF] = useState({ code: "", type: "percent", value: "10", appliesTo: "all", minAmount: "0", maxUses: "", expiresAt: "" });
+  const [f, setF] = useState({ code: "", type: "percent", value: "10", appliesTo: "all", minAmount: "0", maxUses: "", expiresAt: "", referrerEmail: "", referrerName: "" });
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF((p) => ({ ...p, [k]: e.target.value }));
   return (
-    <form className="grid gap-3 sm:grid-cols-4 lg:grid-cols-8" onSubmit={(e) => { e.preventDefault(); run({ action: "coupon", code: f.code, type: f.type, value: Number(f.value), appliesTo: f.appliesTo, minAmount: Number(f.minAmount || 0), maxUses: f.maxUses ? Number(f.maxUses) : null, expiresAt: f.expiresAt || null }); }}>
+    <form className="grid gap-3 sm:grid-cols-4 lg:grid-cols-8" onSubmit={(e) => { e.preventDefault(); run({ action: "coupon", code: f.code, type: f.type, value: Number(f.value), appliesTo: f.appliesTo, minAmount: Number(f.minAmount || 0), maxUses: f.maxUses ? Number(f.maxUses) : null, expiresAt: f.expiresAt || null, referrerEmail: f.referrerEmail || null, referrerName: f.referrerName || null }); }}>
       <input required placeholder="CODE" value={f.code} onChange={set("code")} className="input py-2 uppercase sm:col-span-2" />
       <select value={f.type} onChange={set("type")} className="input py-2"><option value="percent">% off</option><option value="flat">₹ off</option></select>
       <input required type="number" min="1" placeholder="Value" value={f.value} onChange={set("value")} className="input py-2" />
@@ -87,6 +87,8 @@ export function CouponForm() {
       <input type="number" min="0" placeholder="Min ₹" value={f.minAmount} onChange={set("minAmount")} className="input py-2" />
       <input type="number" min="1" placeholder="Max uses" value={f.maxUses} onChange={set("maxUses")} className="input py-2" />
       <input type="date" value={f.expiresAt} onChange={set("expiresAt")} className="input py-2" aria-label="Expires" />
+      <input type="email" placeholder="Referrer email (optional — makes it a referral code)" value={f.referrerEmail} onChange={set("referrerEmail")} className="input py-2 sm:col-span-2 lg:col-span-4" />
+      <input placeholder="Referrer name" value={f.referrerName} onChange={set("referrerName")} className="input py-2 sm:col-span-2 lg:col-span-4" />
       <button disabled={pending} className="btn-gold py-2 sm:col-span-4 lg:col-span-8">{pending ? "Saving…" : "Create coupon"}</button>
       {err && <p className="text-xs text-danger sm:col-span-4">{err}</p>}
     </form>

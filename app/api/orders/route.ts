@@ -6,7 +6,8 @@ import { createRazorpayOrder, publicKeyId, razorpayEnabled } from "@/lib/server/
 import { recordPaymentIntent } from "@/lib/server/payments";
 import { emailEnabled, notify } from "@/lib/server/notify";
 import { rateLimit } from "@/lib/server/rate-limit";
-import { inr } from "@/lib/format";
+import { formatMoney } from "@/lib/currency";
+import { currencyFromRequest } from "@/lib/server/prices";
 
 /** Quote only (no side effects): POST /api/orders?quote=1 */
 export async function POST(req: Request) {
@@ -15,21 +16,22 @@ export async function POST(req: Request) {
 
   const body = await req.json().catch(() => null);
   const parsed = quoteOnly
-    ? orderSchema.pick({ items: true, coupon: true }).extend({ country: orderSchema.shape.address.unwrap().shape.country.optional() }).safeParse(body)
+    ? orderSchema.pick({ items: true, coupon: true, currency: true }).extend({ country: orderSchema.shape.address.unwrap().shape.country.optional() }).safeParse(body)
     : orderSchema.safeParse(body);
   if (!parsed.success) return NextResponse.json({ error: "Please check the highlighted fields", fields: fieldErrors(parsed.error) }, { status: 422 });
   const v = parsed.data as typeof parsed.data & { country?: string; address?: { country: string } };
 
-  const { lines, problems, subtotal, hasPhysical } = await priceCart(v.items);
+  const { lines, problems, subtotal, hasPhysical, currency, currencyFallback } = await priceCart(v.items, v.currency ?? currencyFromRequest(req));
+  const inr = (n: number) => formatMoney(n, currency);
   if (!lines.length) return NextResponse.json({ error: problems[0] ?? "Your cart is empty" }, { status: 400 });
   const country = v.address?.country ?? v.country;
   const domestic = isIndia(country);
-  const shipping = hasPhysical && domestic ? shippingConfig().domestic : 0;
+  const shipping = hasPhysical && domestic && currency === "INR" ? shippingConfig().domestic : 0;
   const needsShippingQuote = hasPhysical && !domestic;
-  const coupon = await applyCoupon(v.coupon || undefined, lines, subtotal);
+  const coupon = await applyCoupon(v.coupon || undefined, lines, subtotal, currency);
   const total = round2(Math.max(0, subtotal - coupon.discount + shipping));
 
-  const quote = { lines, problems, subtotal, shipping, discount: coupon.discount, couponMessage: coupon.message, total, needsShippingQuote };
+  const quote = { lines, problems, subtotal, shipping, discount: coupon.discount, couponMessage: coupon.message, total, needsShippingQuote, currency, currencyFallback };
   if (quoteOnly) return NextResponse.json(quote);
 
   const o = v as unknown as import("@/lib/validation").OrderInput;
@@ -43,9 +45,9 @@ export async function POST(req: Request) {
   try {
     const customerId = await upsertCustomer(sql, { email: o.email, name: o.name, phone: o.phone, country });
     const status = needsShippingQuote ? "awaiting_shipping_quote" : "pending_payment";
-    await sql`insert into orders (id, customer_id, name, email, phone, shipping_address, items, subtotal, shipping, discount, coupon_code, total, status, admin_notes)
+    await sql`insert into orders (id, customer_id, name, email, phone, shipping_address, items, subtotal, shipping, discount, coupon_code, total, currency, country, status, admin_notes)
       values (${id}, ${customerId}, ${o.name}, ${o.email}, ${o.phone}, ${o.address ? sql.json(o.address) : null}, ${sql.json(lines)}, ${subtotal}, ${shipping},
-              ${coupon.discount}, ${coupon.code}, ${total}, ${status}, ${o.notes ?? null})`;
+              ${coupon.discount}, ${coupon.code}, ${total}, ${currency}, ${country ?? null}, ${status}, ${o.notes ?? null})`;
 
     if (needsShippingQuote || !razorpayEnabled()) {
       await notify("order", {
@@ -57,7 +59,7 @@ export async function POST(req: Request) {
     }
 
     try {
-      const rzp = await createRazorpayOrder(total, id, { entity: "order", id });
+      const rzp = await createRazorpayOrder(total, id, { entity: "order", id }, currency);
       await sql`update orders set razorpay_order_id = ${rzp.id} where id = ${id}`;
       await recordPaymentIntent("order", id, rzp.id, total);
       return NextResponse.json({ id, ...quote, status, payment: { provider: "razorpay", keyId: publicKeyId(), orderId: rzp.id, amount: rzp.amount, currency: rzp.currency } });

@@ -4,10 +4,10 @@ import { Mail, MapPin, MessageCircle, Phone, Clock } from "lucide-react";
 import { site, CATEGORY_PAGES, whatsappLink } from "@/lib/content";
 import SacredGeometry from "@/components/motion/SacredGeometry";
 
-export default function Footer() {
+export default function Footer({ hasMembership = false }: { hasMembership?: boolean }) {
   const year = new Date().getFullYear();
   return (
-    <footer className="relative overflow-hidden border-t border-gold/15 bg-midnight">
+    <footer className="pb-20 sm:pb-0 relative overflow-hidden border-t border-gold/15 bg-midnight">
       <SacredGeometry spin="slower" className="pointer-events-none absolute -right-40 -top-40 h-[560px] w-[560px] text-gold/[0.07]" />
       <div className="container-x relative py-16 sm:py-20">
         {/* CTA band */}
@@ -38,7 +38,8 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm">
               {[
                 ["About Astrologer Rajat Thakur", "/about"], ["Kundli & Birth Chart Analysis", "/kundli"], ["Book Live Consultation", "/book-consultation"],
-                ["Consecrated Gemstones & Shop", "/shop"], ["Vedic & Vastu Courses", "/courses"], ["Contact & Directions", "/contact"],
+                ["Consecrated Gemstones & Shop", "/shop"], ["Vedic & Vastu Courses", "/courses"], ["Kundli Reports (Free & Expert)", "/reports"],
+                ...(hasMembership ? [["Membership", "/membership"]] : []), ["My Account & Courses", "/account"], ["Contact & Directions", "/contact"],
               ].map(([l, h]) => <li key={h}><Link href={h} className="text-lavender transition hover:text-gold">{l}</Link></li>)}
             </ul>
           </div>
@@ -66,6 +67,12 @@ export default function Footer() {
           <p className="mb-1 font-semibold uppercase tracking-[0.16em] text-gold/90">Ethical Astrology & Guidance Commitment</p>
           Astrology and Vedic rituals provide spiritual perspectives, self-awareness, and time-honored traditional remedies. They are not intended as substitutes for qualified medical diagnosis, psychological counseling, or licensed financial/legal advisory services. Astrologer Rajat Thakur strictly upholds authentic Vedic methodologies and rejects fear-based predictions or guaranteed instant miracles.
         </div>
+
+        <ul data-reveal className="mt-8 grid gap-3 text-xs text-lavender sm:grid-cols-2 lg:grid-cols-4">
+          {["Payments secured by Razorpay", "Birth details kept strictly confidential", "Consultations 9 AM – 8 PM IST, daily", "Ashram in Rishikesh, Uttarakhand"].map((t) => (
+            <li key={t} className="flex items-center gap-2 rounded-full border border-gold/10 px-4 py-2.5"><span className="h-1.5 w-1.5 rounded-full bg-gold" />{t}</li>
+          ))}
+        </ul>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-gold/10 pt-6 text-xs text-lavender/80 md:flex-row">
           <p>© {year} Astro Raj (Astrologer Rajat Thakur). All rights reserved.</p>

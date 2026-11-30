@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin/auth";
 import { AdminHeader, Badge, DbNotice, Filters, Table, Td } from "@/components/admin/ui";
 import { PromptAction, StatusSelect } from "@/components/admin/AdminControls";
 import { q, fmtDateTime } from "@/lib/admin/queries";
@@ -7,6 +8,7 @@ export const metadata = { title: "Orders" };
 const STATUSES = ["pending_payment", "awaiting_shipping_quote", "paid", "processing", "shipped", "delivered", "cancelled", "refunded"];
 
 export default async function Orders({ searchParams }: { searchParams: Promise<{ status?: string; q?: string }> }) {
+  await requireAdmin("orders");
   const sp = await searchParams;
   const status = STATUSES.includes(sp.status ?? "") ? sp.status : undefined;
   const term = (sp.q ?? "").trim();

@@ -1,5 +1,7 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { usePrices } from "@/lib/prices-client";
+import { formatMoney } from "@/lib/currency";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
@@ -21,14 +23,16 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
   const initialSlug = sp.get("service") && services.some((s) => s.slug === sp.get("service")) ? sp.get("service")! : "personal-consultation";
   const initialSvc = services.find((s) => s.slug === initialSlug)!;
 
-  const [step, setStep] = useState(0);
+  const presetTime = useRef(sp.get("time"));
+  const skipReset = useRef(Boolean(sp.get("date")));
+  const [step, setStep] = useState(sp.get("date") && sp.get("time") ? 2 : 0);
   const [dir, setDir] = useState(1);
   const [serviceSlug, setServiceSlug] = useState(initialSlug);
   const [mode, setMode] = useState<"online" | "offline">(sp.get("mode") === "offline" || !initialSvc?.consult ? "offline" : "online");
   const [callType, setCallType] = useState<"audio" | "video">(sp.get("type") === "video" ? "video" : "audio");
   const [duration, setDuration] = useState<15 | 30>(sp.get("duration") === "30" ? 30 : 15);
   const [urgency, setUrgency] = useState<"normal" | "urgent">(sp.get("urgency") === "urgent" ? "urgent" : "normal");
-  const [slotDate, setSlotDate] = useState("");
+  const [slotDate, setSlotDate] = useState(sp.get("date") ?? "");
   const [slotTime, setSlotTime] = useState("");
   const [slots, setSlots] = useState<string[] | null>(null);
   const [birthDate, setBirthDate] = useState("");
@@ -44,7 +48,7 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [formError, setFormError] = useState("");
-  const [done, setDone] = useState<{ id: string; paid: boolean; amount: number } | null>(null);
+  const [done, setDone] = useState<{ id: string; paid: boolean; amount: number; currency?: string } | null>(null);
   const [pendingPay, setPendingPay] = useState<{ id: string; payment: { keyId: string; orderId: string; amount: number; currency: string } } | null>(null);
   const userTz = typeof window !== "undefined" ? Intl.DateTimeFormat().resolvedOptions().timeZone : "Asia/Kolkata";
   // IST has no DST, so a fixed −330 min offset identifies Indian visitors regardless of tz alias (Asia/Calcutta vs Asia/Kolkata).
@@ -59,18 +63,20 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
   }, []);
 
   const service = services.find((s) => s.slug === serviceSlug)!;
+  const { get: priceOf, currency } = usePrices();
+  const show = (t: PricingTier | undefined) => { const p = t ? priceOf(`consult:${t.id}`, t.price, t.originalPrice) : null; return p ? { text: formatMoney(p.amount, p.currency), compare: p.compareAt ? formatMoney(p.compareAt, p.currency) : null, amount: p.amount, compareAt: p.compareAt } : null; };
   const tier = useMemo(() => pricing.find((t) => t.id === `${callType}-${duration}-${urgency}`), [pricing, callType, duration, urgency]);
   const rule = mode === "offline" ? "offline" : urgency;
   const dates = useMemo(() => allowedDates(rule), [rule]);
   const steps = mode === "offline" ? [0, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5];
   const idx = steps.indexOf(step);
 
-  useEffect(() => { setSlotDate(""); setSlotTime(""); }, [rule]);
+  useEffect(() => { if (skipReset.current) { skipReset.current = false; return; } setSlotDate(""); setSlotTime(""); }, [rule]);
   useEffect(() => {
     if (!slotDate) { setSlots(null); return; }
     let cancelled = false;
     setSlots(null); setSlotTime("");
-    fetch(`/api/slots?date=${slotDate}&urgency=${rule}`).then((r) => r.json()).then((d) => !cancelled && setSlots(d.slots ?? [])).catch(() => !cancelled && setSlots([]));
+    fetch(`/api/slots?date=${slotDate}&urgency=${rule}`).then((r) => r.json()).then((d) => { if (cancelled) return; setSlots(d.slots ?? []); if (presetTime.current && (d.slots ?? []).includes(presetTime.current)) setSlotTime(presetTime.current); presetTime.current = null; }).catch(() => !cancelled && setSlots([]));
     return () => { cancelled = true; };
   }, [slotDate, rule]);
 
@@ -105,7 +111,7 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
     const r = await payWithRazorpay({ ...payment, description: `${service.title} — ${callType} ${duration} min`, prefill: { name, email, contact: phoneNo } });
     await verifyPayment("consultation", id, r);
     setPendingPay(null);
-    setDone({ id, paid: true, amount: payment.amount / 100 });
+    setDone({ id, paid: true, amount: payment.amount / 100, currency: payment.currency });
   }
 
   async function submit() {
@@ -114,7 +120,7 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
       const res = await fetch("/api/bookings", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          serviceSlug, mode, callType: mode === "online" ? callType : undefined, duration: mode === "online" ? duration : undefined,
+          serviceSlug, currency, mode, callType: mode === "online" ? callType : undefined, duration: mode === "online" ? duration : undefined,
           urgency: mode === "online" ? urgency : undefined, slotDate, slotTime, userTimezone: userTz, birthDate, birthTime, birthTimeUnsure: unsure,
           birthPlace: place && { label: place.label, latitude: place.latitude, longitude: place.longitude, timezone: place.timezone },
           query, name, email, phone: phoneNo, country, consent,
@@ -123,7 +129,7 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
       const data = await res.json();
       if (!res.ok) { setFormError(data.error || "Something went wrong"); if (data.fields) setErrors(data.fields); return; }
       if (data.payment) await startPayment(data.id, data.payment);
-      else setDone({ id: data.id, paid: false, amount: data.amount });
+      else setDone({ id: data.id, paid: false, amount: data.amount, currency: data.currency ?? "INR" });
     } catch (e) {
       setFormError((e as Error).message);
     } finally { setBusy(false); }
@@ -212,7 +218,7 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
                             className={`rounded-2xl border p-4 text-left transition ${urgency === u ? "border-gold bg-gold/10" : "border-gold/15 hover:border-gold/40"}`}>
                             <span className="flex items-center justify-between">
                               <span className="flex items-center gap-2 font-semibold">{u === "urgent" ? <Zap className="h-4 w-4 text-gold" /> : <CalendarDays className="h-4 w-4 text-gold" />}{u === "urgent" ? "Urgent" : "Normal"}</span>
-                              <span className="font-[family-name:var(--font-display)] text-xl text-gold-bright">{inr(t.price)}</span>
+                              <span className="font-[family-name:var(--font-display)] text-xl text-gold-bright">{show(t)?.text}</span>
                             </span>
                             <span className="mt-1 block text-xs text-lavender">{t.turnaroundDays} {u === "normal" ? "(regular calendar queue)" : "(priority)"}</span>
                           </button>
@@ -329,7 +335,7 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
           ) : (
             <button type="button" onClick={submit} disabled={busy} className="btn-gold px-7">
               {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />}
-              {mode === "offline" ? "Submit Request" : tier ? `Confirm & Pay ${inr(tier.price)}` : "Confirm"}
+              {mode === "offline" ? "Submit Request" : tier ? `Confirm & Pay ${show(tier)?.text}` : "Confirm"}
             </button>
           )}
         </div>
@@ -344,9 +350,9 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
             <>
               <p className="mt-2 text-sm text-lavender">{callType === "audio" ? "Audio" : "Video"} · {duration} min · {urgency}</p>
               <div className="mt-5 flex items-baseline gap-2">
-                <span className="font-[family-name:var(--font-display)] text-4xl text-gold-bright">{inr(tier.price)}</span>
-                {tier.originalPrice > tier.price && <s className="text-sm text-lavender/85">{inr(tier.originalPrice)}</s>}
-                {discountPct(tier.price, tier.originalPrice) > 0 && <span className="text-xs text-success">{discountPct(tier.price, tier.originalPrice)}% off</span>}
+                <span className="font-[family-name:var(--font-display)] text-4xl text-gold-bright">{show(tier)?.text}</span>
+                {show(tier)?.compare && <s className="text-sm text-lavender/85">{show(tier)?.compare}</s>}
+                {discountPct(show(tier)!.amount, show(tier)!.compareAt ?? undefined) > 0 && <span className="text-xs text-success">{discountPct(show(tier)!.amount, show(tier)!.compareAt ?? undefined)}% off</span>}
               </div>
               <p className="mt-1 text-xs text-lavender">{tier.turnaroundDays}</p>
             </>
@@ -374,7 +380,7 @@ function Field({ id, label, children, hint, error }: { id: string; label: string
   );
 }
 
-function Confirmation({ done, service, mode, slotDate, slotTime, userTz, istUser, whatsapp, name }: { done: { id: string; paid: boolean; amount: number }; service: string; mode: string; slotDate: string; slotTime: string; userTz: string; istUser: boolean; whatsapp: string; name: string }) {
+function Confirmation({ done, service, mode, slotDate, slotTime, userTz, istUser, whatsapp, name }: { done: { id: string; paid: boolean; amount: number; currency?: string }; service: string; mode: string; slotDate: string; slotTime: string; userTz: string; istUser: boolean; whatsapp: string; name: string }) {
   const wa = `${whatsapp.split("?")[0]}?text=${encodeURIComponent(`Hari Om Guruji! My booking ID is ${done.id} (${service}, ${slotDate} ${slotTime} IST).`)}`;
   return (
     <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -385,7 +391,7 @@ function Confirmation({ done, service, mode, slotDate, slotTime, userTz, istUser
       <h2 className="display-md mt-3">Hari Om, {name.split(" ")[0]}. {done.paid ? "Your consultation is confirmed." : "We have your booking request."}</h2>
       <p className="mt-4 text-lavender">Booking ID <strong className="text-gold-bright">{done.id}</strong> · {service}</p>
       <p className="mt-1 text-lavender">{slotDate} · {slotTime} IST{!istUser ? ` (${localTimeLabel(slotDate, slotTime, userTz)} your time)` : ""}</p>
-      {done.paid && <p className="mt-1 text-lavender">Amount paid: {inr(done.amount)}</p>}
+      {done.paid && <p className="mt-1 text-lavender">Amount paid: {formatMoney(done.amount, done.currency ?? "INR")}</p>}
       <p className="mx-auto mt-6 max-w-lg text-sm text-lavender">
         {done.paid
           ? "Guruji will study your Janma Kundli before the session and connect with you at the appointed time. A confirmation has been sent to your email."

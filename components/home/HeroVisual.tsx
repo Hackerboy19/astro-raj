@@ -5,13 +5,17 @@
 import Image from "next/image";
 import SacredGeometry from "@/components/motion/SacredGeometry";
 import Orbits from "@/components/motion/Orbits";
+import ZodiacWheel from "@/components/motion/ZodiacWheel";
 
 export default function HeroVisual({ years }: { years: number }) {
   return (
     <div className="relative mx-auto aspect-[4/5] w-full max-w-[560px]">
       <div className="bloom-in absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(216,185,120,0.38),rgba(73,52,111,0.25)_45%,transparent_70%)] blur-2xl" />
-      <div className="bloom-in absolute inset-0 text-gold/45" style={{ animationDelay: "0.1s" }}>
-        <SacredGeometry className="h-full w-full" />
+      <div className="bloom-in absolute -inset-[6%] text-gold/30" style={{ animationDelay: "0.05s" }}>
+        <ZodiacWheel className="h-full w-full" />
+      </div>
+      <div className="bloom-in absolute inset-[10%] text-gold/40" style={{ animationDelay: "0.15s" }}>
+        <SacredGeometry spin="rev" className="h-full w-full" />
       </div>
       <div className="fade-in absolute inset-x-[-10%] bottom-[2%] hidden h-[46%] opacity-70 sm:block" style={{ animationDelay: "0.6s" }}>
         <Orbits className="h-full w-full" />

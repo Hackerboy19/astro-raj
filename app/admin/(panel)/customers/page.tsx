@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin/auth";
 import { AdminHeader, DbNotice, Table, Td } from "@/components/admin/ui";
 import { q, fmtDate } from "@/lib/admin/queries";
 import { inr } from "@/lib/format";
@@ -5,6 +6,7 @@ import { inr } from "@/lib/format";
 export const metadata = { title: "Customers" };
 
 export default async function Customers({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  await requireAdmin("customers");
   const term = ((await searchParams).q ?? "").trim();
   const { rows, error } = await q(`
     select c.*,

@@ -7,7 +7,8 @@ import { recordPaymentIntent } from "@/lib/server/payments";
 import { emailEnabled, notify } from "@/lib/server/notify";
 import { isSlotAllowed } from "@/lib/scheduling";
 import { rateLimit } from "@/lib/server/rate-limit";
-import { inr } from "@/lib/format";
+import { formatMoney } from "@/lib/currency";
+import { resolvePrice, supportedCurrencies } from "@/lib/server/prices";
 
 export async function POST(req: Request) {
   const limited = rateLimit(req, "bookings", 8, 10 * 60_000);
@@ -26,7 +27,11 @@ export async function POST(req: Request) {
   // Price is always resolved on the server from the published pricing matrix.
   const tier = v.mode === "online" ? getTier(`${v.callType}-${v.duration}-${v.urgency}`) : undefined;
   if (v.mode === "online" && !tier) return NextResponse.json({ error: "Unknown consultation option" }, { status: 400 });
-  const amount = tier?.price ?? 0;
+  let currency = v.currency && supportedCurrencies().includes(v.currency) ? v.currency : "INR";
+  let priced = tier ? await resolvePrice(`consult:${tier.id}`, currency) : null;
+  if (tier && !priced) { currency = "INR"; priced = await resolvePrice(`consult:${tier.id}`, "INR"); }
+  const amount = priced?.amount ?? 0;
+  const inr = (n: number) => formatMoney(n, currency);
 
   const urgencyRule = v.mode === "offline" ? "offline" : v.urgency!;
   if (!isSlotAllowed(v.slotDate, v.slotTime, urgencyRule)) {
@@ -48,10 +53,10 @@ export async function POST(req: Request) {
       if (taken > 0) return NextResponse.json({ error: "Someone just booked this slot. Please choose another time.", fields: { slotTime: "Slot taken" } }, { status: 409 });
       const customerId = await upsertCustomer(sql, { email: v.email, name: v.name, phone: v.phone, country: v.country });
       await sql`
-        insert into consultation_bookings (id, customer_id, name, email, phone, country, service_slug, mode, call_type, duration_minutes, urgency, tier_id, amount,
+        insert into consultation_bookings (id, customer_id, name, email, phone, country, service_slug, mode, call_type, duration_minutes, urgency, tier_id, amount, currency,
           slot_date, slot_time, user_timezone, birth_date, birth_time, birth_time_unsure, birth_place, query, status, payment_status)
         values (${id}, ${customerId}, ${v.name}, ${v.email}, ${v.phone}, ${v.country}, ${service.slug}, ${v.mode}, ${v.callType ?? null}, ${v.duration ?? null},
-          ${v.urgency ?? null}, ${tier?.id ?? null}, ${amount}, ${v.slotDate}, ${v.slotTime}, ${v.userTimezone ?? null}, ${v.birthDate}, ${v.birthTime || null},
+          ${v.urgency ?? null}, ${tier?.id ?? null}, ${amount}, ${currency}, ${v.slotDate}, ${v.slotTime}, ${v.userTimezone ?? null}, ${v.birthDate}, ${v.birthTime || null},
           ${v.birthTimeUnsure}, ${sql.json(v.birthPlace)}, ${v.query}, ${v.mode === "offline" ? "request" : "pending_payment"}, 'unpaid')`;
     }
 
@@ -64,12 +69,12 @@ export async function POST(req: Request) {
 
     if (v.mode === "online" && razorpayEnabled()) {
       try {
-        const order = await createRazorpayOrder(amount, id, { entity: "consultation", id, service: service.slug });
+        const order = await createRazorpayOrder(amount, id, { entity: "consultation", id, service: service.slug }, currency);
         if (sql) {
           await sql`update consultation_bookings set razorpay_order_id = ${order.id} where id = ${id}`;
           await recordPaymentIntent("consultation", id, order.id, amount);
         }
-        return NextResponse.json({ id, amount, payment: { provider: "razorpay", keyId: publicKeyId(), orderId: order.id, amount: order.amount, currency: order.currency } });
+        return NextResponse.json({ id, amount, currency, payment: { provider: "razorpay", keyId: publicKeyId(), orderId: order.id, amount: order.amount, currency: order.currency } });
       } catch (e) {
         // Gateway unreachable: keep the booking as a request so the customer is never lost.
         console.error("razorpay order failed", id, (e as Error).message);
@@ -83,7 +88,7 @@ export async function POST(req: Request) {
       rows: [...summary, ["Amount", amount ? inr(amount) : "To be confirmed"]],
       customerFooter: "Our Rishikesh team will confirm your slot and share payment details on WhatsApp shortly.",
     });
-    return NextResponse.json({ id, amount, payment: null });
+    return NextResponse.json({ id, amount, currency, payment: null });
   } catch (e) {
     console.error("booking failed", id, (e as Error).message);
     return NextResponse.json({ error: "We could not save your booking. Please try again or WhatsApp us." }, { status: 500 });

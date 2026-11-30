@@ -50,7 +50,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             <aside className="card-cosmic overflow-hidden lg:row-span-2 lg:sticky lg:top-28 lg:self-start">
               <div className="relative aspect-[16/10]"><Image src={c.image} alt={c.title} fill priority sizes="(min-width:1024px) 420px, 100vw" className="object-cover" /></div>
               <div className="space-y-4 p-6">
-                <Price price={c.price} original={c.originalPrice} size="lg" />
+                <Price k={`course:${c.slug}`} price={c.price} original={c.originalPrice} size="lg" />
                 <p className="text-xs text-lavender">Inclusive of certificate</p>
                 {buy}
                 <a href={whatsappLink(`Hari Om! I have a question about the ${c.title}.`)} target="_blank" rel="noopener noreferrer" className="btn-ghost w-full">Ask a question</a>
@@ -93,7 +93,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       </section>
       <section className="bg-midnight py-20"><div className="container-x"><h2 className="display-md mb-10">Other programmes</h2><div className="grid gap-5 md:grid-cols-3">{courses.filter((x) => x.slug !== c.slug).slice(0, 3).map((x) => <CourseCard key={x.slug} course={x} />)}</div></div></section>
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-gold/20 bg-midnight/95 p-3 backdrop-blur lg:hidden" style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>
-        <div className="flex items-center gap-3 pr-16"><Price price={c.price} original={c.originalPrice} size="sm" /><div className="flex-1">{buy}</div></div>
+        <div className="flex items-center gap-3 pr-16"><Price k={`course:${c.slug}`} price={c.price} original={c.originalPrice} size="sm" /><div className="flex-1">{buy}</div></div>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>

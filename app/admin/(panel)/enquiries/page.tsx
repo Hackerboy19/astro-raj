@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin/auth";
 import { AdminHeader, Badge, DbNotice, Table, Td } from "@/components/admin/ui";
 import { PromptAction } from "@/components/admin/AdminControls";
 import { q, fmtDateTime } from "@/lib/admin/queries";
@@ -5,6 +6,7 @@ import { q, fmtDateTime } from "@/lib/admin/queries";
 export const metadata = { title: "Enquiries" };
 
 export default async function Enquiries() {
+  await requireAdmin("enquiries");
   const { rows, error } = await q(`select * from enquiries order by (status = 'new') desc, created_at desc limit 300`);
   return (
     <>

@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const statics: [string, number, MetadataRoute.Sitemap[number]["changeFrequency"]][] = [
     ["/", 1, "daily"], ["/about", 0.8, "monthly"], ["/services", 0.9, "weekly"], ["/kundli", 0.9, "monthly"], ["/courses", 0.8, "weekly"],
-    ["/book-consultation", 0.9, "monthly"], ["/shop", 0.9, "daily"], ["/contact", 0.7, "yearly"],
+    ["/book-consultation", 0.9, "monthly"], ["/shop", 0.9, "daily"], ["/contact", 0.7, "yearly"], ["/reports", 0.85, "monthly"],
     ["/privacy-policy", 0.3, "yearly"], ["/terms-and-conditions", 0.3, "yearly"], ["/refund-policy", 0.3, "yearly"], ["/disclaimer", 0.3, "yearly"],
   ];
   return [

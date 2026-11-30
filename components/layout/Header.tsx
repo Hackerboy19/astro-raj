@@ -7,13 +7,15 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, Phone, ShoppingBag, X, MessageCircle, ArrowRight } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { inr } from "@/lib/format";
+import { CurrencySwitcher } from "@/lib/prices-client";
+import AnnouncementBar from "./AnnouncementBar";
 
 type NavItem = { label: string; href: string; submenu?: { label: string; href: string; description: string }[] };
 type MegaService = { href: string; label: string; tagline: string; image: string };
 
 export default function Header({
-  nav, mega, phone, cleanPhone, whatsapp, topline,
-}: { nav: NavItem[]; mega: MegaService[]; phone: string; cleanPhone: string; whatsapp: string; topline: string[] }) {
+  nav, mega, phone, cleanPhone, whatsapp, topline, announcement,
+}: { nav: NavItem[]; mega: MegaService[]; phone: string; cleanPhone: string; whatsapp: string; topline: string[]; announcement?: { text: string; href?: string } }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
@@ -42,6 +44,7 @@ export default function Header({
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
+      {announcement?.text ? <AnnouncementBar text={announcement.text} href={announcement.href} /> : null}
       {/* Top bar */}
       <div className={`hidden overflow-hidden border-b border-gold/10 bg-midnight/90 transition-[max-height,opacity] duration-500 md:block ${scrolled ? "max-h-0 opacity-0" : "max-h-10 opacity-100"}`}>
         <div className="container-x flex h-9 items-center justify-between text-[11px] tracking-wide text-lavender">
@@ -92,6 +95,7 @@ export default function Header({
           </ul>
 
           <div className="flex items-center gap-2">
+            <CurrencySwitcher className="hidden md:inline-flex" />
             <button type="button" onClick={() => setOpen(true)} aria-label={`Open cart, ${count} item${count === 1 ? "" : "s"}`}
               className="relative grid h-10 w-10 place-items-center rounded-full border border-gold/25 text-gold transition hover:border-gold hover:bg-gold/10">
               <ShoppingBag className="h-[18px] w-[18px]" />

@@ -9,6 +9,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // PDF generation reads the self-hosted fonts at runtime
+  outputFileTracingIncludes: { "/api/**": ["./assets/pdf-fonts/**"], "/admin/**": ["./assets/pdf-fonts/**"] },
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [390, 640, 828, 1080, 1440, 1920],

@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import { cinzel, cormorant, manrope } from "./fonts";
 import { CartProvider } from "@/lib/cart";
+import { PriceProvider } from "@/lib/prices-client";
 import MotionRoot from "@/components/motion/MotionRoot";
 import { site } from "@/lib/content";
 import { SITE_URL } from "@/lib/format";
@@ -59,7 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-midnight">Skip to content</a>
-        <CartProvider>{children}</CartProvider>
+        <PriceProvider><CartProvider>{children}</CartProvider></PriceProvider>
         <MotionRoot />
         {ga && (
           <>

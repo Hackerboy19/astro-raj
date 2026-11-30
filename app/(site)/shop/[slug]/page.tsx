@@ -21,10 +21,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: `${p.name} | Astro Raj Sacred Shop`, description: p.shortDescription, alternates: { canonical: `/shop/${p.slug}` }, openGraph: { images: p.images.slice(0, 1) } };
 }
 
+import { getContent } from "@/lib/server/content-store";
+import { Truck } from "lucide-react";
+
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const base = getProduct((await params).slug);
   if (!base) notFound();
-  const [p] = await applyOverrides([base]);
+  const [[p], ship] = await Promise.all([applyOverrides([base]), getContent("shippingInfo")]);
   const related = products.filter((x) => x.category === p.category && x.slug !== p.slug && x.inStock).slice(0, 4);
   const jsonLd = {
     "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.shortDescription, sku: p.sku, image: p.images.map((i) => absoluteUrl(i)),
@@ -42,7 +45,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <p className="eyebrow">{p.categoryLabel}</p>
               <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl leading-tight sm:text-5xl">{p.name}</h1>
               <p className="mt-4 text-lavender">{p.shortDescription}</p>
-              <div className="mt-6"><Price price={p.price} original={p.originalPrice} size="lg" /><p className="mt-1 text-xs text-lavender/80">Inclusive of all taxes{p.sku ? ` · SKU ${p.sku}` : ""}</p></div>
+              <div className="mt-6"><Price k={`product:${p.slug}`} price={p.price} original={p.originalPrice} size="lg" /><p className="mt-1 text-xs text-lavender/80">Inclusive of all taxes{p.sku ? ` · SKU ${p.sku}` : ""}</p></div>
               {p.certified && (
                 <div className="mt-6 flex gap-3 rounded-2xl border border-gold/25 bg-gold/[0.06] p-4">
                   <BadgeCheck className="h-6 w-6 shrink-0 text-gold" />
@@ -56,6 +59,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 <li className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-gold" />Energized in Rishikesh</li>
                 <li className="flex items-center gap-2"><RotateCcw className="h-4 w-4 text-gold" /><Link href="/refund-policy" className="hover:text-gold">Damage replacement policy</Link></li>
               </ul>
+              <div className="mt-6 rounded-2xl border border-gold/12 bg-cosmic/50 p-4 text-xs leading-relaxed text-lavender">
+                <p className="mb-1.5 flex items-center gap-2 font-semibold text-ivory"><Truck className="h-4 w-4 text-gold" />Shipping</p>
+                <p><span className="text-ivory/90">India:</span> {ship.domestic}</p>
+                <p className="mt-1"><span className="text-ivory/90">International:</span> {ship.international}</p>
+              </div>
             </div>
           </div>
         </div>

@@ -69,6 +69,14 @@ export default function MotionRoot() {
           });
         });
 
+        // Image mask transitions: wrapper reveals with a clip-path wipe while the image settles from a slight zoom
+        gsap.utils.toArray<HTMLElement>("[data-mask]").forEach((el) => {
+          const img = el.querySelector("img");
+          const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 85%", once: true } });
+          tl.fromTo(el, { clipPath: el.dataset.mask === "side" ? "inset(0 100% 0 0)" : "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.out" });
+          if (img) tl.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.8, ease: "expo.out" }, 0);
+        });
+
         // SVG draw-on
         gsap.utils.toArray<SVGElement>("[data-draw]").forEach((svg) => {
           const paths = svg.querySelectorAll<SVGGeometryElement>("path, line, polyline, polygon, circle, rect");
