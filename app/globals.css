@@ -1,31 +1,48 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Astro Raj — Premium Cosmic design tokens
+   Astro Raj — Premium Light Vedic design tokens (client brief, Nov 2026)
+   Semantic legacy names are kept so every component re-themes from one place:
+     midnight/cosmic = page & card surfaces · ivory = primary text · lavender = secondary text
+     gold = terracotta accent (text-safe shade) · gold-deep = antique gold
    ------------------------------------------------------------------ */
 @theme {
-  --color-midnight: #0b1026;
-  --color-cosmic: #121a38;
-  --color-cosmic-2: #19234a;
-  --color-purple: #49346f;
-  --color-purple-deep: #2a1f45;
-  --color-gold: #d8b978;
-  --color-gold-bright: #ecd5a0;
-  --color-gold-deep: #a8884a;
-  --color-ivory: #f6f0e5;
-  --color-ivory-2: #ede4d3;
-  --color-lavender: #b8b4c8;
-  --color-ink: #1c1830;
-  --color-success: #7fc8a0;
-  --color-danger: #e59a8c;
+  /* Brand palette */
+  --color-cream: #faf7f0;      /* main background — warm ivory */
+  --color-sand: #f3ebdd;       /* secondary background — soft sandstone */
+  --color-card: #fffdf9;       /* card background — warm white */
+  --color-brown: #38291f;      /* primary text */
+  --color-muted: #6f5f51;      /* secondary text (AA on cream & sand) */
+  --color-terracotta: #a95732; /* primary CTA */
+  --color-saffron: #b57b35;    /* secondary accent */
+  --color-antique: #8b713e;    /* heritage accent */
+  --color-olive: #68734f;      /* natural accent */
+  --color-line: #e6dccb;       /* borders */
+  --color-espresso: #2f231b;   /* footer */
 
-  --font-display: var(--font-cormorant), Georgia, serif;
+  /* Semantic aliases used across components */
+  --color-midnight: #faf7f0;
+  --color-cosmic: #fffdf9;
+  --color-cosmic-2: #f3ebdd;
+  --color-purple: #efe4d2;
+  --color-purple-deep: #e6dccb;
+  --color-gold: #9c4f2d;
+  --color-gold-bright: #84401f;
+  --color-gold-deep: #8b713e;
+  --color-ivory: #38291f;
+  --color-ivory-2: #f3ebdd;
+  --color-lavender: #6f5f51;
+  --color-ink: #38291f;
+  --color-success: #4e6b3a;
+  --color-danger: #a23b2a;
+
+  --font-display: var(--font-cormorant), "Noto Serif Devanagari", Georgia, serif;
   --font-label: var(--font-cinzel), Georgia, serif;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 1.25rem;
-  --shadow-gold: 0 0 0 1px rgb(216 185 120 / 0.18), 0 20px 60px -20px rgb(0 0 0 / 0.6);
-  --shadow-glow: 0 0 40px -6px rgb(216 185 120 / 0.45);
+  --shadow-gold: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 18px 40px -28px rgb(56 41 31 / 0.35);
+  --shadow-glow: 0 22px 48px -26px rgb(169 87 50 / 0.45);
 
   --ease-cosmic: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -48,7 +65,7 @@
     @apply bg-midnight text-ivory font-sans antialiased;
     overflow-x: clip;
   }
-  ::selection { background: rgb(216 185 120 / 0.35); color: #fff; }
+  ::selection { background: rgb(181 123 53 / 0.28); color: #38291f; }
   :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; border-radius: 6px; }
   h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; text-wrap: balance; }
   p { text-wrap: pretty; }
@@ -67,30 +84,30 @@
   .display-md { @apply font-[family-name:var(--font-display)] text-2xl leading-tight sm:text-3xl lg:text-[2.25rem]; }
   .lead { @apply text-base leading-relaxed text-lavender sm:text-lg; }
   .gold-text {
-    background: linear-gradient(100deg, #f3e1b3 0%, #d8b978 40%, #b08f4f 70%, #ecd5a0 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+    color: #9c4f2d; font-style: italic;
   }
-  .gold-rule { @apply h-px w-full; background: linear-gradient(90deg, transparent, rgb(216 185 120 / 0.55), transparent); }
+  .gold-rule { @apply h-px w-full; background: linear-gradient(90deg, transparent, rgb(139 113 62 / 0.45), transparent); }
   .card-cosmic {
-    @apply relative rounded-[var(--radius-card)] border border-gold/15 bg-gradient-to-b from-cosmic/90 to-midnight/90;
+    @apply relative rounded-[var(--radius-card)] border border-line bg-card;
     box-shadow: var(--shadow-gold);
   }
-  .card-ivory { @apply relative rounded-[var(--radius-card)] border border-gold/30 bg-ivory text-ink; }
+  .card-ivory { @apply relative rounded-[var(--radius-card)] border border-line bg-card text-ink; }
   .frame-gold { @apply relative; }
   .frame-gold::after {
-    content: ""; position: absolute; inset: 8px; border: 1px solid rgb(216 185 120 / 0.45); border-radius: inherit; pointer-events: none;
+    content: ""; position: absolute; inset: 8px; border: 1px solid rgb(255 253 249 / 0.7); border-radius: inherit; pointer-events: none;
   }
   .btn-gold {
     @apply btn text-midnight;
-    background: linear-gradient(120deg, #f0dcae, #d8b978 45%, #b8955a);
-    box-shadow: 0 10px 30px -10px rgb(216 185 120 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.4);
+    background: #a95732; color: #fffdf9;
+    box-shadow: 0 10px 24px -14px rgb(169 87 50 / 0.8);
   }
-  .btn-gold:hover { box-shadow: 0 14px 40px -8px rgb(216 185 120 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.5); }
-  .btn-ghost { @apply btn border border-gold/50 text-gold hover:border-gold hover:bg-gold/10; }
+  .btn-gold:hover { background: #934826; box-shadow: 0 14px 30px -14px rgb(169 87 50 / 0.9); }
+  .btn-gold:active { transform: translateY(1px); }
+  .btn-ghost { @apply btn border border-brown/25 bg-card/60 text-brown hover:border-terracotta hover:text-terracotta; }
   .btn-ghost-dark { @apply btn border border-ink/25 text-ink hover:border-ink/60 hover:bg-ink/5; }
-  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-gold/25 bg-gold/[0.06] px-3 py-1 text-xs text-gold-bright; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1 text-xs text-muted; }
   .input {
-    @apply w-full rounded-xl border border-gold/20 bg-midnight/60 px-4 py-3 text-sm text-ivory placeholder:text-lavender/70 outline-none transition focus:border-gold/70 focus:ring-2 focus:ring-gold/20;
+    @apply w-full rounded-xl border border-line bg-card px-4 py-3 text-sm text-brown placeholder:text-muted/70 outline-none transition focus:border-gold/70 focus:ring-2 focus:ring-gold/20;
   }
   .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-lavender; }
   .prose-cosmic { @apply text-lavender leading-relaxed; }
@@ -100,19 +117,19 @@
   .prose-cosmic ul { @apply mb-4 list-disc space-y-1 pl-5 marker:text-gold; }
   .bg-cosmic-radial {
     background:
-      radial-gradient(1200px 600px at 75% -10%, rgb(73 52 111 / 0.55), transparent 60%),
-      radial-gradient(900px 500px at -10% 30%, rgb(18 26 56 / 0.9), transparent 70%),
-      linear-gradient(180deg, #0b1026 0%, #0e1430 60%, #0b1026 100%);
+      radial-gradient(900px 480px at 85% -10%, rgb(181 123 53 / 0.10), transparent 65%),
+      radial-gradient(700px 420px at -10% 20%, rgb(104 115 79 / 0.07), transparent 70%),
+      #faf7f0;
   }
   .noise::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.05; mix-blend-mode: overlay;
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.035; mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
 }
 
 /* Above-the-fold entrances: pure CSS so they never wait for JavaScript (protects LCP). */
 @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@keyframes word-rise { from { transform: translateY(110%) rotate(2deg); } to { transform: none; } }
+@keyframes word-rise { from { transform: translateY(60%); opacity: 0; } to { transform: none; } }
 .rise-in { animation: rise-in 0.9s var(--ease-cosmic) both; }
 @keyframes bloom { from { opacity: 0; transform: scale(0.72) rotate(-30deg); } to { opacity: 1; transform: none; } }
 @keyframes unmask { from { clip-path: inset(100% 0 0 0); transform: translateY(40px); } to { clip-path: inset(0 0 0 0); transform: none; } }
@@ -135,4 +152,4 @@ html.js-motion [data-reveal] { opacity: 0; transform: translateY(28px); }
 }
 
 /* Scrollbar */
-* { scrollbar-color: rgb(216 185 120 / 0.35) transparent; scrollbar-width: thin; }
+* { scrollbar-color: rgb(139 113 62 / 0.4) transparent; scrollbar-width: thin; }

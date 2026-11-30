@@ -39,7 +39,7 @@ export default function PlaceSearch({ value, onChange, required, id: idProp }: {
   return (
     <div className="relative">
       <div className="relative">
-        <MapPin className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gold/70" />
+        <MapPin className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gold" />
         <input
           id={id} role="combobox" aria-expanded={open} aria-controls={`${id}-list`} aria-autocomplete="list" autoComplete="off" required={required}
           className="input pl-10" placeholder="Start typing your city of birth…" value={q}
@@ -61,14 +61,14 @@ export default function PlaceSearch({ value, onChange, required, id: idProp }: {
             <li key={`${p.latitude},${p.longitude}`} role="option" aria-selected={i === active}
               onMouseDown={(e) => { e.preventDefault(); pick(p); }} onMouseEnter={() => setActive(i)}
               className={`cursor-pointer rounded-lg px-3 py-2.5 text-sm ${i === active ? "bg-gold/15 text-ivory" : "text-lavender"}`}>
-              {p.label}<span className="ml-2 text-[11px] text-lavender/85">{p.latitude.toFixed(2)}, {p.longitude.toFixed(2)} · {p.timezone}</span>
+              {p.label}<span className="ml-2 text-[11px] text-lavender">{p.latitude.toFixed(2)}, {p.longitude.toFixed(2)} · {p.timezone}</span>
             </li>
           ))}
         </ul>
       )}
       {open && !loading && items.length === 0 && q.length > 1 && <p className="mt-2 text-xs text-lavender">No matching place found. Try the nearest larger town.</p>}
       {err && <p className="mt-2 text-xs text-danger">{err}</p>}
-      {value && <p className="mt-1.5 text-[11px] text-lavender/80">Selected: {value.latitude.toFixed(4)}°, {value.longitude.toFixed(4)}° · Time zone {value.timezone}</p>}
+      {value && <p className="mt-1.5 text-[11px] text-lavender">Selected: {value.latitude.toFixed(4)}°, {value.longitude.toFixed(4)}° · Time zone {value.timezone}</p>}
     </div>
   );
 }

@@ -60,8 +60,8 @@ export default async function CoursePlayer({ params, searchParams }: { params: P
                 <ul className="space-y-1">{lessons.filter((l) => l.module_title === m).map((l) => (
                   <li key={l.id}>{canSee(l) ? (
                     <Link href={`?l=${l.id}`} className={`flex items-center gap-2 rounded-lg px-2 py-2 text-sm ${current?.id === l.id ? "bg-gold/15 text-ivory" : "text-lavender hover:text-ivory"}`}>
-                      {done.has(Number(l.id)) ? <CheckCircle2 className="h-4 w-4 shrink-0 text-success" /> : current?.id === l.id ? <PlayCircle className="h-4 w-4 shrink-0 text-gold" /> : <Circle className="h-4 w-4 shrink-0 text-gold/40" />}{l.title}<span className="ml-auto text-[10px]">{l.duration}</span></Link>
-                  ) : <span className="flex items-center gap-2 px-2 py-2 text-sm text-lavender/60"><Lock className="h-4 w-4" />{l.title}</span>}</li>
+                      {done.has(Number(l.id)) ? <CheckCircle2 className="h-4 w-4 shrink-0 text-success" /> : current?.id === l.id ? <PlayCircle className="h-4 w-4 shrink-0 text-gold" /> : <Circle className="h-4 w-4 shrink-0 text-gold" />}{l.title}<span className="ml-auto text-[10px]">{l.duration}</span></Link>
+                  ) : <span className="flex items-center gap-2 px-2 py-2 text-sm text-lavender"><Lock className="h-4 w-4" />{l.title}</span>}</li>
                 ))}</ul>
               </div>
             ))}

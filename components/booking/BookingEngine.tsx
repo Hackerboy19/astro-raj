@@ -145,7 +145,7 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
           {steps.map((s, i) => (
             <li key={s} className="flex-1">
               <div className={`h-1 transition-colors duration-500 ${i <= idx ? "bg-gold" : "bg-gold/10"}`} />
-              <p className={`hidden px-2 py-3 text-center text-[11px] uppercase tracking-[0.14em] sm:block ${i === idx ? "text-gold" : i < idx ? "text-ivory/80" : "text-lavender/75"}`} aria-current={i === idx ? "step" : undefined}>{STEP_LABELS[s]}</p>
+              <p className={`hidden px-2 py-3 text-center text-[11px] uppercase tracking-[0.14em] sm:block ${i === idx ? "text-gold" : i < idx ? "text-ivory" : "text-lavender"}`} aria-current={i === idx ? "step" : undefined}>{STEP_LABELS[s]}</p>
             </li>
           ))}
         </ol>
@@ -168,7 +168,7 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
                   <fieldset>
                     <legend className="label">How would you like to meet?</legend>
                     <div className="grid gap-3 sm:grid-cols-2">
-                      {([["online", "Online consultation", "Audio or HD video call from anywhere in the world", Video], ["offline", "In-person / On-site", "Visit Guruji’s office in Rishikesh or request an on-site visit", Building2]] as const).map(([val, title, desc, Icon]) => (
+                      {([["online", "Online consultation", "Audio or HD video call from anywhere in the world", Video], ["offline", "In-person / On-site", "Visit Rajat Thakur’s office in Rishikesh or request an on-site visit", Building2]] as const).map(([val, title, desc, Icon]) => (
                         <label key={val} className={`relative flex cursor-pointer gap-4 rounded-2xl border p-5 transition ${mode === val ? "border-gold bg-gold/10" : "border-gold/15 hover:border-gold/40"} ${val === "online" && !service.consult ? "pointer-events-none opacity-40" : ""}`}>
                           <input type="radio" name="mode" value={val} checked={mode === val} onChange={() => setMode(val)} className="sr-only" disabled={val === "online" && !service.consult} />
                           <Icon className="h-6 w-6 shrink-0 text-gold" />
@@ -270,7 +270,7 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
               {step === 3 && (
                 <div className="space-y-6">
                   <h2 className="display-md">Your birth particulars</h2>
-                  <p className="text-sm text-lavender">Guruji prepares your Janma Kundli, Navamsha and current Mahadasha before the session. These details are kept confidential and visible only to Guruji’s team.</p>
+                  <p className="text-sm text-lavender">Rajat Thakur prepares your Janma Kundli, Navamsha and current Mahadasha before the session. These details are kept confidential and visible only to Rajat Thakur’s team.</p>
                   <div className="grid gap-5 sm:grid-cols-2">
                     <Field error={errors.birthDate} id="birthDate" label="Date of birth"><input id="birthDate" type="date" className="input" max={new Date().toISOString().slice(0, 10)} min="1900-01-01" value={birthDate} onChange={(e) => setBirthDate(e.target.value)} /></Field>
                     <Field error={errors.birthTime} id="birthTime" label="Time of birth">
@@ -279,7 +279,7 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
                     </Field>
                   </div>
                   <Field error={errors.birthPlace} id="birthPlace" label="Place of birth"><PlaceSearch id="birthPlace" value={place} onChange={setPlace} /></Field>
-                  <Field error={errors.query} id="query" label="Your main questions" hint="Career, marriage, health, business — share what matters most so Guruji can prepare.">
+                  <Field error={errors.query} id="query" label="Your main questions" hint="Career, marriage, health, business — share what matters most so Rajat Thakur can prepare.">
                     <textarea id="query" rows={4} className="input resize-y" value={query} onChange={(e) => setQuery(e.target.value)} maxLength={2000} />
                   </Field>
                 </div>
@@ -351,7 +351,7 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
               <p className="mt-2 text-sm text-lavender">{callType === "audio" ? "Audio" : "Video"} · {duration} min · {urgency}</p>
               <div className="mt-5 flex items-baseline gap-2">
                 <span className="font-[family-name:var(--font-display)] text-4xl text-gold-bright">{show(tier)?.text}</span>
-                {show(tier)?.compare && <s className="text-sm text-lavender/85">{show(tier)?.compare}</s>}
+                {show(tier)?.compare && <s className="text-sm text-lavender">{show(tier)?.compare}</s>}
                 {discountPct(show(tier)!.amount, show(tier)!.compareAt ?? undefined) > 0 && <span className="text-xs text-success">{discountPct(show(tier)!.amount, show(tier)!.compareAt ?? undefined)}% off</span>}
               </div>
               <p className="mt-1 text-xs text-lavender">{tier.turnaroundDays}</p>
@@ -374,7 +374,7 @@ function Field({ id, label, children, hint, error }: { id: string; label: string
     <div>
       <label htmlFor={id} className="label">{label}</label>
       {children}
-      {hint && !error && <p className="mt-1.5 text-[11px] text-lavender/70">{hint}</p>}
+      {hint && !error && <p className="mt-1.5 text-[11px] text-lavender">{hint}</p>}
       {error && <p role="alert" className="mt-1.5 text-xs text-danger">{error}</p>}
     </div>
   );
@@ -394,7 +394,7 @@ function Confirmation({ done, service, mode, slotDate, slotTime, userTz, istUser
       {done.paid && <p className="mt-1 text-lavender">Amount paid: {formatMoney(done.amount, done.currency ?? "INR")}</p>}
       <p className="mx-auto mt-6 max-w-lg text-sm text-lavender">
         {done.paid
-          ? "Guruji will study your Janma Kundli before the session and connect with you at the appointed time. A confirmation has been sent to your email."
+          ? "Rajat Thakur will study your Janma Kundli before the session and connect with you at the appointed time. A confirmation has been sent to your email."
           : mode === "offline"
             ? "The Rishikesh team will confirm your in-person slot, dakshina and directions on WhatsApp."
             : "Our team will confirm your slot and share secure payment details on WhatsApp shortly."}

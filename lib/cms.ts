@@ -15,7 +15,7 @@ export const CMS_KEYS = [
       lead: "Personalized Vedic Astrology, Kundli Analysis, Sacred Pujas & Spiritual Guidance by Astrologer Rajat Thakur. Compassionate, non-fear-based insights from the banks of holy Maa Ganga in Rishikesh." } },
   { key: "consultationNote", label: "Consultation selector note", help: "Reassurance line under the homepage consultation selector.",
     schema: z.string().trim().max(240).nullable(),
-    default: "Guruji personally studies your Janma Kundli, Navamsha and current Mahadasha before every session. Reschedule up to 24 hours before your slot." },
+    default: "Rajat Thakur personally studies your Janma Kundli, Navamsha and current Mahadasha before every session. Reschedule up to 24 hours before your slot." },
   { key: "shippingInfo", label: "Shipping information", help: "Shown on product pages and at checkout.",
     schema: z.object({ domestic: str(300), international: str(300) }).nullable(),
     default: { domestic: "Consecrated articles are energized in Rishikesh before dispatch. Tracking details are shared once your order ships.",

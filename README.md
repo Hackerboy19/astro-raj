@@ -23,6 +23,7 @@ npm run dev                       # http://localhost:3000
 | `npm run db:migrate` | Create/upgrade database tables (idempotent) |
 | `npm run test:kundli` | Kundli engine self-checks (ascendant vs. sunrise, ayanamsa, time zones) |
 | `node scripts/smoke-test.mjs` | End-to-end API test (see header of the file) |
+| `node scripts/smoke-test-v2.mjs` | Pricing/currency, reports, memberships, staff roles, CMS, academy, referrals (local DB only) |
 | `npm run sync:live` | Re-import content from the old site (manual GitHub Action; refuses partial imports) |
 
 ## Project map

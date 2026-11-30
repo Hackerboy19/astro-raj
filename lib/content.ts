@@ -66,7 +66,7 @@ export const courses = coursesJson as unknown as Course[];
 
 /** Category landing pages keep their original URLs. */
 export const CATEGORY_PAGES: { slug: string; id: CategoryId; label: string; navLabel: string; blurb: string; image: string; tagline: string }[] = [
-  { slug: "astrology-consultation", id: "astrology", label: "Astrology Consultation", navLabel: "Vedic Astrology", tagline: "Career • Marriage • Kundli • Life Path", blurb: "Direct 1-on-1 consultation with Guruji. Thorough examination of Janma Kundli, Navamsha, and current Mahadasha for practical clarity without fear.", image: "/images/vedic-janam-kundli.jpg" },
+  { slug: "astrology-consultation", id: "astrology", label: "Astrology Consultation", navLabel: "Vedic Astrology", tagline: "Career • Marriage • Kundli • Life Path", blurb: "Direct 1-on-1 consultation with Rajat Thakur. Thorough examination of Janma Kundli, Navamsha, and current Mahadasha for practical clarity without fear.", image: "/images/vedic-janam-kundli.jpg" },
   { slug: "vastu-consultation", id: "vastu", label: "Vastu Shastra Consultation", navLabel: "Vastu Shastra", tagline: "Homes • Offices • Factories • Non-Demolition", blurb: "Scientific & Vedic spatial energy alignment for residential and commercial premises. Balance the 16 zones and 5 elements without breaking walls.", image: "/images/services/vastu-consultation.jpg" },
   { slug: "online-puja", id: "puja", label: "Pooja Services & Havans", navLabel: "Pooja & Havans", tagline: "Shri Vidya • Baglamukhi • Vastu • Havans", blurb: "Traditional Vedic havans conducted on the banks of Maa Ganga in Rishikesh with personalized Gotra Sankalp. Join online live or attend in-person.", image: "/images/services/pooja-services-havans.jpg" },
   { slug: "mantra-diksha", id: "mantra-diksha", label: "Mantra Diksha & Sadhana", navLabel: "Mantra Diksha", tagline: "Dash Mahavidya • Bhairav • Shiv • Ganesh", blurb: "Sacred Gurumukhi initiation under the Shankaracharya tradition. Receive authentic Beej Mantras, Nyasa Vidhi, and daily sadhana disciplines.", image: "/images/services/swarnakarshan-bhairav.jpg" },
@@ -109,3 +109,9 @@ export const STATS = [
 
 export const whatsappLink = (message: string = site.whatsappMessage) =>
   `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+/** Client-approved service naming used in navigation, cards and footer (URLs unchanged). */
+export const SERVICE_NAMES: Record<CategoryId, string> = {
+  astrology: "Astrology & Kundli Consultation", vastu: "Vastu Consultation", puja: "Pooja & Havans",
+  "mantra-diksha": "Mantra Diksha & Sadhana", ayurveda: "Ayurveda Consultation", gemstones: "Certified Vedic Gemstones",
+};

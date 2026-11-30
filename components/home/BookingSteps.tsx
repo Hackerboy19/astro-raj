@@ -10,7 +10,7 @@ const STEPS = [
   { icon: CalendarClock, title: "Select Urgency & Date Slot", text: "Pick standard turnaround (7–15 days) or Urgent Consultation (within 24 hours), then select your preferred time slot." },
   { icon: ScrollText, title: "Enter Birth Particulars", text: "Provide accurate Date of Birth, Time of Birth, and Place of Birth along with your main queries for prior chart preparation." },
   { icon: CreditCard, title: "Secure Checkout", text: "Complete payment smoothly through Razorpay using UPI, Cards, Net Banking, or Wallets with instant digital confirmation." },
-  { icon: PhoneCall, title: "Direct 1-on-1 Consultation", text: "Guruji connects with you directly at the appointed time with personalized chart findings, remedies, and dedicated Q&A." },
+  { icon: PhoneCall, title: "Direct 1-on-1 Consultation", text: "Rajat Thakur connects with you directly at the appointed time with personalized chart findings, remedies, and dedicated Q&A." },
 ];
 
 export default function BookingSteps() {

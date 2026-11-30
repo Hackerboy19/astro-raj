@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
-export const viewport: Viewport = { themeColor: "#0b1026", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#faf7f0", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 const orgJsonLd = {
   "@context": "https://schema.org",

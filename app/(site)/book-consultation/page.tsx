@@ -21,8 +21,8 @@ export default function BookConsultationPage() {
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Book Consultation" }]}
         eyebrow="Private 1-on-1 guidance"
-        title={<>Book your consultation with <em className="gold-text">Guruji</em></>}
-        lead="Audio or HD video • 15 or 30 minutes • Normal or 24-hour urgent turnaround • 100% confidential. Guruji personally studies your Janma Kundli, Navamsha and Mahadasha before connecting with you."
+        title={<>Book your consultation with <em className="gold-text">Rajat Thakur</em></>}
+        lead="Audio or HD video • 15 or 30 minutes • Normal or 24-hour urgent turnaround • 100% confidential. Rajat Thakur personally studies your Janma Kundli, Navamsha and Mahadasha before connecting with you."
       />
       <section className="relative bg-midnight pb-24">
         <div className="container-x -mt-6">

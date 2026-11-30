@@ -17,7 +17,7 @@ export default function CoursesPage() {
         title={<>Master Vedic science with <em className="gold-text">live mentorship</em></>}
         lead="Practical, authentic certification courses designed to transform enthusiastic learners into confident professional astrologers, Vastu consultants and spiritual practitioners." image="/images/courses/ultimate-astrology.jpg">
         <ul className="mt-9 flex flex-wrap gap-2">
-          {[[Video, "Live interactive batches"], [Award, "Certificate of completion"], [MonitorPlay, "Lifetime recording access"], [Users, "Direct guidance from Guruji"]].map(([I, t]) => {
+          {[[Video, "Live interactive batches"], [Award, "Certificate of completion"], [MonitorPlay, "Lifetime recording access"], [Users, "Direct guidance from Rajat Thakur"]].map(([I, t]) => {
             const Icon = I as typeof Video;
             return <li key={t as string} className="chip"><Icon className="h-3.5 w-3.5" />{t as string}</li>;
           })}

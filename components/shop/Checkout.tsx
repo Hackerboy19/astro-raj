@@ -115,7 +115,7 @@ export default function Checkout() {
             ))}
           </ul>
           <div className="mt-4 flex gap-2">
-            <label className="relative flex-1"><span className="sr-only">Coupon code</span><Tag className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gold/70" /><input value={coupon} onChange={(e) => setCoupon(e.target.value.toUpperCase())} placeholder="Coupon code" className="input py-2.5 pl-9" /></label>
+            <label className="relative flex-1"><span className="sr-only">Coupon code</span><Tag className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gold" /><input value={coupon} onChange={(e) => setCoupon(e.target.value.toUpperCase())} placeholder="Coupon code" className="input py-2.5 pl-9" /></label>
             <button type="button" onClick={() => setAppliedCoupon(coupon.trim())} className="btn-ghost px-4 py-2 text-xs">Apply</button>
           </div>
           {appliedCoupon && quote?.couponMessage && <p className={`mt-2 text-xs ${quote.discount > 0 ? "text-success" : "text-danger"}`}>{quote.couponMessage}</p>}
@@ -127,7 +127,7 @@ export default function Checkout() {
           </dl>
           {quote?.problems?.length ? <p role="alert" className="mt-3 text-xs text-danger">{quote.problems.join(". ")}</p> : null}
           <label className="mt-5 flex gap-2.5 text-xs text-lavender">
-            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 accent-[#d8b978]" />
+            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 accent-[#a95732]" />
             <span>I agree to the <Link href="/terms-and-conditions" className="text-gold underline">Terms</Link> and <Link href="/refund-policy" className="text-gold underline">Refund Policy</Link>.</span>
           </label>
           {errors.consent && <p role="alert" className="mt-1 text-xs text-danger">{errors.consent}</p>}

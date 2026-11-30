@@ -45,19 +45,19 @@ export default function ShopBrowser({ products, categories }: { products: Produc
           <div className="flex gap-2">
             <label className="relative flex-1 lg:w-56">
               <span className="sr-only">Search products</span>
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gold/70" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gold" />
               <input value={q} onChange={(e) => { setQ(e.target.value); setLimit(24); }} placeholder="Search gemstones, malas…" className="input py-2.5 pl-9" />
             </label>
             <label className="relative">
               <span className="sr-only">Sort</span>
-              <SlidersHorizontal className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gold/70" />
+              <SlidersHorizontal className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gold" />
               <select value={sort} onChange={(e) => setSort(e.target.value as keyof typeof SORTS)} className="input appearance-none py-2.5 pl-9 pr-4">
                 {Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
             </label>
           </div>
         </div>
-        <label className="mt-3 inline-flex items-center gap-2 text-xs text-lavender"><input type="checkbox" checked={inStockOnly} onChange={(e) => setInStockOnly(e.target.checked)} className="accent-[#d8b978]" />In stock only</label>
+        <label className="mt-3 inline-flex items-center gap-2 text-xs text-lavender"><input type="checkbox" checked={inStockOnly} onChange={(e) => setInStockOnly(e.target.checked)} className="accent-[#a95732]" />In stock only</label>
       </div>
 
       <h2 className="sr-only">Products</h2>

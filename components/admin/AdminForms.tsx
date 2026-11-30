@@ -159,7 +159,7 @@ export function ReportUpload({ id }: { id: string }) {
       setMsg(r.ok ? { ok: true, text: "Uploaded" } : { ok: false, text: d.error ?? "Upload failed" }); if (r.ok) router.refresh();
     }}>
       <input type="hidden" name="id" value={id} />
-      <input type="file" name="file" accept="application/pdf" required className="max-w-[180px] text-[11px]" aria-label="Guruji's report PDF" />
+      <input type="file" name="file" accept="application/pdf" required className="max-w-[180px] text-[11px]" aria-label="Rajat Thakur's report PDF" />
       <button disabled={busy} className="rounded-lg border border-gold/30 px-2.5 py-1 text-xs text-gold">{busy ? "…" : "Upload"}</button><Msg m={msg} />
     </form>
   );

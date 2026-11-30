@@ -27,7 +27,6 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
     provider: { "@type": "Organization", name: "Astro Raj", sameAs: absoluteUrl("/") },
     offers: { "@type": "Offer", price: c.price, priceCurrency: "INR", category: "Paid", url: absoluteUrl(`/courses/${c.slug}`) },
     hasCourseInstance: { "@type": "CourseInstance", courseMode: c.mode, courseWorkload: c.duration },
-    aggregateRating: { "@type": "AggregateRating", ratingValue: c.rating, reviewCount: c.reviewsCount },
   };
   const buy = <AddToCartButton line={{ kind: "course", slug: c.slug, name: c.title, price: c.price, image: c.image }} label="Enroll Now" className="w-full py-3.5" />;
   return (
@@ -41,9 +40,8 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               <h1 className="mt-5 font-[family-name:var(--font-display)] text-4xl leading-tight sm:text-5xl lg:text-6xl">{c.title}</h1>
               <p className="lead mt-5">{c.shortDescription}</p>
               <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm text-lavender">
-                <li className="flex items-center gap-1.5"><Star className="h-4 w-4 fill-gold text-gold" />{c.rating} ({c.reviewsCount} reviews)</li>
-                <li className="flex items-center gap-1.5"><Users className="h-4 w-4 text-gold" />{c.studentsEnrolled.toLocaleString("en-IN")}+ students</li>
                 <li className="flex items-center gap-1.5"><Clock className="h-4 w-4 text-gold" />{c.duration}</li>
+                <li className="flex items-center gap-1.5"><MonitorPlay className="h-4 w-4 text-gold" />{c.mode}</li>
                 <li className="flex items-center gap-1.5"><Languages className="h-4 w-4 text-gold" />{c.language}</li>
               </ul>
             </div>
@@ -56,7 +54,6 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                 <a href={whatsappLink(`Hari Om! I have a question about the ${c.title}.`)} target="_blank" rel="noopener noreferrer" className="btn-ghost w-full">Ask a question</a>
                 <ul className="space-y-2.5 border-t border-gold/10 pt-4 text-sm text-lavender">
                   <li className="flex gap-2"><MonitorPlay className="h-4 w-4 text-gold" />{c.mode}</li>
-                  {c.batchStartDate && <li className="flex gap-2"><CalendarClock className="h-4 w-4 text-gold" />{c.batchStartDate}</li>}
                   <li className="flex gap-2"><Award className="h-4 w-4 text-gold" />{c.certificateProvided ? "Certificate of completion" : "No certificate"}</li>
                   <li className="flex gap-2"><Globe className="h-4 w-4 text-gold" />{c.curriculum.length} modules · {lessons} lessons</li>
                 </ul>
@@ -77,7 +74,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                         <span><span className="block text-[11px] uppercase tracking-[0.16em] text-gold">{m.duration}</span><span className="font-[family-name:var(--font-display)] text-xl">{m.title}</span></span>
                         <span className="text-xs text-lavender">{m.lessons.length} lessons</span>
                       </summary>
-                      <ol className="space-y-2 px-5 pb-5">{m.lessons.map((l, j) => <li key={j} className="flex gap-3 text-sm text-lavender"><span className="text-gold/70 tabular-nums">{String(j + 1).padStart(2, "0")}</span>{l}</li>)}</ol>
+                      <ol className="space-y-2 px-5 pb-5">{m.lessons.map((l, j) => <li key={j} className="flex gap-3 text-sm text-lavender"><span className="text-gold tabular-nums">{String(j + 1).padStart(2, "0")}</span>{l}</li>)}</ol>
                     </details>
                   ))}
                 </div>

@@ -47,16 +47,16 @@ export default function KundliPage() {
         </div>
       </section>
 
-      <section className="bg-ivory py-24 text-ink">
+      <section className="bg-sand py-24 text-ink">
         <div className="container-x">
           <SectionHeading tone="light" eyebrow="No fear, only understanding" title="Demystifying common planetary doshas" lead="Astrologer Rajat Thakur rejects commercial fear tactics. Here is how ancient texts actually approach planetary afflictions." />
           <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {doshas.map((s) => (
-              <div key={s.h} data-reveal className="rounded-[var(--radius-card)] border border-gold-deep/25 bg-white/70 p-6"><h3 className="font-[family-name:var(--font-display)] text-2xl">{s.h}</h3><p className="mt-2 text-sm leading-relaxed text-ink/70">{s.p}</p></div>
+              <div key={s.h} data-reveal className="rounded-[var(--radius-card)] border border-gold-deep/25 bg-card p-6"><h3 className="font-[family-name:var(--font-display)] text-2xl">{s.h}</h3><p className="mt-2 text-sm leading-relaxed text-lavender">{s.p}</p></div>
             ))}
           </div>
           <div data-reveal className="mt-14 flex flex-col items-center gap-5 rounded-[var(--radius-card)] bg-midnight p-8 text-center text-ivory sm:p-12">
-            <Image src="/images/logo/logo-dark.png" alt="" width={1018} height={260} className="h-10 w-auto" />
+            <Image src="/images/logo/logo-saffron.png" alt="" width={1056} height={260} className="h-10 w-auto" />
             <p className="max-w-2xl font-[family-name:var(--font-display)] text-3xl">To begin your reading: exact date of birth, accurate time of birth (AM/PM), and city / country of birth.</p>
             <Link href="/book-consultation?service=kundli-analysis&mode=online" className="btn-gold">Book In-depth Kundli Analysis <ArrowRight className="h-4 w-4" /></Link>
           </div>

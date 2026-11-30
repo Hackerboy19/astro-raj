@@ -59,7 +59,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
             {reports.length === 0 ? <Empty>No reports yet. <Link href="/reports" className="text-gold underline">Get your free Kundli</Link></Empty> : (
               <ul className="divide-y divide-gold/10">{reports.map((r) => (
                 <li key={r.id} className="flex items-center justify-between gap-3 py-3 text-sm"><span>{r.report_code.replace(/-/g, " ")}<br /><span className="text-xs text-lavender">{r.id} · {r.status.replace(/_/g, " ")}</span></span>
-                  {r.status === "delivered" ? <a href={`/api/reports/download?id=${r.id}`} className="btn-ghost px-3 py-1.5 text-xs"><Download className="h-3.5 w-3.5" />PDF</a> : <span className="text-xs text-gold">Being prepared by Guruji</span>}</li>))}</ul>
+                  {r.status === "delivered" ? <a href={`/api/reports/download?id=${r.id}`} className="btn-ghost px-3 py-1.5 text-xs"><Download className="h-3.5 w-3.5" />PDF</a> : <span className="text-xs text-gold">Being prepared by Rajat Thakur</span>}</li>))}</ul>
             )}
           </Card>
           <Card icon={CalendarCheck} title="My consultations">

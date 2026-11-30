@@ -38,8 +38,8 @@ export default function NorthIndianChart({ positions, lagnaSign, mode = "D1", ti
     <figure className="w-full">
       <svg ref={ref} viewBox="0 0 400 400" role="img" aria-label={title ?? `${mode} chart`} className="h-auto w-full">
         <defs>
-          <linearGradient id="kgold" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#f0dcae" /><stop offset="1" stopColor="#b8955a" /></linearGradient>
-          <radialGradient id="kbg"><stop offset="0" stopColor="#1d2650" /><stop offset="1" stopColor="#0f1531" /></radialGradient>
+          <linearGradient id="kgold" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#b57b35" /><stop offset="1" stopColor="#8b713e" /></linearGradient>
+          <radialGradient id="kbg"><stop offset="0" stopColor="#fffdf9" /><stop offset="1" stopColor="#f3ebdd" /></radialGradient>
         </defs>
         <rect x="4" y="4" width="392" height="392" rx="10" fill="url(#kbg)" />
         <g fill="none" stroke="url(#kgold)" strokeWidth="1.4">
@@ -53,7 +53,7 @@ export default function NorthIndianChart({ positions, lagnaSign, mode = "D1", ti
           const list = byHouse[i] ?? [];
           return (
             <g key={i}>
-              <text data-sign x={h.s[0]} y={h.s[1]} textAnchor="middle" dominantBaseline="middle" fontSize="11" fill="#b8b4c8" opacity={positions ? 0.9 : 0.6}>{sign + 1}</text>
+              <text data-sign x={h.s[0]} y={h.s[1]} textAnchor="middle" dominantBaseline="middle" fontSize="11" fill="#6f5f51" opacity={positions ? 0.9 : 0.6}>{sign + 1}</text>
               {list.map((p, j) => {
                 const cols = list.length > 3 ? 2 : 1;
                 const row = cols === 2 ? Math.floor(j / 2) : j;
@@ -63,7 +63,7 @@ export default function NorthIndianChart({ positions, lagnaSign, mode = "D1", ti
                 const y = h.c[1] + (row - (rows - 1) / 2) * 15;
                 return (
                   <text data-graha key={p.name} x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize="13" fontWeight={p.name === "Lagna" ? 700 : 600}
-                    fill={p.name === "Lagna" ? "#ecd5a0" : "#f6f0e5"}>
+                    fill={p.name === "Lagna" ? "#a95732" : "#38291f"}>
                     {GRAHA_ABBR[p.name]}{p.retrograde && p.name !== "Rahu" && p.name !== "Ketu" ? "ᴿ" : ""}
                   </text>
                 );

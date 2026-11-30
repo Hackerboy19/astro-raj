@@ -13,14 +13,14 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   const channels = [
     { icon: Phone, label: "Call", value: site.phone, href: `tel:${site.cleanPhone}` },
-    { icon: MessageCircle, label: "WhatsApp", value: "Chat with Guruji's team", href: whatsappLink() },
+    { icon: MessageCircle, label: "WhatsApp", value: "Chat with Rajat Thakur's team", href: whatsappLink() },
     { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
     { icon: Clock, label: "Consultation timings", value: site.officeHours },
   ];
   return (
     <>
       <PageHero crumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]} eyebrow="We are here to assist you" title={<>Contact Astrologer <em className="gold-text">Rajat Thakur</em></>}
-        lead="Have questions regarding personal consultations, Rishikesh puja muhurat, or certified gemstones? Reach us directly or send a message to Guruji." image="/images/ashram-sanctuary-bg.jpg" />
+        lead="Have questions regarding personal consultations, Rishikesh puja muhurat, or certified gemstones? Reach us directly or send a message to Rajat Thakur." image="/images/ashram-sanctuary-bg.jpg" />
       <section className="bg-midnight pb-24">
         <div className="container-x grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="space-y-4">
@@ -36,7 +36,7 @@ export default function ContactPage() {
             </div>
           </div>
           <div data-reveal className="card-cosmic p-6 sm:p-9">
-            <h2 className="display-md">Send a message to Guruji</h2>
+            <h2 className="display-md">Send a message to Rajat Thakur</h2>
             <p className="mt-2 text-sm text-lavender">Fill in your details below and our Rishikesh team will get back to you with guidance.</p>
             <div className="mt-8"><ContactForm /></div>
           </div>

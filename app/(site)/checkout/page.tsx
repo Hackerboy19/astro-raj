@@ -14,9 +14,9 @@ export default async function CheckoutPage() {
         <h1 className="display-lg mb-10">Secure checkout</h1>
         <Checkout />
         <aside className="mt-10 max-w-3xl rounded-2xl border border-gold/12 bg-cosmic/50 p-5 text-xs leading-relaxed text-lavender">
-          <p className="mb-1 font-semibold uppercase tracking-[0.16em] text-gold/90">Shipping information</p>
-          <p><span className="text-ivory/90">India:</span> {ship.domestic}</p>
-          <p className="mt-1"><span className="text-ivory/90">International:</span> {ship.international}</p>
+          <p className="mb-1 font-semibold uppercase tracking-[0.16em] text-gold">Shipping information</p>
+          <p><span className="text-ivory">India:</span> {ship.domestic}</p>
+          <p className="mt-1"><span className="text-ivory">International:</span> {ship.international}</p>
         </aside>
       </div>
     </section>

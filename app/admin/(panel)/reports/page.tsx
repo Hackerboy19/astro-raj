@@ -14,12 +14,12 @@ export default async function Reports() {
   const { rows, error } = await q(`select id, report_code, name, email, phone, country, birth, partner, questions, currency, amount, status, payment_status, pdf_name, delivered_at, created_at from report_orders order by created_at desc limit 200`);
   return (
     <>
-      <AdminHeader title="Kundli reports" sub="Paid reports: an automated chart appendix is generated on payment; upload Guruji's written reading (PDF) and deliver — the customer receives a secure link by email and in their account." />
+      <AdminHeader title="Kundli reports" sub="Paid reports: an automated chart appendix is generated on payment; upload Rajat Thakur's written reading (PDF) and deliver — the customer receives a secure link by email and in their account." />
       <DbNotice error={error ?? types.error} />
       <h2 className="mb-3 font-[family-name:var(--font-display)] text-2xl">Report catalogue</h2>
       <Table head={["Report", "Delivery", "Published", "Price"]}>
         {types.rows.map((t) => (
-          <tr key={t.code}><Td>{t.name}<br /><span className="font-mono text-[11px] text-lavender">{t.code}</span></Td><Td className="text-xs">{t.delivery === "instant" ? "Instant automated PDF" : "Prepared by Guruji"}</Td>
+          <tr key={t.code}><Td>{t.name}<br /><span className="font-mono text-[11px] text-lavender">{t.code}</span></Td><Td className="text-xs">{t.delivery === "instant" ? "Instant automated PDF" : "Prepared by Rajat Thakur"}</Td>
             <Td><Badge v={t.active ? "active" : "hidden"} /> {t.code !== "free-kundli" && <ToggleAction body={{ action: "reportType", code: t.code, active: !t.active }} label={t.active ? "Unpublish" : "Publish"} />}</Td>
             <Td className="text-xs">{t.code === "free-kundli" ? "Free" : <Link href="/admin/pricing#reports" className="text-gold">Set price →</Link>}</Td></tr>
         ))}

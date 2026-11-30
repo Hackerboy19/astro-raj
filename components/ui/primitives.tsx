@@ -17,7 +17,7 @@ export function SectionHeading({
         </div>
       )}
       <h2 data-reveal className={cn("display-lg", tone === "light" ? "text-ink" : "text-ivory")}>{title}</h2>
-      {lead && <p data-reveal className={cn("mt-5 text-base leading-relaxed sm:text-lg", tone === "light" ? "text-ink/70" : "text-lavender")}>{lead}</p>}
+      {lead && <p data-reveal className={cn("mt-5 text-base leading-relaxed sm:text-lg", tone === "light" ? "text-lavender" : "text-lavender")}>{lead}</p>}
     </div>
   );
 }
@@ -31,7 +31,7 @@ export function Price({ price, original, size = "md", tone = "dark", k }: { pric
         size === "lg" ? "text-4xl" : size === "md" ? "text-2xl" : "text-xl")}>{inr(price)}</span>
       {off > 0 && original && (
         <>
-          <s className={cn("text-sm", tone === "dark" ? "text-lavender/85" : "text-ink/60")}>{inr(original)}</s>
+          <s className={cn("text-sm", tone === "dark" ? "text-lavender" : "text-lavender")}>{inr(original)}</s>
           <span className="text-xs font-semibold text-success">{off}% off</span>
         </>
       )}
@@ -47,10 +47,10 @@ export function Breadcrumbs({ items, tone = "dark" }: { items: { label: string; 
   return (
     <nav aria-label="Breadcrumb" className="mb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <ol className={cn("flex flex-wrap items-center gap-1.5 text-xs", tone === "dark" ? "text-lavender/80" : "text-ink/60")}>
+      <ol className={cn("flex flex-wrap items-center gap-1.5 text-xs", tone === "dark" ? "text-lavender" : "text-lavender")}>
         {items.map((it, i) => (
           <li key={i} className="flex items-center gap-1.5">
-            {i > 0 && <span aria-hidden className="text-gold/60">/</span>}
+            {i > 0 && <span aria-hidden className="text-gold">/</span>}
             {it.href ? <Link href={it.href} className="hover:text-gold">{it.label}</Link> : <span aria-current="page" className={tone === "dark" ? "text-ivory" : "text-ink"}>{it.label}</span>}
           </li>
         ))}
@@ -83,7 +83,7 @@ export function PageHero({
 
 export function GoldDivider({ className = "" }: { className?: string }) {
   return (
-    <div aria-hidden className={cn("flex items-center gap-4 text-gold/70", className)}>
+    <div aria-hidden className={cn("flex items-center gap-4 text-gold", className)}>
       <span className="gold-rule flex-1" />
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1"><path d="M10 1 L13 10 L10 19 L7 10 Z" /><circle cx="10" cy="10" r="2.2" /></svg>
       <span className="gold-rule flex-1" />

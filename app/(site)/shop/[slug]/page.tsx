@@ -45,7 +45,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <p className="eyebrow">{p.categoryLabel}</p>
               <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl leading-tight sm:text-5xl">{p.name}</h1>
               <p className="mt-4 text-lavender">{p.shortDescription}</p>
-              <div className="mt-6"><Price k={`product:${p.slug}`} price={p.price} original={p.originalPrice} size="lg" /><p className="mt-1 text-xs text-lavender/80">Inclusive of all taxes{p.sku ? ` · SKU ${p.sku}` : ""}</p></div>
+              <div className="mt-6"><Price k={`product:${p.slug}`} price={p.price} original={p.originalPrice} size="lg" /><p className="mt-1 text-xs text-lavender">Inclusive of all taxes{p.sku ? ` · SKU ${p.sku}` : ""}</p></div>
               {p.certified && (
                 <div className="mt-6 flex gap-3 rounded-2xl border border-gold/25 bg-gold/[0.06] p-4">
                   <BadgeCheck className="h-6 w-6 shrink-0 text-gold" />
@@ -53,7 +53,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 </div>
               )}
               <ProductBuyBox product={{ slug: p.slug, name: p.name, price: p.price, image: p.images[0], inStock: p.inStock }} />
-              <a href={whatsappLink(`Hari Om Guruji! I would like guidance on whether ${p.name} suits my chart.`)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm text-gold hover:underline"><MessageCircle className="h-4 w-4" />Not sure it suits your chart? Ask Guruji</a>
+              <a href={whatsappLink(`Hari Om Guruji! I would like guidance on whether ${p.name} suits my chart.`)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm text-gold hover:underline"><MessageCircle className="h-4 w-4" />Not sure it suits your chart? Ask Rajat Thakur</a>
               <ul className="mt-8 grid gap-3 text-xs text-lavender sm:grid-cols-3">
                 <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-gold" />Secure Razorpay checkout</li>
                 <li className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-gold" />Energized in Rishikesh</li>
@@ -61,8 +61,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               </ul>
               <div className="mt-6 rounded-2xl border border-gold/12 bg-cosmic/50 p-4 text-xs leading-relaxed text-lavender">
                 <p className="mb-1.5 flex items-center gap-2 font-semibold text-ivory"><Truck className="h-4 w-4 text-gold" />Shipping</p>
-                <p><span className="text-ivory/90">India:</span> {ship.domestic}</p>
-                <p className="mt-1"><span className="text-ivory/90">International:</span> {ship.international}</p>
+                <p><span className="text-ivory">India:</span> {ship.domestic}</p>
+                <p className="mt-1"><span className="text-ivory">International:</span> {ship.international}</p>
               </div>
             </div>
           </div>

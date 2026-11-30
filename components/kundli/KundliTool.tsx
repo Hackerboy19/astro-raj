@@ -125,7 +125,7 @@ export default function KundliTool() {
                   <p className="mt-1">Positions are computed with the astronomy-engine library (accuracy about one arc-minute), sidereal Lahiri ayanamsa ({chart.ayanamsa.toFixed(3)}°), mean lunar nodes and whole-sign houses. Interpretation — yogas, dosha cancellations, dasha effects and remedies — is given only by Astrologer Rajat Thakur in a personal consultation, after he verifies the chart himself.</p>
                 </div>
               </div>
-              <Link href="/book-consultation?service=kundli-analysis&mode=online" className="btn-gold whitespace-nowrap"><Sparkles className="h-4 w-4" />Get Guruji&apos;s Interpretation</Link>
+              <Link href="/book-consultation?service=kundli-analysis&mode=online" className="btn-gold whitespace-nowrap"><Sparkles className="h-4 w-4" />Get Rajat Thakur&apos;s Interpretation</Link>
             </div>
           </motion.section>
         )}

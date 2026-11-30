@@ -7,7 +7,7 @@ import { resolvePrice } from "@/lib/server/prices";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
-  title: "Kundli Reports — Free Janma Kundli PDF & Personal Reports by Guruji",
+  title: "Kundli Reports — Free Janma Kundli PDF & Personal Reports by Rajat Thakur",
   description: "Download your free automated Vedic birth chart (D1, D9, nakshatra, Mahadasha) as a PDF, or order a detailed report prepared personally by Astrologer Rajat Thakur.",
   alternates: { canonical: "/reports" },
 };
@@ -31,12 +31,12 @@ export default async function ReportsPage() {
       {paid.length > 0 && (
         <section className="bg-cosmic-radial py-20">
           <div className="container-x">
-            <SectionHeading eyebrow="Prepared by Guruji" title="Personal reports" lead="Each report includes the automated chart appendix plus a written reading by Astrologer Rajat Thakur, delivered securely as a PDF to your email and account." />
+            <SectionHeading eyebrow="Prepared by Rajat Thakur" title="Personal reports" lead="Each report includes the automated chart appendix plus a written reading by Astrologer Rajat Thakur, delivered securely as a PDF to your email and account." />
             <div className="mt-12 space-y-6">
               {paid.map((t) => (
                 <details key={t.code} className="card-cosmic group p-6 sm:p-8" data-reveal>
                   <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
-                    <span className="flex items-start gap-4"><Sparkles className="mt-1 h-5 w-5 shrink-0 text-gold" /><span><span className="block font-[family-name:var(--font-display)] text-2xl">{t.name}</span><span className="mt-1 block text-sm text-lavender">{t.summary}</span><span className="mt-1 block text-xs text-gold/80">{t.turnaround}</span></span></span>
+                    <span className="flex items-start gap-4"><Sparkles className="mt-1 h-5 w-5 shrink-0 text-gold" /><span><span className="block font-[family-name:var(--font-display)] text-2xl">{t.name}</span><span className="mt-1 block text-sm text-lavender">{t.summary}</span><span className="mt-1 block text-xs text-gold">{t.turnaround}</span></span></span>
                     <span className="btn-gold">Order this report</span>
                   </summary>
                   <div className="mt-8 border-t border-gold/10 pt-8"><PaidReportForm code={t.code} name={t.name} needsPartner={t.needs_partner} inr={t.price!.amount} /></div>

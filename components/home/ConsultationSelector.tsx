@@ -72,12 +72,12 @@ export default function ConsultationSelector({ tiers, whatsapp, note, features }
         <AnimatePresence mode="wait">
           <motion.div key={tier.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }} className="mt-3">
             <Money k={`consult:${tier.id}`} inr={tier.price} compare={tier.originalPrice} className="font-[family-name:var(--font-display)] text-5xl text-gold-bright" />
-            <p className="mt-1 text-xs text-lavender">{tier.turnaroundDays} · conducted personally by Guruji</p>
+            <p className="mt-1 text-xs text-lavender">{tier.turnaroundDays} · conducted personally by Rajat Thakur</p>
           </motion.div>
         </AnimatePresence>
         <div className="mt-6 flex-1">
           <p className="label">Next available slots (IST)</p>
-          {loading ? <p className="flex items-center gap-2 text-sm text-lavender"><Loader2 className="h-4 w-4 animate-spin" />Checking Guruji&apos;s calendar…</p>
+          {loading ? <p className="flex items-center gap-2 text-sm text-lavender"><Loader2 className="h-4 w-4 animate-spin" />Checking Rajat Thakur&apos;s calendar…</p>
             : slots ? (
               <>
                 <p className="mb-2 text-xs text-lavender">{new Date(slots.date + "T12:00:00+05:30").toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}</p>
@@ -89,8 +89,8 @@ export default function ConsultationSelector({ tiers, whatsapp, note, features }
             ) : <p className="text-sm text-lavender">Slots open daily, 9 AM – 8 PM IST. Choose your time in the next step.</p>}
         </div>
         <Link href={href()} className="btn-gold mt-6 w-full py-3.5">Continue to booking <ArrowRight className="h-4 w-4" /></Link>
-        <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center justify-center gap-2 text-sm text-gold hover:underline"><MessageCircle className="h-4 w-4" />Need help choosing? WhatsApp Guruji&apos;s team</a>
-        <p className="mt-4 text-center text-[11px] text-lavender/90">{note}</p>
+        <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center justify-center gap-2 text-sm text-gold hover:underline"><MessageCircle className="h-4 w-4" />Need help choosing? WhatsApp Rajat Thakur&apos;s team</a>
+        <p className="mt-4 text-center text-[11px] text-lavender">{note}</p>
       </div>
     </div>
   );

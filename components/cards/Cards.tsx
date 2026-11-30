@@ -26,7 +26,7 @@ export function ServiceCard({ service, priority = false }: { service: Service; p
         <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-lavender">{service.shortDescription}</p>
         <div className="mt-auto flex items-end justify-between gap-3 pt-6">
           <div>
-            <span className="block text-[10px] uppercase tracking-[0.18em] text-lavender/70">Starting from</span>
+            <span className="block text-[10px] uppercase tracking-[0.18em] text-lavender">Starting from</span>
             <Money k={`service:${service.slug}`} inr={service.priceStartingFrom} className="font-[family-name:var(--font-display)] text-2xl text-gold-bright" />
           </div>
           <Link href={consult ? `/book-consultation?service=${service.slug}&mode=online` : `/services/${service.slug}#book`} className="btn-ghost px-4 py-2 text-xs">
@@ -55,7 +55,7 @@ export function ProductCard({ product }: { product: Product }) {
         {!product.inStock && <span className="absolute inset-x-3 bottom-3 rounded-full bg-midnight/85 py-1.5 text-center text-xs text-lavender">Currently unavailable</span>}
       </Link>
       <div className="flex flex-1 flex-col px-4 pb-4 pt-2 sm:px-5 sm:pb-5">
-        <p className="text-[10px] uppercase tracking-[0.18em] text-gold/80">{product.categoryLabel}</p>
+        <p className="text-[10px] uppercase tracking-[0.18em] text-gold">{product.categoryLabel}</p>
         <h3 className="mt-1.5 line-clamp-2 text-sm font-medium leading-snug sm:text-[15px]">
           <Link href={`/shop/${product.slug}`} className="hover:text-gold">{product.name}</Link>
         </h3>
@@ -73,17 +73,15 @@ export function CourseCard({ course }: { course: Course }) {
     <article data-reveal className="group card-cosmic flex h-full flex-col overflow-hidden">
       <Link href={`/courses/${course.slug}`} className="relative block aspect-[16/10] overflow-hidden">
         <Image src={course.image} alt={course.title} fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover transition duration-1000 group-hover:scale-105" />
-        <div className="absolute inset-0 bg-gradient-to-t from-midnight/90 to-transparent" />
-        <span className="absolute left-4 top-4 chip bg-midnight/70 backdrop-blur">{course.level}</span>
-        <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 text-xs text-ivory/90"><Users className="h-3.5 w-3.5 text-gold" />{course.studentsEnrolled.toLocaleString("en-IN")}+ students</span>
-        <span className="absolute bottom-4 right-4 inline-flex items-center gap-1 text-xs text-ivory/90"><Star className="h-3.5 w-3.5 fill-gold text-gold" />{course.rating} ({course.reviewsCount})</span>
+        <span className="absolute left-4 top-4 chip bg-card/90 backdrop-blur">{course.level}</span>
       </Link>
       <div className="flex flex-1 flex-col p-6">
         <p className="flex items-center gap-1.5 text-xs text-lavender"><Clock className="h-3.5 w-3.5 text-gold" />{course.duration}</p>
+        <p className="mt-1 text-xs text-lavender">{course.mode} · {course.language}</p>
         <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl leading-snug"><Link href={`/courses/${course.slug}`} className="hover:text-gold">{course.title}</Link></h3>
         <p className="mt-2 line-clamp-3 text-sm text-lavender">{course.shortDescription}</p>
         <div className="mt-auto flex items-end justify-between gap-3 pt-6">
-          <div><Price k={`course:${course.slug}`} price={course.price} original={course.originalPrice} size="sm" /><span className="block text-[11px] text-lavender/70">Inclusive of certificate</span></div>
+          <div><Price k={`course:${course.slug}`} price={course.price} original={course.originalPrice} size="sm" /><span className="block text-[11px] text-lavender">Inclusive of certificate</span></div>
           <Link href={`/courses/${course.slug}`} className="btn-ghost px-4 py-2 text-xs">View Course</Link>
         </div>
       </div>
@@ -97,8 +95,8 @@ export function TestimonialCard({ t }: { t: Testimonial }) {
       <svg aria-hidden width="34" height="26" viewBox="0 0 34 26" className="text-gold-deep"><path fill="currentColor" d="M0 26V15Q0 6 5 2.5 9 0 14 0v5q-4 0-6 3t-2 7h7v11Zm20 0V15q0-9 5-12.5Q29 0 34 0v5q-4 0-6 3t-2 7h7v11Z" opacity=".55" /></svg>
       <blockquote className="mt-4 flex-1 font-[family-name:var(--font-display)] text-xl leading-snug text-ink sm:text-[1.35rem]">{t.quote}</blockquote>
       <figcaption className="mt-6 border-t border-ink/10 pt-4">
-        <p className="flex items-center gap-1.5 text-sm font-semibold text-ink">{t.name}<BadgeCheck aria-label="Verified consultation" className="h-4 w-4 text-[#2f8f62]" /></p>
-        <p className="mt-0.5 text-xs text-ink/60">{[t.location, t.service].filter(Boolean).join(" • ")}{t.date ? ` — ${t.date}` : ""}</p>
+        <p className="flex items-center gap-1.5 text-sm font-semibold text-ink">{t.name}</p>
+        <p className="mt-0.5 text-xs text-lavender">{[t.location, t.service].filter(Boolean).join(" • ")}{t.date ? ` — ${t.date}` : ""}</p>
       </figcaption>
     </figure>
   );

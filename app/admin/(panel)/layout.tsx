@@ -14,7 +14,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div className="min-h-screen bg-midnight lg:grid lg:grid-cols-[250px_1fr]">
       <aside className="border-b border-gold/10 bg-cosmic lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between p-5">
-          <Link href="/admin"><Image src="/images/logo/logo-dark.png" alt="Astro Raj" width={1018} height={260} className="h-8 w-auto" /></Link>
+          <Link href="/admin"><Image src="/images/logo/logo-saffron.png" alt="Astro Raj" width={1056} height={260} className="h-8 w-auto" /></Link>
           <span className="chip text-[10px] uppercase" title={admin.email ?? ""}>{admin.role}</span>
         </div>
         <AdminNav allowed={[...admin.perms]} />
