@@ -1,6 +1,6 @@
 {
   "origin": "https://astroraj.org",
-  "startedAt": "2026-11-30T14:28:58.318Z",
+  "startedAt": "2026-11-30T15:15:07.719Z",
   "counts": {
     "settings.json": 16,
     "nav.json": 7,
@@ -19,5 +19,6 @@
   },
   "warnings": [],
   "failedImages": [],
-  "finishedAt": "2026-11-30T14:29:12.358Z"
+  "unresolvedReferences": 0,
+  "finishedAt": "2026-11-30T15:15:22.376Z"
 }
