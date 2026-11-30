@@ -1,0 +1,74 @@
+[
+  {
+    "id": "audio-15",
+    "mode": "audio",
+    "title": "15 Min Audio Consultation",
+    "tagline": "Quick, specific single-question clarity",
+    "idealFor": "Immediate decisions, single career or relationship query",
+    "normalPrice": 2100,
+    "normalTurnaround": "7–15 Days",
+    "urgentPrice": 4200,
+    "urgentTurnaround": "Within 24 Hours",
+    "features": [
+      "1-on-1 private phone call with Guruji",
+      "Direct question & answer round",
+      "Vedic remedy recommendations",
+      "Follow-up remedy note via WhatsApp"
+    ],
+    "popular": false
+  },
+  {
+    "id": "audio-30",
+    "mode": "audio",
+    "title": "30 Min Audio Consultation",
+    "tagline": "Comprehensive chart and dasha scrutiny",
+    "idealFor": "Deep career, marriage compatibility, and business roadmap",
+    "normalPrice": 3100,
+    "normalTurnaround": "7–15 Days",
+    "urgentPrice": 6200,
+    "urgentTurnaround": "Within 24 Hours",
+    "features": [
+      "Full Janma Kundli & Navamsha analysis",
+      "Examination of current Mahadasha/Antardasha",
+      "Detailed discussion of life opportunities & obstacles",
+      "Vedic remedies & gemstone advice if applicable"
+    ],
+    "popular": true
+  },
+  {
+    "id": "video-15",
+    "mode": "video",
+    "title": "15 Min Video Consultation",
+    "tagline": "Face-to-face personalized consultation",
+    "idealFor": "Visual chart explanation on high-definition video call",
+    "normalPrice": 3100,
+    "normalTurnaround": "7–15 Days",
+    "urgentPrice": 6200,
+    "urgentTurnaround": "Within 24 Hours",
+    "features": [
+      "Face-to-face HD private video conference",
+      "Visual inspection of planetary chart diagrams",
+      "Direct interaction with Guruji",
+      "Written remedies sent post-session"
+    ],
+    "popular": false
+  },
+  {
+    "id": "video-30",
+    "mode": "video",
+    "title": "30 Min Video Consultation",
+    "tagline": "Most thorough face-to-face deep dive",
+    "idealFor": "Couples, family charts, complex life transformations",
+    "normalPrice": 5100,
+    "normalTurnaround": "7–15 Days",
+    "urgentPrice": 10200,
+    "urgentTurnaround": "Within 24 Hours",
+    "features": [
+      "Complete deep-dive video session with Guruji",
+      "Analysis of divisional charts (D9 Navamsha, D10 Dashamsha)",
+      "Both partners chart analysis for marriage if required",
+      "Customized Vedic remedies, mantras, and gemstones"
+    ],
+    "popular": true
+  }
+]

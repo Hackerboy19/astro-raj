@@ -1,0 +1,2266 @@
+[
+  {
+    "id": "personal-consultation",
+    "slug": "personal-consultation",
+    "categoryId": "astrology",
+    "title": "Personal Astrology Consultation",
+    "shortDescription": "Comprehensive one-on-one consultation with Guruji covering life trajectory, dasha analysis, and remedy roadmap.",
+    "fullDescription": "Gain profound clarity on life's most pressing challenges. In this consultation, Astrologer Rajat Thakur analyzes your Lagna, Navamsha (D9), current Mahadasha/Antardasha, and planetary transits (Gochara) to give honest, actionable, and compassionate guidance. Available online or offline at Rishikesh Office.",
+    "image": "/images/services/personal-astrology-consultation.jpg",
+    "priceStartingFrom": 2100,
+    "featured": true,
+    "pricingTiers": [
+      {
+        "id": "audio-15-normal",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 2100,
+        "originalPrice": 4200
+      },
+      {
+        "id": "audio-15-urgent",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 4200,
+        "originalPrice": 8400
+      },
+      {
+        "id": "audio-30-normal",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "audio-30-urgent",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-15-normal",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "video-15-urgent",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-30-normal",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 5100,
+        "originalPrice": 10200
+      },
+      {
+        "id": "video-30-urgent",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 10200,
+        "originalPrice": 20400
+      }
+    ],
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Deep examination of Janma Kundli and divisional charts (D9, D10)",
+      "Clear explanation of current dasha period and future opportunities",
+      "Identification of planetary doshas and strengths",
+      "Customized, practical Vedic remedies (mantras, charity, gemstones if needed)",
+      "Opportunity to ask your specific questions directly to Guruji"
+    ],
+    "inclusions": [
+      "Choice of 15 min or 30 min duration",
+      "Audio call, High-Definition Video call, or In-Person Office visit",
+      "Vedic remedy checklist sent via WhatsApp/Email",
+      "Urgent 24-hour turnaround option available"
+    ],
+    "processSteps": [
+      {
+        "title": "Select Mode & Duration",
+        "description": "Choose Online (Audio/Video) or Offline (In-Person at Office)."
+      },
+      {
+        "title": "Provide Birth Details",
+        "description": "Fill exact Date of Birth, Time of Birth, Place of Birth, and your primary questions."
+      },
+      {
+        "title": "Pick Date & Time Slot",
+        "description": "Select your preferred slot from Guruji's live calendar availability."
+      },
+      {
+        "title": "Confirmation & Booking",
+        "description": "Secure instant online checkout or 50% advance online booking for offline sessions."
+      },
+      {
+        "title": "Direct Consultation",
+        "description": "Guruji connects with you directly with prior thorough chart preparation."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What if my exact birth time is approximate?",
+        "answer": "Guruji uses Prashna Kundli (Horary Astrology) and birth rectification techniques along with key life milestone verification to ensure accurate readings even when birth time has minor variance."
+      },
+      {
+        "question": "How does Offline consultation work?",
+        "answer": "Fill the Offline Consultation form, select your preferred date, pay 50% advance online, and our office coordinator will coordinate your visit schedule."
+      },
+      {
+        "question": "How soon can I consult if it is an urgent situation?",
+        "answer": "Select the 'Urgent' option for online consultation to connect directly within 24 hours."
+      }
+    ]
+  },
+  {
+    "id": "kundli-analysis",
+    "slug": "kundli-analysis",
+    "categoryId": "astrology",
+    "title": "In-depth Kundli Analysis & Dosha Check",
+    "shortDescription": "Detailed scrutiny of your birth chart for Manglik, Kaal Sarp, Pitra, or Sade Sati doshas with exact remedial solutions.",
+    "fullDescription": "A thorough examination of your astrological blueprint. We evaluate planetary yogas (such as Raj Yogas, Dhana Yogas) and negative afflictions, providing clear timelines for relief and empowerment.",
+    "image": "/images/vedic-janam-kundli.jpg",
+    "priceStartingFrom": 2100,
+    "featured": true,
+    "pricingTiers": [
+      {
+        "id": "audio-15-normal",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 2100,
+        "originalPrice": 4200
+      },
+      {
+        "id": "audio-15-urgent",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 4200,
+        "originalPrice": 8400
+      },
+      {
+        "id": "audio-30-normal",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "audio-30-urgent",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-15-normal",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "video-15-urgent",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-30-normal",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 5100,
+        "originalPrice": 10200
+      },
+      {
+        "id": "video-30-urgent",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 10200,
+        "originalPrice": 20400
+      }
+    ],
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Planetary dignities (Exaltation, Debilitation, Combust planets)",
+      "Analysis of Sade Sati, Dhaiya, and Rahu-Ketu axis",
+      "Manglik dosha evaluation and cancellation check",
+      "Auspicious periods for major decisions"
+    ],
+    "inclusions": [
+      "One-on-one session with Guruji (Online or Offline)",
+      "Remedy guidance based on authentic traditional texts"
+    ],
+    "processSteps": [
+      {
+        "title": "Enter Birth Particulars",
+        "description": "Provide DOB, TOB, and City of Birth."
+      },
+      {
+        "title": "Schedule Session",
+        "description": "Choose a convenient audio, video, or in-person appointment."
+      },
+      {
+        "title": "Personal Reading",
+        "description": "Detailed chart decoding and remedy prescription."
+      }
+    ]
+  },
+  {
+    "id": "career-business-consultation",
+    "slug": "career-business-consultation",
+    "categoryId": "astrology",
+    "title": "Career & Business Guidance",
+    "shortDescription": "Strategic astrological timing for career progression, job change, promotion, business partnerships, and investments.",
+    "fullDescription": "The 10th house (Karma Bhava), Amatyakaraka, and Dashamsha (D10) chart reveal your true professional calling. Discover the optimal timeline for launching a venture, switching jobs, or handling workplace conflicts.",
+    "image": "/images/services/career-business-guidance.jpg",
+    "priceStartingFrom": 2100,
+    "featured": true,
+    "pricingTiers": [
+      {
+        "id": "audio-15-normal",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 2100,
+        "originalPrice": 4200
+      },
+      {
+        "id": "audio-15-urgent",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 4200,
+        "originalPrice": 8400
+      },
+      {
+        "id": "audio-30-normal",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "audio-30-urgent",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-15-normal",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "video-15-urgent",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-30-normal",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 5100,
+        "originalPrice": 10200
+      },
+      {
+        "id": "video-30-urgent",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 10200,
+        "originalPrice": 20400
+      }
+    ],
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Identification of favorable career sectors (Tech, Government, Business, Creative)",
+      "Timing of promotions, job changes, and overseas relocation",
+      "Partnership compatibility for business owners",
+      "Remedies for career obstacles and financial blockages"
+    ],
+    "inclusions": [
+      "Live consultation with Guruji",
+      "Direct question and answer round"
+    ],
+    "processSteps": [
+      {
+        "title": "Choose Format",
+        "description": "Select online video/audio or offline office appointment."
+      },
+      {
+        "title": "Submit Details",
+        "description": "Share your professional query and birth data."
+      },
+      {
+        "title": "Consultation",
+        "description": "Strategic career roadmapping."
+      }
+    ]
+  },
+  {
+    "id": "marriage-relationship-consultation",
+    "slug": "marriage-relationship-consultation",
+    "categoryId": "astrology",
+    "title": "Marriage & Relationship Compatibility",
+    "shortDescription": "Ashtakoot Guna Milan, 7th house analysis, Mangal dosha mitigation, and marital harmony counseling.",
+    "fullDescription": "Vedic astrology provides unparalleled depth in relationship dynamics. We examine compatibility far beyond simple Guna matching, inspecting Venus, Jupiter, Upapada Lagna, and Navamsha chart harmony.",
+    "image": "/images/services/marriage-relationship-compatibility.jpg",
+    "priceStartingFrom": 2100,
+    "featured": true,
+    "pricingTiers": [
+      {
+        "id": "audio-15-normal",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 2100,
+        "originalPrice": 4200
+      },
+      {
+        "id": "audio-15-urgent",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 4200,
+        "originalPrice": 8400
+      },
+      {
+        "id": "audio-30-normal",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "audio-30-urgent",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-15-normal",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "video-15-urgent",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-30-normal",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 5100,
+        "originalPrice": 10200
+      },
+      {
+        "id": "video-30-urgent",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 10200,
+        "originalPrice": 20400
+      }
+    ],
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Complete 36 Guna analysis and Bhakoot/Nadi dosha checks",
+      "Emotional, mental, and physical compatibility breakdown",
+      "Timing of marriage and partner characteristics",
+      "Constructive remedies for existing marital discord"
+    ],
+    "inclusions": [
+      "Evaluation of both partners' charts if provided",
+      "Actionable Vedic remedies for delays or strife"
+    ],
+    "processSteps": [
+      {
+        "title": "Select Service",
+        "description": "Book Marriage & Relationship session."
+      },
+      {
+        "title": "Input Both Details",
+        "description": "Provide birth coordinates of both individuals."
+      },
+      {
+        "title": "Receive Guidance",
+        "description": "Compassionate, confidential consultation."
+      }
+    ]
+  },
+  {
+    "id": "residential-vastu-consultation",
+    "slug": "residential-vastu-consultation",
+    "categoryId": "vastu",
+    "title": "Residential Vastu Consultation (Homes, Flats & Villas)",
+    "shortDescription": "Comprehensive 16-zone spatial energy audit for houses, apartments, and villas to foster peace, family harmony, and prosperity without demolition.",
+    "fullDescription": "Your home is the sacred crucible of your family's health, peace, and abundance. Astrologer Rajat Thakur inspects your floor layout across all 16 cardinal and ordinal Vastu zones. We identify energetic conflicts in the Ishan Kona (North-East - temple and spiritual flow), Agneya (South-East - kitchen fire and cash inflow), Nairutya (South-West - master bedroom stability), and Brahmasthan (central energetic core). Using scientific non-demolition remedies like directional brass/copper wires, element-balancing colors, and energized pyramids, your living space is realigned with cosmic harmony.",
+    "image": "/images/services/residential-vastu-consultation.jpg",
+    "priceStartingFrom": 5100,
+    "featured": true,
+    "pricingTiers": [
+      {
+        "id": "audio-15-normal",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 2100,
+        "originalPrice": 4200
+      },
+      {
+        "id": "audio-15-urgent",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 4200,
+        "originalPrice": 8400
+      },
+      {
+        "id": "audio-30-normal",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "audio-30-urgent",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-15-normal",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "video-15-urgent",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-30-normal",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 5100,
+        "originalPrice": 10200
+      },
+      {
+        "id": "video-30-urgent",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 10200,
+        "originalPrice": 20400
+      }
+    ],
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Permanent resolution of chronic domestic discord, stress, and anxiety",
+      "Activation of the North-East (Ishan) for spiritual tranquility and focus",
+      "Optimization of the South-East (Agneya) for uninterrupted cash liquidity",
+      "Strengthening South-West (Nairutya) for marital harmony and authoritative stability",
+      "100% Non-Demolition corrections using Vedic energy stabilizers and pyramids"
+    ],
+    "inclusions": [
+      "Comprehensive evaluation of blueprint / floor plan",
+      "1-on-1 consultation with Guruji (Online Video Call or In-Person / On-Site)",
+      "Personalized Vastu remedial report with exact placement instructions",
+      "Directional remedy checklist for entrance, kitchen, mandir, and bedrooms"
+    ],
+    "processSteps": [
+      {
+        "title": "Submit Floor Plan",
+        "description": "Share your architectural blueprint or sketch with accurate North compass orientation."
+      },
+      {
+        "title": "Energy Grid Audit",
+        "description": "Guruji evaluates the 16 zones, 5 elements (Pancha Bhuta), and entry door energy (Dwara)."
+      },
+      {
+        "title": "Consultation Session",
+        "description": "Detailed walkthrough of defects and non-destructive remedies."
+      },
+      {
+        "title": "Remedy Implementation",
+        "description": "Receive precise directions for colors, metals, and yantras."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Will I need to break walls or renovate my home?",
+        "answer": "No. Guruji specializes in strictly non-demolition Vedic Vastu remedies using energy redirection, sacred metals, elemental colors, and energized yantras."
+      },
+      {
+        "question": "Can I book an on-site physical visit to my house?",
+        "answer": "Yes! Choose the Offline Consultation option, fill in your property location, and our office coordinator will arrange an in-person site visit."
+      }
+    ]
+  },
+  {
+    "id": "commercial-office-vastu",
+    "slug": "commercial-office-vastu",
+    "categoryId": "vastu",
+    "title": "Commercial & Office Vastu Consultation",
+    "shortDescription": "Strategic Vastu optimization for corporate offices, retail showrooms, and clinics to amplify revenue, sales conversions, and executive focus.",
+    "fullDescription": "In business, spatial energy directly impacts executive decision-making, employee retention, and sales conversions. We align the Owner/MD's desk in the authoritative South-West, place accounts and finances in the Kubera-governed North, position marketing in North-West, and clear the Brahmasthan for unhindered business expansion. Suitable for corporate headquarters, retail stores, IT firms, and medical clinics.",
+    "image": "/images/services/commercial-office-vastu.jpg",
+    "priceStartingFrom": 7100,
+    "featured": true,
+    "pricingTiers": [
+      {
+        "id": "audio-15-normal",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 2100,
+        "originalPrice": 4200
+      },
+      {
+        "id": "audio-15-urgent",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 4200,
+        "originalPrice": 8400
+      },
+      {
+        "id": "audio-30-normal",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "audio-30-urgent",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-15-normal",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "video-15-urgent",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-30-normal",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 5100,
+        "originalPrice": 10200
+      },
+      {
+        "id": "video-30-urgent",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 10200,
+        "originalPrice": 20400
+      }
+    ],
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Strategic placement of Owner & Executive cabins for command and leadership",
+      "Activation of the North zone for high-velocity cash flow and business opportunities",
+      "Alignment of sales and marketing teams in the energetic North-West zone",
+      "Elimination of internal partner disputes, litigation dread, and customer stagnation",
+      "Custom non-demolition remedies suitable for leased commercial premises"
+    ],
+    "inclusions": [
+      "Office floor plan and workstation layout analysis",
+      "Main entrance energy check and cash counter orientation",
+      "Detailed corrective roadmap for staff productivity and financial momentum"
+    ],
+    "processSteps": [
+      {
+        "title": "Share Layout",
+        "description": "Upload office seating plan and door directions."
+      },
+      {
+        "title": "Executive Audit",
+        "description": "Deep analysis of key business functions and zonal energies."
+      },
+      {
+        "title": "Consultation",
+        "description": "Live strategic guidance with Guruji."
+      }
+    ]
+  },
+  {
+    "id": "industrial-factory-vastu",
+    "slug": "industrial-factory-vastu",
+    "categoryId": "vastu",
+    "title": "Industrial & Factory Vastu Planning",
+    "shortDescription": "Macro-level layout planning for manufacturing units, industrial plants, and warehouses to prevent machine breakdowns and labor unrest.",
+    "fullDescription": "Industrial spaces require careful elemental distribution. Heavy processing machinery must be anchored in the Earth-dominated South-West, boilers/generators/furnaces in Agneya (Fire), effluent/waste discharge in designated drainage sectors, and raw material vs finished inventory organized by natural momentum. Guruji provides holistic guidance ensuring worker safety, continuous production, and statutory compliance.",
+    "image": "/images/services/industrial-factory-vastu.jpg",
+    "priceStartingFrom": 11000,
+    "featured": false,
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Prevents frequent machine breakdowns and costly manufacturing halts",
+      "Harmonizes labour relations, curbing strikes and workforce instability",
+      "Correct positioning of transformers, boilers, and high-heat furnaces",
+      "Optimized flow from raw material entry to finished goods warehouse"
+    ],
+    "inclusions": [
+      "Plot boundary, machinery placement, and effluent flow analysis",
+      "Comprehensive industrial remedial documentation",
+      "Option for direct on-site factory audit by Guruji"
+    ],
+    "processSteps": [
+      {
+        "title": "Plot & Plant Map",
+        "description": "Submit site plan including machinery specs and slopes."
+      },
+      {
+        "title": "Industrial Audit",
+        "description": "Calculation of heavy mass centers and fire zones."
+      },
+      {
+        "title": "Detailed Roadmap",
+        "description": "Implementation plan with non-disruptive solutions."
+      }
+    ]
+  },
+  {
+    "id": "astro-vastu-map-analysis",
+    "slug": "astro-vastu-map-analysis",
+    "categoryId": "vastu",
+    "title": "Astro-Vastu & Map Layout Analysis (Non-Demolition)",
+    "shortDescription": "Synergizing your Janma Kundli planetary placements with your property's 16 directional zones for rapid life breakthroughs.",
+    "fullDescription": "Standard Vastu applies to the building, but Astro-Vastu tailors the space directly to the primary earner's horoscope. If your Saturn or Rahu is distressed in your 10th house, specific corresponding zones in your property will reflect clutter or elemental clashes. Guruji resolves both chart doshas and spatial flaws concurrently using energetic micro-remedies.",
+    "image": "/images/services/astro-vastu-map-analysis.jpg",
+    "priceStartingFrom": 5100,
+    "featured": true,
+    "pricingTiers": [
+      {
+        "id": "audio-15-normal",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 2100,
+        "originalPrice": 4200
+      },
+      {
+        "id": "audio-15-urgent",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 4200,
+        "originalPrice": 8400
+      },
+      {
+        "id": "audio-30-normal",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "audio-30-urgent",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-15-normal",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "video-15-urgent",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-30-normal",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 5100,
+        "originalPrice": 10200
+      },
+      {
+        "id": "video-30-urgent",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 10200,
+        "originalPrice": 20400
+      }
+    ],
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Unification of individual Janma Kundli with household floor plan",
+      "Pinpoints exact root causes of repeated financial losses or blocked promotions",
+      "Micro-remedies using planetary colors, sacred metals, and geometric yantras",
+      "No demolition or structural renovation required"
+    ],
+    "inclusions": [
+      "Horoscope + Property blueprint dual examination",
+      "Personalized Astro-Vastu report",
+      "Direct consultation with Guruji"
+    ],
+    "processSteps": [
+      {
+        "title": "Birth & Map Details",
+        "description": "Provide birth details of family head plus home blueprint."
+      },
+      {
+        "title": "Planetary-Zonal Matrix",
+        "description": "Mapping planetary degrees onto spatial sectors."
+      },
+      {
+        "title": "Holistic Remedy",
+        "description": "Prescription of personalized Astro-Vastu rectifications."
+      }
+    ]
+  },
+  {
+    "id": "plot-selection-griha-pravesh",
+    "slug": "plot-selection-griha-pravesh",
+    "categoryId": "vastu",
+    "title": "Plot Selection, Shilanyas & Griha Pravesh Vastu",
+    "shortDescription": "Auspicious land vetting, soil testing, foundation Shilanyas rituals, and shubh Muhurat calculation for Griha Pravesh.",
+    "fullDescription": "Ensure your new land or property begins with divine cosmic alignment. We evaluate soil fertility, land slopes (dhalan), road hits (Veedhi Shoola), Gaumukhi vs Shermukhi plots, followed by exact auspicious muhurat for Bhoomi Pujan, foundation stone laying, and sacred Griha Pravesh.",
+    "image": "/images/services/plot-selection-griha-pravesh.jpg",
+    "priceStartingFrom": 3100,
+    "featured": false,
+    "pricingTiers": [
+      {
+        "id": "audio-15-normal",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 2100,
+        "originalPrice": 4200
+      },
+      {
+        "id": "audio-15-urgent",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 4200,
+        "originalPrice": 8400
+      },
+      {
+        "id": "audio-30-normal",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "audio-30-urgent",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-15-normal",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "video-15-urgent",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-30-normal",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 5100,
+        "originalPrice": 10200
+      },
+      {
+        "id": "video-30-urgent",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 10200,
+        "originalPrice": 20400
+      }
+    ],
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Comprehensive evaluation of plot slope, surrounding roads, and magnetic energy",
+      "Avoids hazardous Veedhi Shoola (road arrows) and defective soil types",
+      "Precise astrological Muhurat for Bhoomi Pujan and Shilanyas",
+      "Griha Pravesh ritual guidelines to invite eternal Lakshmi kripa"
+    ],
+    "inclusions": [
+      "Plot inspection documentation",
+      "Auspicious Muhurat certificate with exact Tithi, Nakshatra & Lagna"
+    ],
+    "processSteps": [
+      {
+        "title": "Submit Coordinates",
+        "description": "Provide plot dimensions, location, and surrounding features."
+      },
+      {
+        "title": "Vedic Soil & Slope Audit",
+        "description": "Evaluation under traditional Sthapatya texts."
+      },
+      {
+        "title": "Muhurat & Guidance",
+        "description": "Receive auspicious date and ritual guidelines."
+      }
+    ]
+  },
+  {
+    "id": "shri-chakra-sahasran-pooja",
+    "slug": "shri-chakra-sahasran-pooja",
+    "categoryId": "puja",
+    "title": "Shri Chakra Sahasran Pooja",
+    "shortDescription": "Sacred Sri Vidya ritual invoking Divine Mother for all-round prosperity, spiritual elevation, and divine protection.",
+    "fullDescription": "As an initiated practitioner of Shri Vidya under Jagatguru Shankaracharya Swaroopananda Saraswati, Guruji performs this sacred havan and archana with 1,008 names of Sri Lalita Maha Tripurasundari at Rishikesh. Available both as online live Sankalp havan and in-person participation at Rishikesh Ashram.",
+    "image": "/images/services/shri-chakra-sahasran-pooja-cover.jpg",
+    "priceStartingFrom": 5100,
+    "featured": true,
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Dispels negative energies and malefic planetary afflictions",
+      "Attracts peace, family harmony, and wealth abundance",
+      "Sankalp done on your Gotra and family members",
+      "Video recorded footage and energized prasadam delivery"
+    ],
+    "inclusions": [
+      "Vedic Brahmins performing Ahutis with pure cow ghee and herbs",
+      "All Puja Samagri and authentic offerings included",
+      "High-resolution photos & video clips sent on WhatsApp",
+      "Energized Lalita Tripura Sundari Raksha sent to your address"
+    ],
+    "processSteps": [
+      {
+        "title": "Book Pooja",
+        "description": "Select the puja and convenient auspicious muhurat."
+      },
+      {
+        "title": "Submit Sankalp Details",
+        "description": "Names, Gotra, and primary prayer wish."
+      },
+      {
+        "title": "Ritual Execution",
+        "description": "Conducted in Rishikesh on Ganga banks with live updates."
+      },
+      {
+        "title": "Prasadam Sent",
+        "description": "Energized Raksha thread and sacred ash dispatched."
+      }
+    ]
+  },
+  {
+    "id": "baglamukhi-brahmastra-pooja",
+    "slug": "baglamukhi-brahmastra-pooja",
+    "categoryId": "puja",
+    "title": "Maa Baglamukhi Brahmastra Pooja",
+    "shortDescription": "Powerful Anushthan for protection against adversaries, court cases, legal victory, and neutralization of negative occult.",
+    "fullDescription": "Maa Baglamukhi is the 8th Mahavidya renowned for stambhana (paralyzing enemy conspiracies and false accusations). Performed with yellow turmeric, yellow flowers, and authentic Beej Mantras. Can be booked online or attended in person at Rishikesh.",
+    "image": "/images/services/baglamukhi-brahmastra-pooja-yantra.jpg",
+    "priceStartingFrom": 11000,
+    "featured": true,
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Immensely potent for unresolved court disputes and legal battles",
+      "Protects business and career from hidden competitors and slander",
+      "Removes intense psychic negativity, evil eye, and nazar dosha"
+    ],
+    "inclusions": [
+      "Haldi Mala Japa by learned Vedic priests",
+      "Special Baglamukhi Raksha Kavach energized during havan",
+      "Ritual recording shared via secure link or in-person attendance"
+    ],
+    "processSteps": [
+      {
+        "title": "Consultation & Sankalp",
+        "description": "Case analysis and intention setting."
+      },
+      {
+        "title": "Puja Execution",
+        "description": "Conducted in strict adherence to Tantra Vidhi."
+      },
+      {
+        "title": "Kavach Dispatch",
+        "description": "Energized Raksha sent to your address."
+      }
+    ]
+  },
+  {
+    "id": "sudarshan-chakra-pooja",
+    "slug": "sudarshan-chakra-pooja",
+    "categoryId": "puja",
+    "title": "Sudarshan Chakra Pooja (Job Promotion & Obstacle Removal)",
+    "shortDescription": "Invokes Lord Maha Vishnu's divine weapon for eradicating prolonged career hurdles and inviting rapid professional growth.",
+    "fullDescription": "The Sudarshan Chakra represents cosmic speed, justice, and invincibility. This homam destroys internal doubts, clears toxic workplace politics, and opens doors to long-awaited career promotions and financial growth.",
+    "image": "/images/services/sudarshan-chakra-pooja.jpg",
+    "priceStartingFrom": 5100,
+    "featured": true,
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Clears stagnation in jobs and pending salary increments",
+      "Instills courage, strategic clarity, and leadership confidence",
+      "Universal shield against malefic planetary transits"
+    ],
+    "inclusions": [
+      "Homa Ahutis with pure ghee and sacred herbs",
+      "Personal Sankalp read before the sacred fire",
+      "Prasadam and energized thread sent by post"
+    ],
+    "processSteps": [
+      {
+        "title": "Sankalp Booking",
+        "description": "Provide career details and gotra."
+      },
+      {
+        "title": "Havan Conducted",
+        "description": "Pure Vedic ceremony in Rishikesh."
+      },
+      {
+        "title": "Blessings & Video",
+        "description": "Proof of ritual and sacred vibhuti."
+      }
+    ]
+  },
+  {
+    "id": "vastu-dosh-nivaran-pooja",
+    "slug": "vastu-dosh-nivaran-pooja",
+    "categoryId": "puja",
+    "title": "Vastu Dosh Nivaran Pooja & Shanti Havan",
+    "shortDescription": "Harmonizes architectural energy flaws in residential homes, offices, factories, and commercial shops.",
+    "fullDescription": "Vastu Purusha is invoked along with the directional deities (Ashta Dikpalas) to neutralize structural imbalances, bringing peaceful sleep, prosperity, and reduced household tensions.",
+    "image": "/images/services/vastu-dosh-nivaran-pooja.jpg",
+    "priceStartingFrom": 7100,
+    "featured": false,
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Purifies residential and commercial premises from energetic blockages",
+      "Balances Earth, Water, Fire, Air, and Ether directional energies",
+      "Enhances cash flow and family health"
+    ],
+    "inclusions": [
+      "Vastu Yantra energized during the ritual",
+      "Vedic mantras and directions guide provided"
+    ],
+    "processSteps": [
+      {
+        "title": "Property Details",
+        "description": "Submit property layout direction and issues."
+      },
+      {
+        "title": "Shanti Ritual",
+        "description": "Conducted with sacred woods and oblations."
+      },
+      {
+        "title": "Yantra Placement",
+        "description": "Instructions on placing the energized yantra."
+      }
+    ]
+  },
+  {
+    "id": "dash-mahavidya-diksha",
+    "slug": "dash-mahavidya-diksha",
+    "categoryId": "mantra-diksha",
+    "subCategory": "dash-mahavidya",
+    "title": "Dash Mahavidya Diksha & Sadhana",
+    "shortDescription": "Gurumukhi initiation into the 10 Supreme Cosmic Wisdom Goddesses (Kali, Tara, Tripurasundari, Baglamukhi, etc.) for spiritual realization.",
+    "fullDescription": "The Dash Mahavidyas (Kali, Tara, Shodashi/Tripura Sundari, Bhuvaneshwari, Chhinnamasta, Bhairavi, Dhumavati, Baglamukhi, Matangi, and Kamalatmika) embody the entire spectrum of cosmic wisdom and liberation. Under the sacred lineage of Jagatguru Shankaracharya Swaroopananda Saraswati, Guruji prepares each seeker through personal chart analysis, determining the most aligned Mahavidya. You receive the authentic Beej Mantra, Chhanda, Nyasa Vidhi, and strict Sadhana Niyams. This initiation dissolves intense karmic blockages, protects from dark occult forces, and awakens Kundalini consciousness.",
+    "image": "/images/services/dash-mahavidya.jpg",
+    "priceStartingFrom": 5100,
+    "featured": true,
+    "pricingTiers": [
+      {
+        "id": "audio-15-normal",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 2100,
+        "originalPrice": 4200
+      },
+      {
+        "id": "audio-15-urgent",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 4200,
+        "originalPrice": 8400
+      },
+      {
+        "id": "audio-30-normal",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "audio-30-urgent",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-15-normal",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "video-15-urgent",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-30-normal",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 5100,
+        "originalPrice": 10200
+      },
+      {
+        "id": "video-30-urgent",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 10200,
+        "originalPrice": 20400
+      }
+    ],
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Direct Guru-Shishya initiation into authentic Shakta Beej Mantras",
+      "Destruction of deep-seated ancestral and past-life karmic burdens",
+      "Impenetrable spiritual shield against negativity, psychic drain, and enemies",
+      "Awakening of inner intuition, mental mastery, and spiritual radiance",
+      "Comprehensive Sadhana handbook with exact Nyasa and Japa rules"
+    ],
+    "inclusions": [
+      "Personal chart examination by Guruji to determine suitable Mahavidya",
+      "Initiation ritual conducted with individual Sankalp",
+      "Correct Beej Mantra pronunciation and chanting cadences (Svara Vidhi)",
+      "Audio recording of mantra recitation + digital Sadhana manual"
+    ],
+    "processSteps": [
+      {
+        "title": "Spiritual Assessment",
+        "description": "Guruji evaluates your horoscope and Ishta Devata suitability."
+      },
+      {
+        "title": "Sacred Diksha Vidhi",
+        "description": "Conducted live on video or in-person at Rishikesh Ashram."
+      },
+      {
+        "title": "Mantra Transmission",
+        "description": "Direct Guru transmission of Beej Mantra with Kar & Anga Nyasa."
+      },
+      {
+        "title": "Sadhana Discipline",
+        "description": "Daily guidance on mala, count, asana, and timing."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can beginners receive Dash Mahavidya Diksha?",
+        "answer": "Yes. Guruji analyzes your horoscope to prescribe a gentle, highly auspicious Sattvic Mahavidya (such as Tripura Sundari, Bhuvaneshwari, or Matangi) suited to your spiritual capacity."
+      },
+      {
+        "question": "Can I take Diksha offline in Rishikesh?",
+        "answer": "Yes, you can visit our Rishikesh Office in person. Choose the Offline Consultation option or contact Guruji directly for initiation guidance."
+      }
+    ]
+  },
+  {
+    "id": "asht-bhairav-diksha",
+    "slug": "asht-bhairav-diksha",
+    "categoryId": "mantra-diksha",
+    "subCategory": "asht-bhairav",
+    "title": "Asht Bhairav Diksha & Raksha Vidhi",
+    "shortDescription": "Tantrik Shaiva initiation into the 8 sacred manifestations of Lord Bhairava for fearlessness, malefic planet mitigation, and supreme protection.",
+    "fullDescription": "Lord Bhairava is the fierce protector of truth and the master of cosmic time (Kala). The Asht Bhairavs—Asitanga, Ruru, Chanda, Krodha, Unmatta, Kapala, Bhishana, and Samhara—guard the eight spatial directions and govern planetary forces (particularly Rahu, Ketu, and Saturn). Receiving Asht Bhairav Diksha establishes an impenetrable energetic fortress around the sadhak, neutralizing psychic attacks, legal distress, severe phobias, and chronic panic.",
+    "image": "/images/services/asht-bhairav.jpg",
+    "priceStartingFrom": 5100,
+    "featured": true,
+    "pricingTiers": [
+      {
+        "id": "audio-15-normal",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 2100,
+        "originalPrice": 4200
+      },
+      {
+        "id": "audio-15-urgent",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 4200,
+        "originalPrice": 8400
+      },
+      {
+        "id": "audio-30-normal",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "audio-30-urgent",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-15-normal",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "video-15-urgent",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-30-normal",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 5100,
+        "originalPrice": 10200
+      },
+      {
+        "id": "video-30-urgent",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 10200,
+        "originalPrice": 20400
+      }
+    ],
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Total neutralization of intense Rahu, Ketu, and Shani Sade Sati afflictions",
+      "Freedom from acute fear, nocturnal panic, anxiety, and psychic vulnerability",
+      "Potent defense against malefic occult influences, black magic, and ill-wishing",
+      "Development of unshakeable willpower, courage, and decisive leadership"
+    ],
+    "inclusions": [
+      "Asht Bhairav Beej Mantra and Kavach initiation",
+      "Guidance on Rudraksha Mala selection and Japa rules",
+      "Sacred energization ritual in Rishikesh"
+    ],
+    "processSteps": [
+      {
+        "title": "Horoscopic Evaluation",
+        "description": "Analyzing planetary affliction severity and suitability."
+      },
+      {
+        "title": "Diksha Ceremony",
+        "description": "Sacred initiation into specific Bhairava form."
+      },
+      {
+        "title": "Raksha Kavach Vidhi",
+        "description": "Infusing personal energy with the Bhairava shield."
+      }
+    ]
+  },
+  {
+    "id": "swarnakarshan-bhairav-diksha",
+    "slug": "swarnakarshan-bhairav-diksha",
+    "categoryId": "mantra-diksha",
+    "subCategory": "swarnakarshan-bhairav",
+    "title": "Swarnakarshan Bhairav Maha Diksha (Wealth & Debt Liberation)",
+    "shortDescription": "Revered Tantrik sadhana combining the protective grace of Lord Bhairava with Goddess Mahalakshmi for debt eradication and gold-level prosperity.",
+    "fullDescription": "Swarna-Akarshana Bhairav is the benevolent golden form of Lord Shiva who holds the nectar pot and showers divine abundance upon sincere devotees. Unlike fierce Bhairava sadhanas, Swarnakarshan Upasana is entirely Sattvic and intensely auspicious. It destroys chronic poverty, liberates seekers from insurmountable debts (Rina Mukti), restores blocked wealth, and opens continuous channels of gold and financial abundance.",
+    "image": "/images/services/swarnakarshan-bhairav.jpg",
+    "priceStartingFrom": 5100,
+    "featured": true,
+    "pricingTiers": [
+      {
+        "id": "audio-15-normal",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 2100,
+        "originalPrice": 4200
+      },
+      {
+        "id": "audio-15-urgent",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 4200,
+        "originalPrice": 8400
+      },
+      {
+        "id": "audio-30-normal",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "audio-30-urgent",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-15-normal",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "video-15-urgent",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-30-normal",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 5100,
+        "originalPrice": 10200
+      },
+      {
+        "id": "video-30-urgent",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 10200,
+        "originalPrice": 20400
+      }
+    ],
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Speedy liberation from heavy debts, commercial loans, and financial blockages",
+      "Attracts unexpected wealth, property ownership, and golden business opportunities",
+      "Protects family fortune from sudden downturns, theft, and loss",
+      "Combines fierce protection of Lord Shiva with the gentle grace of Maa Lakshmi"
+    ],
+    "inclusions": [
+      "Swarna Akarshana Bhairav Beej Mantra & Stotram initiation",
+      "Personalized Sankalp for debt relief and wealth expansion",
+      "Step-by-step puja vidhi, timing (Pradosh / Ashtami), and offerings"
+    ],
+    "processSteps": [
+      {
+        "title": "Financial Karma Review",
+        "description": "Assessment of 2nd & 11th wealth houses in birth chart."
+      },
+      {
+        "title": "Transmission Ritual",
+        "description": "Gurumukhi initiation into Swarnakarshan Beej Mantra."
+      },
+      {
+        "title": "Daily Sadhana Protocol",
+        "description": "Chanting guidelines for accelerated financial results."
+      }
+    ]
+  },
+  {
+    "id": "shiv-diksha",
+    "slug": "shiv-diksha",
+    "categoryId": "mantra-diksha",
+    "subCategory": "shiv",
+    "title": "Lord Shiv Diksha (Sadashiv, Rudra & Mahamrityunjaya)",
+    "shortDescription": "Sacred Shaiva initiation into the Mahamrityunjaya Mantra, Shiva Panchakshari, and Rudra Upasana for longevity, health, and liberation.",
+    "fullDescription": "Lord Shiva is the Auspicious One, the conqueror of disease and mortality (Mrityunjaya). Through this traditional Shaiva Diksha, the seeker is initiated into sacred Beej-infused Shiva Panchakshari ('Om Namah Shivaya') or the life-preserving Mahamrityunjaya Mantra. This sadhana purifies the subtle nadis, stabilizes erratic emotions, grants protection from accidental misfortunes, and anchors the consciousness in eternal tranquility.",
+    "image": "/images/services/lord-shiva.jpg",
+    "priceStartingFrom": 3100,
+    "featured": true,
+    "pricingTiers": [
+      {
+        "id": "audio-15-normal",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 2100,
+        "originalPrice": 4200
+      },
+      {
+        "id": "audio-15-urgent",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 4200,
+        "originalPrice": 8400
+      },
+      {
+        "id": "audio-30-normal",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "audio-30-urgent",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-15-normal",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "video-15-urgent",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-30-normal",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 5100,
+        "originalPrice": 10200
+      },
+      {
+        "id": "video-30-urgent",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 10200,
+        "originalPrice": 20400
+      }
+    ],
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Powerful shield against critical illness, chronic health ailments, and accidents",
+      "Profound inner peace, stillness of mind, and eradication of restless depression",
+      "Purification of subtle energetic nadis and alignment of Ida-Pingala-Sushumna",
+      "Direct pathway toward spiritual liberation (Moksha) and higher meditation"
+    ],
+    "inclusions": [
+      "Mahamrityunjaya or Shiva Panchakshari Samput initiation",
+      "Abhishekam vidhi and Rudraksha dharana instructions",
+      "Mantra audio pronunciation by Guruji"
+    ],
+    "processSteps": [
+      {
+        "title": "Chart Health & Moksha Check",
+        "description": "Evaluating 6th, 8th, and 12th houses."
+      },
+      {
+        "title": "Shaiva Diksha",
+        "description": "Conducted with sacred Bilva leaves and Ganga water."
+      },
+      {
+        "title": "Japa Sadhana Plan",
+        "description": "Customized daily rounds and sacred timing."
+      }
+    ]
+  },
+  {
+    "id": "ganesh-diksha",
+    "slug": "ganesh-diksha",
+    "categoryId": "mantra-diksha",
+    "subCategory": "ganesh",
+    "title": "Lord Ganesh Diksha (Uchchhishta, Mahaganapati & Haridra)",
+    "shortDescription": "Divine initiation into Vighnaharta Ganapati mantras for swift obstacle annihilation, intellect, business victory, and marital bliss.",
+    "fullDescription": "Lord Ganesha is the Prathama Pujya—the first divine entity worshipped before all spiritual endeavors. In this Diksha, seekers receive initiation into specialized Ganapati forms: Maha Ganapati for all-round success, Haridra Ganapati (yellow turmeric upasana) for marriage obstacles and intellectual brilliance, or Uchchhishta Ganapati for swift demolition of insurmountable crises.",
+    "image": "/images/services/lord-ganesh.jpg",
+    "priceStartingFrom": 3100,
+    "featured": true,
+    "pricingTiers": [
+      {
+        "id": "audio-15-normal",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 2100,
+        "originalPrice": 4200
+      },
+      {
+        "id": "audio-15-urgent",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 4200,
+        "originalPrice": 8400
+      },
+      {
+        "id": "audio-30-normal",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "audio-30-urgent",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-15-normal",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "video-15-urgent",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-30-normal",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 5100,
+        "originalPrice": 10200
+      },
+      {
+        "id": "video-30-urgent",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 10200,
+        "originalPrice": 20400
+      }
+    ],
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Swift eradication of repeated roadblocks in career, education, and marriage",
+      "Sharpens intellectual capacity, memory, strategic judgment, and speech",
+      "Essential spiritual foundation ensuring success in all other sadhanas",
+      "Blessings for early marriage, domestic peace, and harmonious family life"
+    ],
+    "inclusions": [
+      "Specialized Ganapati Beej Mantra transmission",
+      "Modak & Durva offering vidhi",
+      "Nyasa and mudra instructions"
+    ],
+    "processSteps": [
+      {
+        "title": "Obstacle Diagnosis",
+        "description": "Identification of root obstacles via horoscope."
+      },
+      {
+        "title": "Ganapati Diksha",
+        "description": "Direct initiation into tailored Ganapati Beej."
+      },
+      {
+        "title": "Daily Practice",
+        "description": "Structured routine for rapid obstacle clearance."
+      }
+    ]
+  },
+  {
+    "id": "narayan-diksha",
+    "slug": "narayan-diksha",
+    "categoryId": "mantra-diksha",
+    "subCategory": "narayan",
+    "title": "Lord Narayan Diksha (Maha Vishnu, Narayana Kavach & Gopal)",
+    "shortDescription": "Vaishnava initiation into sacred Ashtakshari Mantra, Narayana Raksha Kavach, and Santana Gopal for peace, progeny, and righteous fortune.",
+    "fullDescription": "Lord Maha Vishnu is the preserver and sustainer of the cosmos. Through Narayan Diksha, the sadhak receives the sacred Ashtakshara Mantra ('Om Namo Narayanaya'), Vishnu Sahasranama initiation, or the invincible Narayana Kavach. This Upasana bestows ancestral peace (Pitra Kripa), righteous wealth, progeny blessings, and supreme auspiciousness across generations.",
+    "image": "/images/services/lord-narayan.jpg",
+    "priceStartingFrom": 3100,
+    "featured": true,
+    "pricingTiers": [
+      {
+        "id": "audio-15-normal",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 2100,
+        "originalPrice": 4200
+      },
+      {
+        "id": "audio-15-urgent",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 4200,
+        "originalPrice": 8400
+      },
+      {
+        "id": "audio-30-normal",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "audio-30-urgent",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-15-normal",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "video-15-urgent",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-30-normal",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 5100,
+        "originalPrice": 10200
+      },
+      {
+        "id": "video-30-urgent",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 10200,
+        "originalPrice": 20400
+      }
+    ],
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Pacifies ancestral unrest (Pitra Dosha) and invites divine family blessings",
+      "Attracts righteous wealth, high social honor, and professional prestige",
+      "Sanctifies home environment with Satvik peace and devotional harmony",
+      "Santana Gopal Upasana for couples seeking healthy, virtuous children"
+    ],
+    "inclusions": [
+      "Sacred Ashtakshari or Narayana Kavach initiation",
+      "Tulsi Mala japa vidhi and Shaligram seva guidance",
+      "Detailed chanting manual and spiritual rules"
+    ],
+    "processSteps": [
+      {
+        "title": "Vaishnava Alignment",
+        "description": "Assessing Ishta Devata and 5th/9th houses."
+      },
+      {
+        "title": "Diksha Ceremony",
+        "description": "Initiation with Tulsi leaves and sacred Sankalp."
+      },
+      {
+        "title": "Sadhana Pathway",
+        "description": "Guidelines on Ekadashi observance and daily japa."
+      }
+    ]
+  },
+  {
+    "id": "sudharshan-diksha",
+    "slug": "sudharshan-diksha",
+    "categoryId": "mantra-diksha",
+    "subCategory": "sudharsan",
+    "title": "Lord Sudarshan Chakra Maha Diksha",
+    "shortDescription": "Initiation into the fiery cosmic weapon of Lord Vishnu for total psychic shielding, enemy neutralization, and rapid career ascendance.",
+    "fullDescription": "The Sudarshan Chakra represents cosmic speed, invulnerability, and divine order. Initiating into Lord Sudarshan's Maha Mantra burns through deep-rooted stagnation, eradicates hidden jealousies and toxic office conspiracies, and acts as an unbreakable armor against malefic occult influences and sudden crises.",
+    "image": "/images/services/sudharshan-chakra.jpg",
+    "priceStartingFrom": 5100,
+    "featured": true,
+    "pricingTiers": [
+      {
+        "id": "audio-15-normal",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 2100,
+        "originalPrice": 4200
+      },
+      {
+        "id": "audio-15-urgent",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 4200,
+        "originalPrice": 8400
+      },
+      {
+        "id": "audio-30-normal",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "audio-30-urgent",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-15-normal",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "video-15-urgent",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-30-normal",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 5100,
+        "originalPrice": 10200
+      },
+      {
+        "id": "video-30-urgent",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 10200,
+        "originalPrice": 20400
+      }
+    ],
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Instantly demolishes persistent competitor conspiracies and toxic politics",
+      "Provides an invincible spiritual armor against negative psychic attacks",
+      "Accelerates delayed career promotions, government tenders, and deals",
+      "Destroys internal lethargy, self-doubt, and spiritual sluggishness"
+    ],
+    "inclusions": [
+      "Sudarshan Maha Mantra & Chakra Kavach transmission",
+      "Fire-energized protection procedure",
+      "Mantra recitation guide with correct meter and pitch"
+    ],
+    "processSteps": [
+      {
+        "title": "Case Evaluation",
+        "description": "Analysis of external enmities, career hurdles, or doshas."
+      },
+      {
+        "title": "Chakra Initiation",
+        "description": "Direct transmission of Sudarshan Maha Mantra."
+      },
+      {
+        "title": "Kavach Activation",
+        "description": "Empowering daily self-protection ritual."
+      }
+    ]
+  },
+  {
+    "id": "ayurveda-wellness-consultation",
+    "slug": "ayurveda-wellness-consultation",
+    "categoryId": "ayurveda",
+    "title": "Vedic Lifestyle & Ayurveda Wellness Guidance",
+    "shortDescription": "Traditional Dosha assessment (Vata, Pitta, Kapha) combined with astrological health indicators and herbal lifestyle tips.",
+    "fullDescription": "Ayurveda and Jyotish are sister sciences. The 6th house, 8th house, and ascendant reveal natural bodily constitutions and predispositions. Guruji advises gentle, non-invasive lifestyle alignments, dietary habits, and classical herbal products to support inner equilibrium.",
+    "image": "/images/services/vedic-lifestyle-ayurveda-wellness.jpg",
+    "priceStartingFrom": 2100,
+    "featured": false,
+    "pricingTiers": [
+      {
+        "id": "audio-15-normal",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 2100,
+        "originalPrice": 4200
+      },
+      {
+        "id": "audio-15-urgent",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 4200,
+        "originalPrice": 8400
+      },
+      {
+        "id": "audio-30-normal",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "audio-30-urgent",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-15-normal",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "video-15-urgent",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-30-normal",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 5100,
+        "originalPrice": 10200
+      },
+      {
+        "id": "video-30-urgent",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 10200,
+        "originalPrice": 20400
+      }
+    ],
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Understanding your biological constitution through astrological elements",
+      "Seasonal diet (Ritucharya) and daily routine (Dinacharya) guidance",
+      "Harmonious integration of meditation, pranayama, and herbal support"
+    ],
+    "inclusions": [
+      "Holistic wellness consultation (Online or Offline)",
+      "Personalized daily routine recommendations"
+    ],
+    "processSteps": [
+      {
+        "title": "Consultation Booking",
+        "description": "Select appointment with Guruji."
+      },
+      {
+        "title": "Holistic Review",
+        "description": "Discuss lifestyle and astrological factors."
+      },
+      {
+        "title": "Action Plan",
+        "description": "Receive practical recommendations."
+      }
+    ]
+  },
+  {
+    "id": "nadi-pariksha-holistic-consultation",
+    "slug": "nadi-pariksha-holistic-consultation",
+    "categoryId": "ayurveda",
+    "title": "In-Person Nadi Pariksha & Classical Ayurvedic Guidance",
+    "shortDescription": "Authentic radial pulse diagnosis and tailored herbal roadmap conducted in-person at Rishikesh Office or clinic.",
+    "fullDescription": "Nadi Pariksha is the ancient non-invasive Ayurvedic science of reading the three biological humors (Vata, Pitta, Kapha) and organ health through the radial pulse. In this in-person session at Rishikesh, Guruji and learned Vaidyas assess your cellular constitution, digestive fire (Agni), toxins (Ama), and prescribe authentic classical formulations.",
+    "image": "/images/services/nadi-pariksha-classical-ayurveda.jpg",
+    "priceStartingFrom": 2100,
+    "featured": true,
+    "pricingTiers": [
+      {
+        "id": "audio-15-normal",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 2100,
+        "originalPrice": 4200
+      },
+      {
+        "id": "audio-15-urgent",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 4200,
+        "originalPrice": 8400
+      },
+      {
+        "id": "audio-30-normal",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "audio-30-urgent",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-15-normal",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "video-15-urgent",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-30-normal",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 5100,
+        "originalPrice": 10200
+      },
+      {
+        "id": "video-30-urgent",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 10200,
+        "originalPrice": 20400
+      }
+    ],
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Accurate pulse diagnosis detecting deep physiological imbalances before symptoms manifest",
+      "Identification of root causes for chronic acidity, joint stiffness, and stress",
+      "Customized classical herbal regimen (Kwaths, Churnas, Ghrits)",
+      "Personalized Dinacharya and Ritucharya dietary guidance"
+    ],
+    "inclusions": [
+      "Comprehensive in-person Nadi Pariksha examination",
+      "Written herbal and dietary roadmap",
+      "Follow-up lifestyle counseling"
+    ],
+    "processSteps": [
+      {
+        "title": "Book Offline Slot",
+        "description": "Submit details via Offline Form to book your office visit."
+      },
+      {
+        "title": "Pulse Examination",
+        "description": "Conducted in early morning or quiet fasting state."
+      },
+      {
+        "title": "Herbal Protocol",
+        "description": "Personalized formulation roadmap."
+      }
+    ]
+  },
+  {
+    "id": "gemstone-consultation",
+    "slug": "gemstone-consultation",
+    "categoryId": "gemstones",
+    "title": "Personalized Gemstone Recommendation",
+    "shortDescription": "Precise planetary calculation to prescribe only favorable auspicious gemstones, metal, finger, and energization mantras.",
+    "fullDescription": "Wearing an incorrect gemstone (like Blue Sapphire or Ruby when Saturn or Sun is a functional malefic) can cause severe disruptions. Astrologer Rajat Thakur thoroughly checks Shadbala, Ashtakvarga, and House lordship before advising any stone.",
+    "image": "/images/services/gemstone-consultation-natural-gems.jpg",
+    "priceStartingFrom": 2100,
+    "featured": true,
+    "pricingTiers": [
+      {
+        "id": "audio-15-normal",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 2100,
+        "originalPrice": 4200
+      },
+      {
+        "id": "audio-15-urgent",
+        "durationMinutes": 15,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 4200,
+        "originalPrice": 8400
+      },
+      {
+        "id": "audio-30-normal",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "audio-30-urgent",
+        "durationMinutes": 30,
+        "type": "audio",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-15-normal",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 3100,
+        "originalPrice": 6200
+      },
+      {
+        "id": "video-15-urgent",
+        "durationMinutes": 15,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 6200,
+        "originalPrice": 12400
+      },
+      {
+        "id": "video-30-normal",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "normal",
+        "turnaroundDays": "7–15 Days",
+        "price": 5100,
+        "originalPrice": 10200
+      },
+      {
+        "id": "video-30-urgent",
+        "durationMinutes": 30,
+        "type": "video",
+        "urgency": "urgent",
+        "turnaroundDays": "Within 24 Hours",
+        "price": 10200,
+        "originalPrice": 20400
+      }
+    ],
+    "offlineAvailable": true,
+    "onlineAvailable": true,
+    "benefits": [
+      "Accurate determination of your Yogakaraka and functional benefic planets",
+      "Precise carat weight and optimal metal recommendation (Gold, Silver, Panchdhatu)",
+      "Strict warnings against harmful gemstones for your specific lagna",
+      "Rituals for cleansing and wearing on the correct day and hora"
+    ],
+    "inclusions": [
+      "Direct consultation with Guruji",
+      "Access to certified, unheated natural gemstones from our collection"
+    ],
+    "processSteps": [
+      {
+        "title": "Consult Guruji",
+        "description": "Book a 15 or 30 minute session."
+      },
+      {
+        "title": "Horoscope Evaluation",
+        "description": "Identification of the single most supportive stone."
+      },
+      {
+        "title": "Certification & Dispatch",
+        "description": "Option to order lab-certified energized stone."
+      }
+    ]
+  }
+]

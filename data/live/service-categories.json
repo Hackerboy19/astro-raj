@@ -1,0 +1,26 @@
+[
+  {
+    "id": "astrology",
+    "label": "Vedic Astrology"
+  },
+  {
+    "id": "vastu",
+    "label": "Vastu Shastra"
+  },
+  {
+    "id": "ayurveda",
+    "label": "Ayurveda Wellness"
+  },
+  {
+    "id": "gemstones",
+    "label": "Certified Gemstones"
+  },
+  {
+    "id": "puja",
+    "label": "Pooja Services"
+  },
+  {
+    "id": "mantra-diksha",
+    "label": "Mantra Diksha"
+  }
+]

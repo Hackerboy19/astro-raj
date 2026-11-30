@@ -1,0 +1,62 @@
+[
+  {
+    "label": "Home",
+    "href": "/"
+  },
+  {
+    "label": "About Guruji",
+    "href": "/about"
+  },
+  {
+    "label": "Services",
+    "href": "/services",
+    "submenu": [
+      {
+        "label": "Astrology Consultation",
+        "href": "/services/astrology-consultation",
+        "description": "Online & Offline birth chart, marriage & career guidance"
+      },
+      {
+        "label": "Vastu Consultation",
+        "href": "/services/vastu-consultation",
+        "description": "Residential, commercial & non-demolition Astro-Vastu"
+      },
+      {
+        "label": "Pooja Services & Havans",
+        "href": "/services/online-puja",
+        "description": "Shri Vidya, Baglamukhi & Vedic rituals at Rishikesh"
+      },
+      {
+        "label": "Mantra Diksha & Sadhana",
+        "href": "/services/mantra-diksha",
+        "description": "Dash Mahavidya, Bhairav, Shiv, Ganesh, Narayan & Sudarshan"
+      },
+      {
+        "label": "Ayurveda Consultation",
+        "href": "/services/ayurveda",
+        "description": "Nadi Pariksha, Tridosha balance & holistic herbal wellness"
+      },
+      {
+        "label": "Certified Gemstones",
+        "href": "/services/gemstones",
+        "description": "100% natural lab-tested planetary gemstones"
+      }
+    ]
+  },
+  {
+    "label": "Kundli",
+    "href": "/kundli"
+  },
+  {
+    "label": "Courses",
+    "href": "/courses"
+  },
+  {
+    "label": "Shop",
+    "href": "/shop"
+  },
+  {
+    "label": "Contact",
+    "href": "/contact"
+  }
+]

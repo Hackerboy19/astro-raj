@@ -1,0 +1,50 @@
+[
+  {
+    "id": "faq-1",
+    "question": "How does an astrology consultation with Astrologer Rajat Thakur work?",
+    "answer": "You select your desired consultation mode (Audio or Video) and duration (15 or 30 minutes). After entering your birth details (Date, Time, and Place of Birth) and selecting a convenient time slot, you complete secure payment. Guruji personally studies your Janma Kundli, Navamsha, and current Mahadasha before connecting directly with you at the appointed hour.",
+    "category": "consultation"
+  },
+  {
+    "id": "faq-2",
+    "question": "What information is mandatory for an accurate Kundli analysis?",
+    "answer": "Three details are vital: 1) Exact Date of Birth, 2) Exact Time of Birth (AM/PM), and 3) City / State / Country of Birth. If your exact birth time is slightly uncertain, Guruji utilizes birth chart rectification (Prashna and event correlation) during the session.",
+    "category": "kundli"
+  },
+  {
+    "id": "faq-3",
+    "question": "Can I choose between Audio and Video consultation?",
+    "answer": "Yes! Both 15-minute and 30-minute durations are available in either high-clarity Audio Call or private HD Video Call formats. You can select whichever format makes you feel most comfortable.",
+    "category": "consultation"
+  },
+  {
+    "id": "faq-4",
+    "question": "What is the difference between Normal and Urgent consultation?",
+    "answer": "Normal consultations are scheduled within 7 to 15 days based on regular calendar queue. Urgent consultations are prioritized for clients facing critical, immediate decisions and are conducted within 24 hours.",
+    "category": "consultation"
+  },
+  {
+    "id": "faq-5",
+    "question": "How do Online Puja services work if I cannot be physically present?",
+    "answer": "All pujas and havans are conducted strictly according to Vedic traditions on the banks of holy Maa Ganga in Rishikesh. Prior to commencing, Guruji performs Sankalp reciting your specific Name, Gotra, and prayer intentions. You receive full photographic and video evidence via WhatsApp, and the consecrated prasadam / Raksha thread is dispatched to your doorstep.",
+    "category": "puja"
+  },
+  {
+    "id": "faq-6",
+    "question": "Are the gemstones on Astro Raj genuine and certified?",
+    "answer": "Yes, 100%. Every gemstone in our collection is naturally mined, unheated, untreated, and tested by reputable government-approved gemological laboratories. Furthermore, each gemstone is ritually energized (Pran-Pratishtha) in Rishikesh before being mounted or shipped.",
+    "category": "gemstones"
+  },
+  {
+    "id": "faq-7",
+    "question": "What payment methods are supported on Astro Raj?",
+    "answer": "We support all major payment modes via Razorpay including UPI (Google Pay, PhonePe, Paytm, BHIM), all domestic & international Credit/Debit Cards, Net Banking across all Indian banks, and digital wallets.",
+    "category": "payment"
+  },
+  {
+    "id": "faq-8",
+    "question": "Can I reschedule my consultation appointment?",
+    "answer": "Yes, you can request a reschedule up to 24 hours prior to your scheduled consultation time by messaging our support on WhatsApp at +91 6398-754093 with your Booking ID.",
+    "category": "consultation"
+  }
+]

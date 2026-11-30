@@ -1,0 +1,74 @@
+[
+  {
+    "id": "audio-15-normal",
+    "durationMinutes": 15,
+    "type": "audio",
+    "urgency": "normal",
+    "turnaroundDays": "7–15 Days",
+    "price": 2100,
+    "originalPrice": 4200
+  },
+  {
+    "id": "audio-15-urgent",
+    "durationMinutes": 15,
+    "type": "audio",
+    "urgency": "urgent",
+    "turnaroundDays": "Within 24 Hours",
+    "price": 4200,
+    "originalPrice": 8400
+  },
+  {
+    "id": "audio-30-normal",
+    "durationMinutes": 30,
+    "type": "audio",
+    "urgency": "normal",
+    "turnaroundDays": "7–15 Days",
+    "price": 3100,
+    "originalPrice": 6200
+  },
+  {
+    "id": "audio-30-urgent",
+    "durationMinutes": 30,
+    "type": "audio",
+    "urgency": "urgent",
+    "turnaroundDays": "Within 24 Hours",
+    "price": 6200,
+    "originalPrice": 12400
+  },
+  {
+    "id": "video-15-normal",
+    "durationMinutes": 15,
+    "type": "video",
+    "urgency": "normal",
+    "turnaroundDays": "7–15 Days",
+    "price": 3100,
+    "originalPrice": 6200
+  },
+  {
+    "id": "video-15-urgent",
+    "durationMinutes": 15,
+    "type": "video",
+    "urgency": "urgent",
+    "turnaroundDays": "Within 24 Hours",
+    "price": 6200,
+    "originalPrice": 12400
+  },
+  {
+    "id": "video-30-normal",
+    "durationMinutes": 30,
+    "type": "video",
+    "urgency": "normal",
+    "turnaroundDays": "7–15 Days",
+    "price": 5100,
+    "originalPrice": 10200
+  },
+  {
+    "id": "video-30-urgent",
+    "durationMinutes": 30,
+    "type": "video",
+    "urgency": "urgent",
+    "turnaroundDays": "Within 24 Hours",
+    "price": 10200,
+    "originalPrice": 20400
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "origin": "https://astroraj.org",
+  "startedAt": "2026-11-30T14:27:30.551Z",
+  "counts": {
+    "settings.json": 16,
+    "nav.json": 7,
+    "consultation-pricing.json": 8,
+    "consultation-packages.json": 4,
+    "service-categories.json": 6,
+    "services.json": 23,
+    "products.json": 130,
+    "courses.json": 6,
+    "faqs.json": 8,
+    "testimonials.json": 5,
+    "pages.json": 20,
+    "other-exports.json": 0,
+    "images": 199,
+    "imagesReferenced": 199
+  },
+  "warnings": [],
+  "failedImages": [],
+  "finishedAt": "2026-11-30T14:27:51.452Z"
+}
