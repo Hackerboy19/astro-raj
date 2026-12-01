@@ -16,7 +16,8 @@ export default function PlaceSearch({ value, onChange, required, id: idProp }: {
   const [err, setErr] = useState("");
   const timer = useRef<number | undefined>(undefined);
 
-  useEffect(() => { setQ(value?.label ?? ""); }, [value?.label]);
+  const [lastLabel, setLastLabel] = useState(value?.label);
+  if (lastLabel !== value?.label) { setLastLabel(value?.label); setQ(value?.label ?? ""); }
 
   const search = (text: string) => {
     window.clearTimeout(timer.current);

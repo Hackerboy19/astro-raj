@@ -30,7 +30,9 @@ export default function Header({
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  useEffect(() => { setMobileOpen(false); setMegaOpen(false); }, [pathname]);
+  // Close menus when the route changes (state adjusted during render — no extra effect pass)
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) { setLastPath(pathname); setMobileOpen(false); setMegaOpen(false); }
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && (setMobileOpen(false), setMegaOpen(false));

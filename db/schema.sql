@@ -332,3 +332,18 @@ create table if not exists staff_users (
 );
 
 alter table orders add column if not exists country text;
+
+-- v3: admin-managed testimonials (site falls back to data/live/testimonials.json while this table is empty)
+create table if not exists testimonials (
+  id serial primary key,
+  name text not null,
+  location text not null default '',
+  service text not null default '',
+  quote text not null,
+  date_label text not null default '',
+  published boolean not null default true,
+  sort int not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists testimonials_pub_idx on testimonials (published, sort);

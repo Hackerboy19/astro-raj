@@ -30,7 +30,7 @@ export default function Footer({ hasMembership = false }: { hasMembership?: bool
               {[
                 ["About Rajat Thakur", "/about"], ["Book a Consultation", "/book-consultation"], ["Free Kundli Calculator", "/kundli"],
                 ["Sacred Store", "/shop"], ["Astro Raj Academy", "/courses"], ["Kundli Reports (Free & Expert)", "/reports"],
-                ...(hasMembership ? [["Membership", "/membership"]] : []), ["My Account & Courses", "/account"], ["Contact & Directions", "/contact"],
+                ...(hasMembership ? [["Membership", "/membership"]] : []), ["My Account & Courses", "/account"], ["FAQs", "/faq"], ["Contact & Directions", "/contact"],
               ].map(([l, h]) => <li key={h}><Link href={h} className="link-u text-lavender transition hover:text-gold">{l}</Link></li>)}
             </ul>
           </div>

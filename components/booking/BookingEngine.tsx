@@ -24,7 +24,6 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
   const initialSvc = services.find((s) => s.slug === initialSlug)!;
 
   const presetTime = useRef(sp.get("time"));
-  const skipReset = useRef(Boolean(sp.get("date")));
   const [step, setStep] = useState(sp.get("date") && sp.get("time") ? 2 : 0);
   const [dir, setDir] = useState(1);
   const [serviceSlug, setServiceSlug] = useState(initialSlug);
@@ -54,10 +53,12 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
   // IST has no DST, so a fixed −330 min offset identifies Indian visitors regardless of tz alias (Asia/Calcutta vs Asia/Kolkata).
   const istUser = typeof window === "undefined" || new Date().getTimezoneOffset() === -330;
 
-  // Birth details saved from the Kundli tool (stays on this device)
+  // Birth details saved from the Kundli tool (stays on this device). sessionStorage only exists after
+  // hydration, so this one-time read has to happen in an effect.
   useEffect(() => {
     try {
       const saved = JSON.parse(sessionStorage.getItem("astroraj_birth") || "null");
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read from browser storage after mount
       if (saved) { setBirthDate(saved.date ?? ""); setBirthTime(saved.time ?? ""); setPlace(saved.place ?? null); }
     } catch { /* ignore */ }
   }, []);
@@ -71,11 +72,15 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
   const steps = mode === "offline" ? [0, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5];
   const idx = steps.indexOf(step);
 
-  useEffect(() => { if (skipReset.current) { skipReset.current = false; return; } setSlotDate(""); setSlotTime(""); }, [rule]);
+  // Changing the scheduling rule clears the chosen slot; changing the date clears loaded slots (adjusted during render)
+  const [lastRule, setLastRule] = useState(rule);
+  if (lastRule !== rule) { setLastRule(rule); setSlotDate(""); setSlotTime(""); }
+  const slotKey = slotDate ? `${slotDate}|${rule}` : "";
+  const [lastSlotKey, setLastSlotKey] = useState(slotKey);
+  if (lastSlotKey !== slotKey) { setLastSlotKey(slotKey); setSlots(null); setSlotTime(""); }
   useEffect(() => {
-    if (!slotDate) { setSlots(null); return; }
+    if (!slotDate) return;
     let cancelled = false;
-    setSlots(null); setSlotTime("");
     fetch(`/api/slots?date=${slotDate}&urgency=${rule}`).then((r) => r.json()).then((d) => { if (cancelled) return; setSlots(d.slots ?? []); if (presetTime.current && (d.slots ?? []).includes(presetTime.current)) setSlotTime(presetTime.current); presetTime.current = null; }).catch(() => !cancelled && setSlots([]));
     return () => { cancelled = true; };
   }, [slotDate, rule]);
@@ -275,7 +280,7 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
                     <Field error={errors.birthDate} id="birthDate" label="Date of birth"><input id="birthDate" type="date" className="input" max={new Date().toISOString().slice(0, 10)} min="1900-01-01" value={birthDate} onChange={(e) => setBirthDate(e.target.value)} /></Field>
                     <Field error={errors.birthTime} id="birthTime" label="Time of birth">
                       <input id="birthTime" type="time" className="input" value={birthTime} disabled={unsure} onChange={(e) => setBirthTime(e.target.value)} />
-                      <label className="mt-2 flex items-center gap-2 text-xs text-lavender"><input type="checkbox" checked={unsure} onChange={(e) => setUnsure(e.target.checked)} className="accent-[#d8b978]" />I&apos;m not sure of my exact birth time</label>
+                      <label className="mt-2 flex items-center gap-2 text-xs text-lavender"><input type="checkbox" checked={unsure} onChange={(e) => setUnsure(e.target.checked)} className="accent-[#a95732]" />I&apos;m not sure of my exact birth time</label>
                     </Field>
                   </div>
                   <Field error={errors.birthPlace} id="birthPlace" label="Place of birth"><PlaceSearch id="birthPlace" value={place} onChange={setPlace} /></Field>
@@ -296,7 +301,7 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
                   </div>
                   <Field error={errors.consent} id="consent" label="Consent">
                     <label className="flex gap-3 text-sm text-lavender">
-                      <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 accent-[#d8b978]" />
+                      <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 accent-[#a95732]" />
                       <span>I agree to the <Link href="/terms-and-conditions" className="text-gold underline">Terms</Link>, <Link href="/refund-policy" className="text-gold underline">Refund & Cancellation Policy</Link> and <Link href="/privacy-policy" className="text-gold underline">Privacy Policy</Link>, and understand astrology offers spiritual guidance, not medical, legal or financial advice.</span>
                     </label>
                   </Field>

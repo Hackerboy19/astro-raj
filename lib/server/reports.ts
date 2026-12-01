@@ -43,7 +43,7 @@ export async function buildKundliPdf(people: BirthInput[], title = "Janma Kundli
     let yy = 690;
     for (const d of chart.dasha) {
       const cur = chart.currentDasha?.start === d.start;
-      if (cur) p2.drawRectangle({ x: 36, y: yy - 6, width: 523, height: 20, color: C.ivory });
+      if (cur) p2.drawRectangle({ x: 36, y: yy - 6, width: 523, height: 20, color: C.navy });
       p2.drawText(d.lord, { x: 44, y: yy, size: 12, font: f.serif, color: C.ink });
       p2.drawText(`${fmt(d.start)} – ${fmt(d.end)}${cur ? "   (current)" : ""}`, { x: 200, y: yy, size: 10, font: f.sans, color: cur ? C.goldDeep : C.ink });
       yy -= 26;

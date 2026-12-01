@@ -1,3 +1,4 @@
+import { waDigits } from "@/lib/format";
 import { requireAdmin } from "@/lib/admin/auth";
 import { AdminHeader, Badge, DbNotice, Filters, Table, Td } from "@/components/admin/ui";
 import { PromptAction, StatusSelect } from "@/components/admin/AdminControls";
@@ -27,7 +28,7 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
           return (
             <tr key={String(r.id)}>
               <Td><span className="font-mono text-xs text-gold">{String(r.id)}</span><br /><span className="text-[11px] text-lavender">{fmtDateTime(r.created_at)}</span></Td>
-              <Td>{String(r.name)}<br /><a className="text-xs text-lavender hover:text-gold" href={`mailto:${r.email}`}>{String(r.email)}</a><br /><a className="text-xs text-lavender hover:text-gold" href={`https://wa.me/${String(r.phone).replace(/\D/g, "")}`} target="_blank" rel="noreferrer">{String(r.phone)}</a></Td>
+              <Td>{String(r.name)}<br /><a className="text-xs text-lavender hover:text-gold" href={`mailto:${r.email}`}>{String(r.email)}</a><br /><a className="text-xs text-lavender hover:text-gold" href={`https://wa.me/${waDigits(r.phone)}`} target="_blank" rel="noreferrer">{String(r.phone)}</a></Td>
               <Td>{getService(String(r.service_slug))?.title ?? String(r.service_slug)}<br /><span className="text-xs text-lavender">{r.mode === "offline" ? "In-person" : `${r.call_type} · ${r.duration_minutes} min · ${r.urgency}`}</span></Td>
               <Td className="whitespace-nowrap">{String(r.slot_date ?? "").slice(0, 10)}<br />{String(r.slot_time ?? "")}{r.user_timezone && r.user_timezone !== "Asia/Kolkata" ? <><br /><span className="text-[11px] text-lavender">client tz {String(r.user_timezone)}</span></> : null}</Td>
               <Td className="text-xs">{String(r.birth_date ?? "").slice(0, 10)} · {r.birth_time_unsure ? "time unsure" : String(r.birth_time ?? "")}<br /><span className="text-lavender">{place?.label}</span></Td>
@@ -37,6 +38,7 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
                 <div className="flex flex-col items-start gap-1.5">
                   <StatusSelect entity="consultation" id={String(r.id)} value={String(r.status)} options={STATUSES} />
                   {r.payment_status !== "paid" && <PromptAction label="Mark paid" body={{ action: "markPaidManual", entity: "consultation", id: r.id }} fields={[{ key: "reference", label: "Payment reference (UPI txn / receipt no.)" }]} />}
+                  {Boolean(r.slot_date) && !["cancelled", "refunded", "completed"].includes(String(r.status)) && <PromptAction label="Reschedule" body={{ action: "reschedule", id: r.id }} fields={[{ key: "slotDate", label: "New date (YYYY-MM-DD)" }, { key: "slotTime", label: "New time in IST (HH:MM, half-hourly 09:00–19:30)" }]} />}
                   <PromptAction label="Add note" body={{ action: "status", entity: "consultation", id: r.id, status: r.status }} fields={[{ key: "notes", label: "Admin note" }]} />
                 </div>
               </Td>

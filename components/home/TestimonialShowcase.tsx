@@ -61,7 +61,7 @@ export default function TestimonialShowcase({ items }: { items: Testimonial[] })
           <div className="flex items-center gap-2" role="group" aria-label="Choose testimonial">
             {items.map((x, n) => (
               <button key={x.name} type="button" onClick={() => to(n)} aria-label={`Show testimonial from ${x.name}`} aria-current={n === i}
-                className="group grid h-6 place-items-center px-0.5">
+                className="group grid h-10 min-w-6 place-items-center px-1">
                 <span className={`block h-1.5 rounded-full transition-all duration-300 ${n === i ? "w-7 bg-terracotta" : "w-1.5 bg-line group-hover:bg-gold/50"}`} />
               </button>
             ))}

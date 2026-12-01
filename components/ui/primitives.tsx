@@ -55,7 +55,7 @@ export function Breadcrumbs({ items, tone = "dark" }: { items: { label: string; 
         {items.map((it, i) => (
           <li key={i} className="flex items-center gap-1.5">
             {i > 0 && <span aria-hidden className="text-gold">/</span>}
-            {it.href ? <Link href={it.href} className="hover:text-gold">{it.label}</Link> : <span aria-current="page" className={tone === "dark" ? "text-ivory" : "text-ink"}>{it.label}</span>}
+            {it.href ? <Link href={it.href} className="-my-3 inline-block py-3 hover:text-gold">{it.label}</Link> : <span aria-current="page" className={tone === "dark" ? "text-ivory" : "text-ink"}>{it.label}</span>}
           </li>
         ))}
       </ol>

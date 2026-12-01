@@ -218,10 +218,55 @@ try {
   ok("referral code discounts friend's order", rq.data?.discount > 0, `discount ${rq.data?.discount}`);
   await act({ action: "cms", key: "referralProgram", value: null });
 
+  // ---- 7b. testimonials (admin-managed, falls back to the original site's testimonials) ----
+  await sql`delete from testimonials`;
+  const home0 = await (await fetch(BASE + "/about")).text();
+  ok("site shows original testimonials while none are managed", home0.includes("Vikram Malhotra"));
+  const imp = await act({ action: "testimonialImport" });
+  const [{ n: imported }] = await sql`select count(*)::int as n from testimonials`;
+  ok("testimonials imported into admin", imp.status === 200 && imported > 0, `${imported} rows`);
+  ok("second import refused (no duplicates)", (await act({ action: "testimonialImport" })).status === 409);
+  const [first] = await sql`select id, name from testimonials order by sort, id limit 1`;
+  await act({ action: "testimonial", id: first.id, name: first.name, location: "", service: "", quote: "Edited for smoke test only.", dateLabel: "", published: false, sort: 0 });
+  const about1 = await (await fetch(BASE + "/about")).text();
+  ok("hidden testimonial removed from the site", !about1.includes("Edited for smoke test only."));
+  ok("staff without CMS permission cannot edit testimonials", (await act({ action: "testimonialDelete", id: first.id }, "ar_admin=invalid")).status === 401);
+  await sql`delete from testimonials`;
+  const faqPage = await fetch(BASE + "/faq");
+  const faqHtml = await faqPage.text();
+  ok("FAQ page renders with FAQPage schema", faqPage.status === 200 && faqHtml.includes('"FAQPage"'));
+  const homeHtml = await (await fetch(BASE + "/")).text();
+  ok("homepage no longer duplicates FAQPage schema", !homeHtml.includes('"FAQPage"'));
+
+  // ---- 7c. concurrent booking of one slot + admin rescheduling ----
+  {
+    const base = new Date(istToday + "T00:00:00Z"); base.setUTCDate(base.getUTCDate() + 8 + Math.floor(Math.random() * 6));
+    const day = base.toISOString().slice(0, 10);
+    const free = (await j("GET", `/api/slots?date=${day}&urgency=normal`)).data.slots;
+    const [t1, t2] = [free[free.length - 1], free[free.length - 2]];
+    const body = (time, email) => ({ serviceSlug: "personal-consultation", mode: "online", callType: "audio", duration: 15, urgency: "normal", slotDate: day, slotTime: time, userTimezone: "Asia/Kolkata",
+      birthDate: "1990-05-15", birthTime: "10:30", birthTimeUnsure: false, birthPlace: birth.place, query: "Concurrency test", ...contact, email });
+    const race = await Promise.all([1, 2, 3].map((n) => j("POST", "/api/bookings", body(t1, `race${n}-${crypto.randomBytes(2).toString("hex")}@example.com`))));
+    const won = race.filter((r) => r.status === 200).length, lost = race.filter((r) => r.status === 409).length;
+    ok("simultaneous requests for one slot: exactly one booking", won === 1 && lost === 2, `200×${won} 409×${lost}`);
+    const other = await j("POST", "/api/bookings", body(t2, `resched-${crypto.randomBytes(2).toString("hex")}@example.com`));
+    ok("reschedule onto an occupied slot refused", (await act({ action: "reschedule", id: other.data.id, slotDate: day, slotTime: t1 })).status === 409);
+    ok("reschedule into the past refused", (await act({ action: "reschedule", id: other.data.id, slotDate: "2020-01-01", slotTime: "10:00" })).status === 400);
+    ok("reschedule to an off-grid time refused", (await act({ action: "reschedule", id: other.data.id, slotDate: day, slotTime: "10:15" })).status === 400);
+    const later = new Date(base); later.setUTCDate(later.getUTCDate() + 1);
+    const day2 = later.toISOString().slice(0, 10);
+    const t3 = (await j("GET", `/api/slots?date=${day2}&urgency=normal`)).data.slots[0];
+    const rs = await act({ action: "reschedule", id: other.data.id, slotDate: day2, slotTime: t3 });
+    const [moved] = await sql`select to_char(slot_date,'YYYY-MM-DD') as d, slot_time, admin_notes from consultation_bookings where id = ${other.data.id}`;
+    ok("admin reschedules to a free slot (with audit note)", rs.status === 200 && moved.d === day2 && moved.slot_time === t3 && /Rescheduled from/.test(moved.admin_notes ?? ""), rs.data?.error);
+    const freed = (await j("GET", `/api/slots?date=${day}&urgency=normal`)).data.slots;
+    ok("old slot released after reschedule", freed.includes(t2));
+  }
+
   // ---- 8. accounts & admin pages ----
   const login = await j("POST", "/api/account/login", { email: "x@example.com" });
   ok("magic-link sign-in disabled (not faked) while email is unconfigured", login.status === 503 || login.status === 200);
-  for (const p of ["/admin/reports", "/admin/memberships", "/admin/pricing", "/admin/content", "/admin/analytics", "/admin/staff", "/admin/academy"]) {
+  for (const p of ["/admin/reports", "/admin/memberships", "/admin/pricing", "/admin/content", "/admin/analytics", "/admin/staff", "/admin/academy", "/admin/testimonials"]) {
     const r = await fetch(BASE + p, { headers: { cookie } });
     const html = await r.text();
     ok(`admin page ${p} renders`, r.status === 200 && !/Application error/.test(html));

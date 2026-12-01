@@ -5,7 +5,8 @@ import { PDFDocument, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import { GRAHA_ABBR, NAKSHATRAS, SIGNS, fmtDeg, type ChartResult, type Position } from "@/lib/kundli/engine";
 
-export const C = { navy: rgb(0.043, 0.063, 0.149), gold: rgb(0.847, 0.725, 0.471), goldDeep: rgb(0.66, 0.53, 0.29), ink: rgb(0.11, 0.094, 0.19), muted: rgb(0.42, 0.4, 0.5), ivory: rgb(0.965, 0.94, 0.898), line: rgb(0.85, 0.8, 0.7) };
+// Light Vedic palette (legacy names kept): "navy" is now the sandstone band, "ivory" the deep-brown text on it.
+export const C = { navy: rgb(0.953, 0.922, 0.867), gold: rgb(0.663, 0.341, 0.196), goldDeep: rgb(0.545, 0.443, 0.243), ink: rgb(0.22, 0.161, 0.122), muted: rgb(0.435, 0.373, 0.318), ivory: rgb(0.22, 0.161, 0.122), line: rgb(0.902, 0.863, 0.796) };
 const font = (f: string) => fs.readFileSync(path.join(process.cwd(), "assets/pdf-fonts", f));
 
 export async function newDoc() {
@@ -21,7 +22,19 @@ export async function newDoc() {
 }
 
 /** Removes glyphs the embedded Latin fonts cannot draw (keeps PDFs from failing on non-Latin input). */
-export const safe = (s: string, f: PDFFont) => [...s].map((ch) => { try { f.encodeText(ch); return ch; } catch { return "?"; } }).join("");
+// Characters the embedded fonts may lack get a typographic stand-in instead of an empty box.
+const STAND_IN: Record<string, string> = { "′": "'", "″": '"', "≤": "<=", "≥": ">=", "≈": "~", "·": "-", "₹": "Rs.", "\u00a0": " " };
+const charsets = new WeakMap<PDFFont, Set<number>>();
+const hasGlyph = (f: PDFFont, ch: string) => {
+  let set = charsets.get(f);
+  if (!set) { try { set = new Set(f.getCharacterSet()); } catch { set = new Set(); } charsets.set(f, set); }
+  return set.size === 0 || set.has(ch.codePointAt(0)!);
+};
+const ALWAYS = new Set(["′", "″"]); // Manrope maps these to an empty outline
+export const safe = (s: string, f: PDFFont) => [...s].map((ch) => {
+  if (!ALWAYS.has(ch) && hasGlyph(f, ch)) { try { f.encodeText(ch); return ch; } catch { /* fall through */ } }
+  return STAND_IN[ch] ?? "?";
+}).join("");
 
 export function header(page: PDFPage, f: Awaited<ReturnType<typeof newDoc>>["fonts"], title: string, sub: string) {
   const { width, height } = page.getSize();
@@ -69,7 +82,7 @@ export function positionsTable(page: PDFPage, f: Awaited<ReturnType<typeof newDo
   let y = yTop - 16;
   for (const p of chart.positions) {
     const cells = [p.name + (p.retrograde && p.name !== "Rahu" && p.name !== "Ketu" ? " (R)" : ""), SIGNS[p.sign], fmtDeg(p.degreeInSign), NAKSHATRAS[p.nakshatra], String(p.pada), String(p.house), SIGNS[p.navamsaSign]];
-    cells.forEach((c, i) => page.drawText(c, { x: x + cols[i][1], y, size: 9, font: f.sans, color: C.ink }));
+    cells.forEach((c, i) => page.drawText(safe(c, f.sans), { x: x + cols[i][1], y, size: 9, font: f.sans, color: C.ink }));
     page.drawLine({ start: { x, y: y - 5 }, end: { x: x + 490, y: y - 5 }, thickness: 0.3, color: C.line });
     y -= 17;
   }

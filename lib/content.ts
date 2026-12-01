@@ -60,9 +60,23 @@ export const faqs = faqsJson as FAQ[];
 export const testimonials = testimonialsJson as Testimonial[];
 export const pages = pagesJson as Record<string, { title: string; description: string; text: string }>;
 
-export const services = servicesJson as unknown as Service[];
-export const products = productsJson as unknown as Product[];
-export const courses = coursesJson as unknown as Course[];
+/**
+ * The import from the original site lost some non-ASCII characters (₹, ’, non-breaking spaces became "?").
+ * Restore only the unambiguous cases at display time; the source JSON is left untouched.
+ */
+const fixText = (t: string) => t
+  .replace(/(^|[\s(])\?(?=\d)/g, "$1₹")          // "advance of ?12,000" → ₹12,000
+  .replace(/([a-z])\?s\b/g, "$1’s")               // "God?s" → God’s
+  .replace(/([a-zA-Z:,.])\?(?=[A-Z(])/g, "$1 ");    // "Kashi?Rudraksha" / "Disclaimer:?For" → space
+const repair = <T>(v: T): T =>
+  typeof v === "string" ? (fixText(v) as T)
+  : Array.isArray(v) ? (v.map(repair) as T)
+  : v && typeof v === "object" ? (Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === "slug" || k === "images" || k === "image" ? x : repair(x)])) as T)
+  : v;
+
+export const services = repair(servicesJson as unknown as Service[]);
+export const products = repair(productsJson as unknown as Product[]);
+export const courses = repair(coursesJson as unknown as Course[]);
 
 /** Category landing pages keep their original URLs. */
 export const CATEGORY_PAGES: { slug: string; id: CategoryId; label: string; navLabel: string; blurb: string; image: string; tagline: string }[] = [

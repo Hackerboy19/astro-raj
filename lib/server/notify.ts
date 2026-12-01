@@ -12,15 +12,15 @@ export const emailEnabled = () => Boolean(process.env.RESEND_API_KEY && process.
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 function layout(title: string, rows: [string, string][], footer = "") {
-  return `<!doctype html><html><body style="margin:0;background:#0b1026;font-family:Arial,sans-serif;color:#f6f0e5">
+  return `<!doctype html><html><body style="margin:0;background:#faf7f0;font-family:Arial,sans-serif;color:#38291f">
   <div style="max-width:560px;margin:0 auto;padding:32px 24px">
-    <p style="letter-spacing:4px;color:#d8b978;font-size:11px;margin:0 0 8px">ASTRO RAJ · RISHIKESH</p>
+    <p style="letter-spacing:4px;color:#9c4f2d;font-size:11px;margin:0 0 8px">ASTRO RAJ · RISHIKESH</p>
     <h1 style="font-family:Georgia,serif;font-weight:normal;font-size:26px;margin:0 0 20px">${esc(title)}</h1>
-    <table style="width:100%;border-collapse:collapse;background:#121a38;border:1px solid #3a3358;border-radius:12px">
-      ${rows.map(([k, v]) => `<tr><td style="padding:10px 14px;color:#b8b4c8;font-size:13px;border-bottom:1px solid #232b52">${esc(k)}</td><td style="padding:10px 14px;font-size:14px;border-bottom:1px solid #232b52">${esc(v)}</td></tr>`).join("")}
+    <table style="width:100%;border-collapse:collapse;background:#fffdf9;border:1px solid #e6dccb;border-radius:12px">
+      ${rows.map(([k, v]) => `<tr><td style="padding:10px 14px;color:#6f5f51;font-size:13px;border-bottom:1px solid #e6dccb">${esc(k)}</td><td style="padding:10px 14px;font-size:14px;border-bottom:1px solid #e6dccb">${esc(v)}</td></tr>`).join("")}
     </table>
-    <p style="color:#b8b4c8;font-size:13px;line-height:1.6;margin-top:20px">${footer}</p>
-    <p style="color:#b8b4c8;font-size:12px;margin-top:24px">Questions? WhatsApp ${esc(site.phone)} · ${esc(site.email)}</p>
+    <p style="color:#6f5f51;font-size:13px;line-height:1.6;margin-top:20px">${footer}</p>
+    <p style="color:#6f5f51;font-size:12px;margin-top:24px">Questions? WhatsApp ${esc(site.phone)} · ${esc(site.email)}</p>
   </div></body></html>`;
 }
 

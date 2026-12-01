@@ -1,3 +1,4 @@
+import { waDigits } from "@/lib/format";
 import { requireAdmin } from "@/lib/admin/auth";
 import { AdminHeader, DbNotice, Table, Td } from "@/components/admin/ui";
 import { q, fmtDate } from "@/lib/admin/queries";
@@ -28,7 +29,7 @@ export default async function Customers({ searchParams }: { searchParams: Promis
         {rows.map((r) => (
           <tr key={String(r.id)}>
             <Td>{String(r.name)}<br /><span className="text-[11px] text-lavender">since {fmtDate(r.created_at)}</span></Td>
-            <Td className="text-xs"><a href={`mailto:${r.email}`} className="hover:text-gold">{String(r.email)}</a><br /><a href={`https://wa.me/${String(r.phone ?? "").replace(/\D/g, "")}`} target="_blank" rel="noreferrer" className="text-lavender hover:text-gold">{String(r.phone ?? "")}</a></Td>
+            <Td className="text-xs"><a href={`mailto:${r.email}`} className="hover:text-gold">{String(r.email)}</a><br /><a href={`https://wa.me/${waDigits(r.phone)}`} target="_blank" rel="noreferrer" className="text-lavender hover:text-gold">{String(r.phone ?? "")}</a></Td>
             <Td>{String(r.country ?? "—")}</Td>
             <Td>{String(r.consultations)}</Td><Td>{String(r.rituals)}</Td><Td>{String(r.orders)}</Td>
             <Td>{inr(Number(r.ltv))}</Td>

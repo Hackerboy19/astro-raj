@@ -46,18 +46,25 @@ export async function POST(req: Request) {
   const id = newId("C");
   try {
     if (sql) {
-      const [{ taken }] = await sql<{ taken: number }[]>`
-        select count(*)::int as taken from consultation_bookings
-        where slot_date = ${v.slotDate} and slot_time = ${v.slotTime} and status not in ('cancelled','refunded')
-          and (payment_status = 'paid' or created_at > now() - interval '20 minutes')`;
-      if (taken > 0) return NextResponse.json({ error: "Someone just booked this slot. Please choose another time.", fields: { slotTime: "Slot taken" } }, { status: 409 });
-      const customerId = await upsertCustomer(sql, { email: v.email, name: v.name, phone: v.phone, country: v.country });
-      await sql`
-        insert into consultation_bookings (id, customer_id, name, email, phone, country, service_slug, mode, call_type, duration_minutes, urgency, tier_id, amount, currency,
-          slot_date, slot_time, user_timezone, birth_date, birth_time, birth_time_unsure, birth_place, query, status, payment_status)
-        values (${id}, ${customerId}, ${v.name}, ${v.email}, ${v.phone}, ${v.country}, ${service.slug}, ${v.mode}, ${v.callType ?? null}, ${v.duration ?? null},
-          ${v.urgency ?? null}, ${tier?.id ?? null}, ${amount}, ${currency}, ${v.slotDate}, ${v.slotTime}, ${v.userTimezone ?? null}, ${v.birthDate}, ${v.birthTime || null},
-          ${v.birthTimeUnsure}, ${sql.json(v.birthPlace)}, ${v.query}, ${v.mode === "offline" ? "request" : "pending_payment"}, 'unpaid')`;
+      // Check-and-insert inside one transaction holding a per-slot advisory lock, so two people submitting the
+      // same slot at the same moment cannot both get it.
+      const clash = await sql.begin(async (tx) => {
+        await tx`select pg_advisory_xact_lock(hashtext(${`slot:${v.slotDate}:${v.slotTime}`}))`;
+        const [{ taken }] = await tx<{ taken: number }[]>`
+          select count(*)::int as taken from consultation_bookings
+          where slot_date = ${v.slotDate} and slot_time = ${v.slotTime} and status not in ('cancelled','refunded')
+            and (payment_status = 'paid' or created_at > now() - interval '20 minutes')`;
+        if (taken > 0) return true;
+        const customerId = await upsertCustomer(tx as unknown as typeof sql, { email: v.email, name: v.name, phone: v.phone, country: v.country });
+        await tx`
+          insert into consultation_bookings (id, customer_id, name, email, phone, country, service_slug, mode, call_type, duration_minutes, urgency, tier_id, amount, currency,
+            slot_date, slot_time, user_timezone, birth_date, birth_time, birth_time_unsure, birth_place, query, status, payment_status)
+          values (${id}, ${customerId}, ${v.name}, ${v.email}, ${v.phone}, ${v.country}, ${service.slug}, ${v.mode}, ${v.callType ?? null}, ${v.duration ?? null},
+            ${v.urgency ?? null}, ${tier?.id ?? null}, ${amount}, ${currency}, ${v.slotDate}, ${v.slotTime}, ${v.userTimezone ?? null}, ${v.birthDate}, ${v.birthTime || null},
+            ${v.birthTimeUnsure}, ${tx.json(v.birthPlace)}, ${v.query}, ${v.mode === "offline" ? "request" : "pending_payment"}, 'unpaid')`;
+        return false;
+      });
+      if (clash) return NextResponse.json({ error: "Someone just booked this slot. Please choose another time.", fields: { slotTime: "Slot taken" } }, { status: 409 });
     }
 
     const summary: [string, string][] = [

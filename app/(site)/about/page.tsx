@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Flame, ShieldOff, Waves } from "lucide-react";
 import { SectionHeading, Breadcrumbs } from "@/components/ui/primitives";
 import { TestimonialCard } from "@/components/cards/Cards";
-import { testimonials } from "@/lib/content";
+import { siteTestimonials } from "@/lib/server/content-store";
 import SplitText from "@/components/motion/SplitText";
 import Mandala from "@/components/motion/Mandala";
 import Ornament from "@/components/motion/Ornament";
@@ -22,7 +22,10 @@ const PRINCIPLES = [
   { icon: Waves, title: "Rishikesh Sanctity", text: "Practicing on the banks of Maa Ganga at Muni Ki Reti, Rishikesh—where spiritual vibration enhances meditative precision in horoscope readings." },
 ];
 
-export default function AboutPage() {
+export const revalidate = 300;
+
+export default async function AboutPage() {
+  const testimonials = await siteTestimonials();
   return (
     <>
       <section className="paper relative isolate overflow-hidden bg-cosmic-radial pb-20 pt-32 sm:pt-40">

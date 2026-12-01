@@ -13,7 +13,7 @@ export default function AddToCartButton({
   if (compact) {
     return (
       <button type="button" onClick={onClick} disabled={disabled} aria-label={`Add ${line.name} to cart`}
-        className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gold/40 text-gold transition hover:bg-gold hover:text-midnight disabled:opacity-40">
+        className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-gold/40 text-gold transition duration-200 hover:bg-terracotta hover:text-card active:scale-95 disabled:opacity-40">
         {done ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
       </button>
     );

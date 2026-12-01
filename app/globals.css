@@ -147,12 +147,12 @@
    Motion language (see components/motion/MotionRoot.tsx)
    Elements start hidden only when JS + motion are available, so content is never lost.
    ------------------------------------------------------------------ */
-html.js-motion [data-reveal] { opacity: 0; transform: translateY(var(--rv-d, 28px)); }
-html.js-motion [data-reveal="left"] { transform: translateX(calc(var(--rv-d, 28px) * -1.2)); }
-html.js-motion [data-reveal="right"] { transform: translateX(calc(var(--rv-d, 28px) * 1.2)); }
-html.js-motion [data-reveal="scale"] { transform: scale(0.95); }
-html.js-motion [data-reveal="fade"] { transform: none; }
-html.js-motion [data-stagger] > * { opacity: 0; transform: translateY(var(--rv-d, 28px)); }
+html.js-motion [data-reveal]:not(.rv-done) { opacity: 0; transform: translateY(var(--rv-d, 28px)); }
+html.js-motion [data-reveal="left"]:not(.rv-done) { transform: translateX(calc(var(--rv-d, 28px) * -1.2)); }
+html.js-motion [data-reveal="right"]:not(.rv-done) { transform: translateX(calc(var(--rv-d, 28px) * 1.2)); }
+html.js-motion [data-reveal="scale"]:not(.rv-done) { transform: scale(0.95); }
+html.js-motion [data-reveal="fade"]:not(.rv-done) { transform: none; }
+html.js-motion [data-stagger] > *:not(.rv-done) { opacity: 0; transform: translateY(var(--rv-d, 28px)); }
 /* Scroll-triggered word reveal (headings): words rise from a clipped line */
 .split-line { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .split-word { display: inline-block; will-change: transform; }
@@ -188,12 +188,17 @@ html { scroll-behavior: smooth; }
 }
 
 /* Buttons: lift, animated arrow, pressed state */
-.btn:not(:disabled):hover { transform: translateY(-2px); }
-.btn:not(:disabled):active { transform: translateY(0) scale(0.98); transition-duration: 120ms; }
+/* every button style is built on the btn utility, so the selectors list each variant */
+:is(.btn, .btn-gold, .btn-ghost) { transition: transform 0.3s var(--ease-cosmic), background-color 0.3s, border-color 0.3s, color 0.3s, box-shadow 0.35s; }
+@media (hover: hover) { :is(.btn, .btn-gold, .btn-ghost):not(:disabled):hover { transform: translateY(-2px); } }
+:is(.btn, .btn-gold, .btn-ghost):not(:disabled):active { transform: translateY(0) scale(0.98); transition-duration: 120ms; }
 .btn .lucide-arrow-right, .btn .lucide-arrow-up-right { transition: transform 0.3s var(--ease-cosmic); }
-.btn:hover .lucide-arrow-right, a:hover > .lucide-arrow-right, .group:hover .lucide-arrow-right { transform: translateX(4px); }
-.btn:hover .lucide-arrow-up-right { transform: translate(2px, -2px); }
-.btn:focus-visible { outline: 2px solid #a95732; outline-offset: 3px; }
+:is(.btn, .btn-gold, .btn-ghost) .lucide-arrow-right, :is(.btn, .btn-gold, .btn-ghost) .lucide-arrow-up-right { transition: transform 0.3s var(--ease-cosmic); }
+:is(.btn, .btn-gold, .btn-ghost):hover .lucide-arrow-right, a:hover > .lucide-arrow-right, .group:hover .lucide-arrow-right { transform: translateX(4px); }
+:is(.btn, .btn-gold, .btn-ghost):hover .lucide-arrow-up-right { transform: translate(2px, -2px); }
+:is(.btn, .btn-gold, .btn-ghost):focus-visible { outline: 2px solid #a95732; outline-offset: 3px; }
+/* visible keyboard focus everywhere (mouse clicks unaffected) */
+:where(a, button, select, input, textarea, [tabindex]):focus-visible { outline: 2px solid #a95732; outline-offset: 2px; border-radius: 6px; }
 
 /* Refined link underline */
 .link-u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.35s var(--ease-cosmic), color 0.25s; }

@@ -20,3 +20,9 @@ export function parseTextBlocks(text: string) {
     return { type: "p" as const, text: line };
   });
 }
+
+/** Digits for a wa.me link: Indian 10-digit mobiles get the 91 country code (wa.me needs the full international number). */
+export const waDigits = (phone: unknown) => {
+  const d = String(phone ?? "").replace(/\D/g, "").replace(/^0+/, "");
+  return d.length === 10 ? `91${d}` : d;
+};

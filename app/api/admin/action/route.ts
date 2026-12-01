@@ -4,11 +4,13 @@ import { z } from "zod";
 import { currentAdmin, hashPassword, MODULES, type Module } from "@/lib/admin/auth";
 import { db } from "@/lib/server/db";
 import { refundPayment, razorpayEnabled } from "@/lib/server/razorpay";
-import { getCourse, getProduct } from "@/lib/content";
+import { getCourse, getProduct, testimonials } from "@/lib/content";
 import { invalidatePrices, supportedCurrencies } from "@/lib/server/prices";
 import { CMS_KEYS } from "@/lib/cms";
 import { deliverReport, generateAutomatedReport } from "@/lib/server/reports";
 import { issueCertificate } from "@/lib/server/academy";
+import { SLOT_TIMES, istSlotToDate } from "@/lib/scheduling";
+import { notify } from "@/lib/server/notify";
 
 const ENT = z.enum(["consultation", "service", "order", "report", "membership"]);
 const STATUS: Record<z.infer<typeof ENT>, string[]> = {
@@ -42,6 +44,10 @@ const Action = z.discriminatedUnion("action", [
   z.object({ action: z.literal("lessonDelete"), id: z.number().int() }),
   z.object({ action: z.literal("certificate"), email: z.string().email(), name: z.string().min(2).max(120), courseSlug: z.string().max(140) }),
   z.object({ action: z.literal("certificateRevoke"), id: z.string().max(40), revoked: z.boolean() }),
+  z.object({ action: z.literal("reschedule"), id: z.string().max(40), slotDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), slotTime: z.string().regex(/^\d{2}:\d{2}$/) }),
+  z.object({ action: z.literal("testimonial"), id: z.number().int().optional(), name: z.string().min(2).max(80), location: z.string().max(80).default(""), service: z.string().max(80).default(""), quote: z.string().min(10).max(1200), dateLabel: z.string().max(40).default(""), published: z.boolean(), sort: z.number().int().default(0) }),
+  z.object({ action: z.literal("testimonialDelete"), id: z.number().int() }),
+  z.object({ action: z.literal("testimonialImport") }),
   z.object({ action: z.literal("staff"), id: z.number().int().optional(), email: z.string().email(), name: z.string().min(2).max(80), role: z.enum(["owner", "manager", "staff"]), permissions: z.array(z.string()).max(30), active: z.boolean(), password: z.string().min(10).max(200).optional() }),
 ]);
 
@@ -49,7 +55,7 @@ const MODULE_FOR: Record<string, Module | ((a: Record<string, unknown>) => Modul
   status: (a) => ENT_MODULE[a.entity as keyof typeof ENT_MODULE], markPaidManual: "payments", tracking: "orders", serviceAmount: "rituals", refund: "refunds",
   override: "inventory", coupon: "coupons", couponToggle: "coupons", enquiry: "enquiries", price: "pricing", cms: "cms", reportType: "pricing",
   reportGenerate: "reports", reportDeliver: "reports", plan: "memberships", lesson: "academy", lessonDelete: "academy", certificate: "academy",
-  certificateRevoke: "academy", staff: "staff",
+  certificateRevoke: "academy", staff: "staff", testimonial: "cms", testimonialDelete: "cms", testimonialImport: "cms", reschedule: "bookings",
 };
 
 export async function POST(req: Request) {
@@ -151,6 +157,43 @@ export async function POST(req: Request) {
         if (a.id) await sql`update course_lessons set module_title = ${a.moduleTitle}, title = ${a.title}, video_url = ${a.videoUrl ?? null}, duration = ${a.duration ?? null}, sort = ${a.sort}, free_preview = ${a.freePreview} where id = ${a.id}`;
         else await sql`insert into course_lessons (course_slug, module_title, title, video_url, duration, sort, free_preview) values (${a.courseSlug}, ${a.moduleTitle}, ${a.title}, ${a.videoUrl ?? null}, ${a.duration ?? null}, ${a.sort}, ${a.freePreview})`;
         break;
+      case "reschedule": {
+        if (!SLOT_TIMES.includes(a.slotTime)) return NextResponse.json({ error: "Choose a time between 09:00 and 19:30 IST on the half hour" }, { status: 400 });
+        if (istSlotToDate(a.slotDate, a.slotTime).getTime() < Date.now()) return NextResponse.json({ error: "That time is in the past" }, { status: 400 });
+        const result = await sql.begin(async (tx) => {
+          await tx`select pg_advisory_xact_lock(hashtext(${`slot:${a.slotDate}:${a.slotTime}`}))`;
+          const [b] = await tx<{ name: string; email: string; slot_date: string | null; slot_time: string | null; status: string }[]>`select name, email, to_char(slot_date, 'YYYY-MM-DD') as slot_date, slot_time, status from consultation_bookings where id = ${a.id} for update`;
+          if (!b) return { error: "Booking not found", status: 404 } as const;
+          if (["cancelled", "refunded", "completed"].includes(b.status)) return { error: `A ${b.status} booking cannot be rescheduled`, status: 409 } as const;
+          const [{ taken }] = await tx<{ taken: number }[]>`select count(*)::int as taken from consultation_bookings where slot_date = ${a.slotDate} and slot_time = ${a.slotTime} and id <> ${a.id} and status not in ('cancelled','refunded') and (payment_status = 'paid' or created_at > now() - interval '20 minutes')`;
+          if (taken) return { error: "That slot is already booked", status: 409 } as const;
+          const note = `Rescheduled from ${b.slot_date ?? "-"} ${b.slot_time ?? ""} to ${a.slotDate} ${a.slotTime} IST by ${admin.name}`;
+          await tx`update consultation_bookings set slot_date = ${a.slotDate}, slot_time = ${a.slotTime}, admin_notes = concat_ws(E'\n', admin_notes, ${note}::text), updated_at = now() where id = ${a.id}`;
+          return { b } as const;
+        });
+        if ("error" in result) return NextResponse.json({ error: result.error }, { status: result.status });
+        await notify("booking", { id: a.id, email: result.b.email, name: result.b.name, title: "Your consultation has been rescheduled",
+          rows: [["Booking", a.id], ["New slot (IST)", `${a.slotDate} ${a.slotTime}`]], customerFooter: "Reply on WhatsApp if this time does not suit you." }).catch(() => undefined);
+        break;
+      }
+      case "testimonial":
+        if (a.id) await sql`update testimonials set name = ${a.name}, location = ${a.location}, service = ${a.service}, quote = ${a.quote}, date_label = ${a.dateLabel}, published = ${a.published}, sort = ${a.sort}, updated_at = now() where id = ${a.id}`;
+        else await sql`insert into testimonials (name, location, service, quote, date_label, published, sort) values (${a.name}, ${a.location}, ${a.service}, ${a.quote}, ${a.dateLabel}, ${a.published}, ${a.sort})`;
+        revalidatePath("/", "layout");
+        break;
+      case "testimonialDelete":
+        await sql`delete from testimonials where id = ${a.id}`;
+        revalidatePath("/", "layout");
+        break;
+      case "testimonialImport": {
+        // Copies the testimonials already on the site into the table (only when it is empty) so they can be edited.
+        const [{ n }] = await sql<{ n: number }[]>`select count(*)::int as n from testimonials`;
+        if (n) return NextResponse.json({ error: "Testimonials have already been imported" }, { status: 409 });
+        let i = 0;
+        for (const t of testimonials) await sql`insert into testimonials (name, location, service, quote, date_label, published, sort) values (${t.name}, ${t.location}, ${t.service}, ${t.quote}, ${t.date}, true, ${i++})`;
+        revalidatePath("/", "layout");
+        break;
+      }
       case "lessonDelete":
         await sql`delete from course_lessons where id = ${a.id}`;
         break;

@@ -164,3 +164,34 @@ export function ReportUpload({ id }: { id: string }) {
     </form>
   );
 }
+
+export function TestimonialForm({ t }: { t?: { id: number; name: string; location: string; service: string; quote: string; date_label: string; published: boolean; sort: number } }) {
+  const { run, pending, msg } = useRun();
+  const [f, setF] = useState({ name: t?.name ?? "", location: t?.location ?? "", service: t?.service ?? "", quote: t?.quote ?? "", dateLabel: t?.date_label ?? "", published: t?.published ?? false, sort: String(t?.sort ?? 0) });
+  return (
+    <form className="grid gap-2 sm:grid-cols-6" onSubmit={(e) => { e.preventDefault(); run({ action: "testimonial", id: t?.id, ...f, sort: Number(f.sort) }, t ? "Saved" : "Added"); if (!t) setF({ ...f, name: "", location: "", service: "", quote: "", dateLabel: "" }); }}>
+      <input required placeholder="Client name (as approved)" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} className={`${inputCls} sm:col-span-2`} />
+      <input placeholder="City / country" value={f.location} onChange={(e) => setF({ ...f, location: e.target.value })} className={inputCls} />
+      <input placeholder="Service" value={f.service} onChange={(e) => setF({ ...f, service: e.target.value })} className={inputCls} />
+      <input placeholder="Date (e.g. March 2026)" value={f.dateLabel} onChange={(e) => setF({ ...f, dateLabel: e.target.value })} className={inputCls} />
+      <input type="number" placeholder="Sort" value={f.sort} onChange={(e) => setF({ ...f, sort: e.target.value })} className={inputCls} />
+      <textarea required rows={3} placeholder="Testimonial text exactly as the client approved it" value={f.quote} onChange={(e) => setF({ ...f, quote: e.target.value })} className={`${inputCls} sm:col-span-6`} />
+      <div className="flex flex-wrap items-center gap-3 sm:col-span-6">
+        <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={f.published} onChange={(e) => setF({ ...f, published: e.target.checked })} />Published (client consent confirmed)</label>
+        <button disabled={pending} className="btn-gold px-4 py-1.5 text-xs">{t ? "Save" : "Add testimonial"}</button>
+        {t && <button type="button" disabled={pending} onClick={() => { if (confirm("Delete this testimonial permanently?")) run({ action: "testimonialDelete", id: t.id }, "Deleted"); }} className="rounded-lg border border-danger/40 px-3 py-1.5 text-xs text-danger">Delete</button>}
+        <Msg m={msg} />
+      </div>
+    </form>
+  );
+}
+
+export function TestimonialImport() {
+  const { run, pending, msg } = useRun();
+  return (
+    <div className="flex items-center gap-3">
+      <button disabled={pending} onClick={() => run({ action: "testimonialImport" }, "Imported — you can now edit them")} className="btn-gold px-4 py-1.5 text-xs">Import the {""}testimonials currently on the site</button>
+      <Msg m={msg} />
+    </div>
+  );
+}

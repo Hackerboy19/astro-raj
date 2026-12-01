@@ -18,7 +18,16 @@ export const generateStaticParams = () => products.map((p) => ({ slug: p.slug })
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getProduct((await params).slug);
   if (!p) return {};
-  return { title: `${p.name} | Astro Raj Sacred Shop`, description: p.shortDescription, alternates: { canonical: `/shop/${p.slug}` }, openGraph: { images: p.images.slice(0, 1) } };
+  // Some catalogue items share a name (different SKUs/prices) and some descriptions open with shared boilerplate,
+  // so titles carry the SKU when needed and descriptions always lead with the product name.
+  const sameName = products.filter((x) => x.name === p.name).length > 1;
+  const body = (p.shortDescription || p.description || "").replace(/\s+/g, " ").trim();
+  const desc = `${p.name}${sameName && p.sku ? ` (${p.sku})` : ""} — ${body}`;
+  return {
+    title: `${p.name}${sameName && p.sku ? ` · ${p.sku}` : ""} | Astro Raj Sacred Shop`,
+    description: desc.length > 158 ? desc.slice(0, 155).replace(/\s+\S*$/, "") + "…" : desc,
+    alternates: { canonical: `/shop/${p.slug}` }, openGraph: { images: p.images.slice(0, 1) },
+  };
 }
 
 import { getContent } from "@/lib/server/content-store";

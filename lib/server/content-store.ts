@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { CMS_KEYS, type CmsKey, type CmsValue } from "@/lib/cms";
 import { db } from "./db";
+import { testimonials as seedTestimonials, type Testimonial } from "@/lib/content";
 
 const loadAll = cache(async () => {
   const sql = db();
@@ -36,4 +37,19 @@ export const reportTypes = cache(async (activeOnly = true) => {
     const rows = await sql<{ code: string; name: string; summary: string; delivery: "instant" | "expert"; turnaround: string; needs_partner: boolean; active: boolean }[]>`select * from report_types order by sort`;
     return activeOnly ? rows.filter((r) => r.active) : rows;
   } catch { return fallback; }
+});
+
+/**
+ * Testimonials shown on the site. Once admin has imported or added testimonials, only published rows are
+ * shown; until then the testimonials carried over from the original site are used.
+ */
+export const siteTestimonials = cache(async (): Promise<Testimonial[]> => {
+  const sql = db();
+  if (!sql) return seedTestimonials;
+  try {
+    const [{ n }] = await sql<{ n: number }[]>`select count(*)::int as n from testimonials`;
+    if (!n) return seedTestimonials;
+    const rows = await sql<{ name: string; location: string; service: string; quote: string; date_label: string }[]>`select name, location, service, quote, date_label from testimonials where published order by sort, id`;
+    return rows.map((r) => ({ name: r.name, location: r.location, service: r.service, quote: r.quote, date: r.date_label, verified: false }));
+  } catch { return seedTestimonials; }
 });

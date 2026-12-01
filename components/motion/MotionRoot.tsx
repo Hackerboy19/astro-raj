@@ -21,6 +21,13 @@ if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
 const fmt = new Intl.NumberFormat("en-US");
 
+/** Once an entrance has played, hand the element back to CSS so hover/translate utilities work again. */
+const settle = (els: Element[] | Element) => {
+  const list = Array.isArray(els) ? els : [els];
+  list.forEach((el) => el.classList.add("rv-done"));
+  gsap.set(list, { clearProps: "transform,translate,rotate,scale,opacity" });
+};
+
 export default function MotionRoot() {
   const pathname = usePathname();
 
@@ -58,14 +65,41 @@ export default function MotionRoot() {
               stagger: { each: 0.09 },
               delay: (i, el: HTMLElement) => Number(el.dataset.revealDelay ?? 0) || i * 0,
               overwrite: true,
+              onComplete: () => settle(batch),
             }),
         });
+
+        // Bottom-of-page safety net: elements in the last strip of a page can never reach the "top 88%" line,
+        // so reveal whatever is still pending once the visitor reaches the end.
+        // Checked against the live document height, so accordions or late content can't move the goalposts.
+        let endRaf = 0;
+        const revealRest = () => {
+          endRaf = 0;
+          if (window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 8) return;
+          const pending = [...revealEls, ...staggerEls.flatMap((el) => Array.from(el.children) as HTMLElement[])].filter((el) => !el.classList.contains("rv-done"));
+          if (pending.length) gsap.to(pending, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.7, ease: "power3.out", stagger: 0.05, overwrite: true, onComplete: () => settle(pending) });
+        };
+        const onEndScroll = () => { if (!endRaf) endRaf = requestAnimationFrame(revealRest); };
+        window.addEventListener("scroll", onEndScroll, { passive: true });
+
+        // Re-measure trigger positions whenever the page height changes (FAQ accordion, carousel, late images)
+        let refreshTimer = 0;
+        let lastHeight = document.documentElement.scrollHeight;
+        const ro = new ResizeObserver(() => {
+          const h = document.documentElement.scrollHeight;
+          if (Math.abs(h - lastHeight) < 2) return;
+          lastHeight = h;
+          window.clearTimeout(refreshTimer);
+          refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 250);
+        });
+        ro.observe(document.body);
 
         // Staggered children (cards, lists, markers)
         staggerEls.forEach((el) => {
           gsap.to(el.children, {
             opacity: 1, y: 0, duration: 0.75, ease: "power3.out", stagger: Number(el.dataset.stagger) || 0.08,
             scrollTrigger: { trigger: el, start: "top 86%", once: true },
+            onComplete: () => settle(Array.from(el.children)),
           });
         });
 
@@ -125,7 +159,11 @@ export default function MotionRoot() {
             });
           });
         }
-        return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); if (raf) cancelAnimationFrame(raf); };
+        return () => {
+          io.disconnect(); ro.disconnect(); window.clearTimeout(refreshTimer);
+          window.removeEventListener("scroll", onScroll); window.removeEventListener("scroll", onEndScroll);
+          if (raf) cancelAnimationFrame(raf); if (endRaf) cancelAnimationFrame(endRaf);
+        };
       },
     );
 

@@ -17,15 +17,12 @@ const PriceCtx = createContext<Ctx | null>(null);
 export function PriceProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<{ currency: string; supported: { code: string; label: string }[]; prices: Record<string, Row>; ready: boolean }>({ currency: "INR", supported: [{ code: "INR", label: "Indian Rupee" }], prices: {}, ready: false });
 
-  const load = useCallback(async (currency?: string) => {
-    try {
-      const r = await fetch(`/api/prices${currency ? `?currency=${currency}` : ""}`);
-      if (!r.ok) throw new Error();
-      const d = await r.json();
-      setState({ currency: d.currency, supported: d.supported, prices: d.prices, ready: true });
-    } catch { setState((s) => ({ ...s, ready: true })); }
-  }, []);
-  useEffect(() => { load(); }, [load]);
+  const load = useCallback((currency?: string) =>
+    fetch(`/api/prices${currency ? `?currency=${currency}` : ""}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("prices"))))
+      .then((d) => setState({ currency: d.currency, supported: d.supported, prices: d.prices, ready: true }))
+      .catch(() => setState((s) => ({ ...s, ready: true }))), []);
+  useEffect(() => { void load(); }, [load]);
 
   const get = useCallback<Ctx["get"]>((key, inrFallback = null, inrCompare = null) => {
     const row = state.prices[key];
@@ -56,7 +53,7 @@ export function Money({ k, inr, compare, showCompare = true, className = "", com
   return (
     <span className="inline-flex flex-wrap items-baseline gap-x-2">
       <span className={className}>{formatMoney(p.amount, p.currency)}</span>
-      {showCompare && off > 0 && <><s className={compareClassName || "text-sm text-lavender/85"}>{formatMoney(p.compareAt!, p.currency)}</s><span className="text-xs font-semibold text-success">{off}% off</span></>}
+      {showCompare && off > 0 && <><s className={compareClassName || "text-sm text-lavender"}>{formatMoney(p.compareAt!, p.currency)}</s><span className="text-xs font-semibold text-success">{off}% off</span></>}
     </span>
   );
 }

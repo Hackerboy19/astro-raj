@@ -11,8 +11,8 @@ import TestimonialShowcase from "@/components/home/TestimonialShowcase";
 import Faq from "@/components/ui/Faq";
 import { SectionHeading } from "@/components/ui/primitives";
 import { CourseCard, ProductCard } from "@/components/cards/Cards";
-import { CATEGORY_PAGES, SERVICE_NAMES, consultationPackages, courses, faqs, pricingMatrix, products, site, testimonials, whatsappLink } from "@/lib/content";
-import { getContent } from "@/lib/server/content-store";
+import { CATEGORY_PAGES, SERVICE_NAMES, consultationPackages, courses, faqs, pricingMatrix, products, site, whatsappLink } from "@/lib/content";
+import { getContent, siteTestimonials } from "@/lib/server/content-store";
 import { applyOverrides } from "@/lib/server/commerce";
 
 export const revalidate = 300;
@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [hero, note] = await Promise.all([getContent("hero"), getContent("consultationNote")]);
+  const [hero, note, testimonials] = await Promise.all([getContent("hero"), getContent("consultationNote"), siteTestimonials()]);
   const store = (await applyOverrides(products)).filter((p) => p.inStock).sort((a, b) => Number(!!b.featured) - Number(!!a.featured)).slice(0, 4);
   const featured = courses.filter((c) => c.featured).slice(0, 3);
   const academy = featured.length >= 3 ? featured : courses.slice(0, 3);
@@ -249,7 +249,7 @@ export default async function HomePage() {
             <SectionHeading align="left" eyebrow="FAQs" title="Frequently asked questions" lead="Consultations, birth details, appointments, poojas, gemstones, payments and rescheduling." />
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" data-reveal className="btn-ghost mt-8"><MessageCircle className="h-4 w-4" />Ask on WhatsApp</a>
           </div>
-          <Faq items={faqs} tone="light" />
+          <Faq items={faqs} tone="light" schema={false} />
         </div>
       </section>
 
