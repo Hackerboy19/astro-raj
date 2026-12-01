@@ -1,19 +1,25 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, Phone, Clock } from "lucide-react";
+import { ArrowRight, Mail, MapPin, MessageCircle, Phone, Clock } from "lucide-react";
+import Ornament from "@/components/motion/Ornament";
 import { site, CATEGORY_PAGES, SERVICE_NAMES, whatsappLink } from "@/lib/content";
 
 export default function Footer({ hasMembership = false }: { hasMembership?: boolean }) {
   const year = new Date().getFullYear();
   return (
-    <footer className="pb-20 sm:pb-0 relative overflow-hidden border-t border-line bg-sand">
+    <footer className="paper relative overflow-hidden border-t border-line bg-sand pb-20 sm:pb-0">
       <div className="container-x relative py-16 sm:py-20">
+        <Ornament width={260} className="mb-12" />
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.1fr_1.2fr]">
           <div data-reveal>
             <Image src="/images/logo/logo-saffron.png" alt="Astro Raj – Astrologer Rajat Thakur" width={1056} height={260} className="h-12 w-auto" />
             <p className="mt-5 text-sm leading-relaxed text-lavender">
               Astro Raj is the personal Vedic astrology and spiritual guidance practice of Astrologer Rajat Thakur — Kundli consultations, Vastu, poojas, Mantra Diksha and certified gemstones, rooted in the Shri Vidya tradition and offered with compassionate, non-fear-based guidance.
             </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <Link href="/book-consultation" className="btn-gold px-5 py-2.5 text-xs">Book Consultation <ArrowRight className="h-3.5 w-3.5" /></Link>
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-ghost px-5 py-2.5 text-xs"><MessageCircle className="h-3.5 w-3.5" />WhatsApp</a>
+            </div>
             <p className="mt-5 flex gap-2 text-sm text-lavender"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />{site.address}</p>
             <p className="mt-3 text-xs text-gold">Shri Vidya Diksha from Jagatguru Shankaracharya Swaroopananda Saraswati</p>
           </div>
@@ -25,15 +31,15 @@ export default function Footer({ hasMembership = false }: { hasMembership?: bool
                 ["About Rajat Thakur", "/about"], ["Book a Consultation", "/book-consultation"], ["Free Kundli Calculator", "/kundli"],
                 ["Sacred Store", "/shop"], ["Astro Raj Academy", "/courses"], ["Kundli Reports (Free & Expert)", "/reports"],
                 ...(hasMembership ? [["Membership", "/membership"]] : []), ["My Account & Courses", "/account"], ["Contact & Directions", "/contact"],
-              ].map(([l, h]) => <li key={h}><Link href={h} className="text-lavender transition hover:text-gold">{l}</Link></li>)}
+              ].map(([l, h]) => <li key={h}><Link href={h} className="link-u text-lavender transition hover:text-gold">{l}</Link></li>)}
             </ul>
           </div>
 
           <div data-reveal>
             <p className="eyebrow mb-5">Vedic Services</p>
             <ul className="space-y-2.5 text-sm">
-              {CATEGORY_PAGES.filter((c) => c.id !== "gemstones").map((c) => <li key={c.slug}><Link href={`/services/${c.slug}`} className="text-lavender transition hover:text-gold">{SERVICE_NAMES[c.id]}</Link></li>)}
-              <li><Link href="/book-consultation?mode=offline" className="text-lavender transition hover:text-gold">Book Offline Consultation (Office / On-Site)</Link></li>
+              {CATEGORY_PAGES.filter((c) => c.id !== "gemstones").map((c) => <li key={c.slug}><Link href={`/services/${c.slug}`} className="link-u text-lavender transition hover:text-gold">{SERVICE_NAMES[c.id]}</Link></li>)}
+              <li><Link href="/book-consultation?mode=offline" className="link-u text-lavender transition hover:text-gold">Book Offline Consultation (Office / On-Site)</Link></li>
             </ul>
           </div>
 
@@ -63,7 +69,7 @@ export default function Footer({ hasMembership = false }: { hasMembership?: bool
           <p>© {year} Astro Raj (Astrologer Rajat Thakur). All rights reserved.</p>
           <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2">
             {[["Privacy Policy", "/privacy-policy"], ["Terms & Conditions", "/terms-and-conditions"], ["Refund & Cancellation", "/refund-policy"], ["Disclaimer", "/disclaimer"]].map(([l, h]) => (
-              <li key={h}><Link href={h} className="hover:text-gold">{l}</Link></li>
+              <li key={h}><Link href={h} className="link-u hover:text-gold">{l}</Link></li>
             ))}
           </ul>
         </div>

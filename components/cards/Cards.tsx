@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, BadgeCheck, Clock, Star, Users } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, Clock, Star, Users } from "lucide-react";
 import type { Course, Product, Service, Testimonial } from "@/lib/content";
 import { isConsultationService } from "@/lib/content";
 import { Price } from "@/components/ui/primitives";
@@ -43,11 +43,11 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-gold/12 bg-gradient-to-b from-cosmic/90 to-midnight transition duration-500 hover:-translate-y-1 hover:border-gold/40 hover:shadow-[var(--shadow-glow)] motion-reduce:hover:translate-y-0">
       <Link href={`/shop/${product.slug}`} className="relative m-2 block aspect-square overflow-hidden rounded-[calc(var(--radius-card)-0.4rem)] bg-midnight ring-1 ring-gold/10">
-        <Image src={product.images[0]} alt={product.name} fill sizes="(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw" className="object-cover transition duration-700 group-hover:scale-105 group-hover:opacity-0" />
+        <Image src={product.images[0]} alt={product.name} fill sizes="(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw" className="object-cover transition duration-700 ease-[var(--ease-cosmic)] group-hover:scale-[1.05] group-hover:opacity-0" />
         {product.images[1] && (
           <Image src={product.images[1]} alt="" aria-hidden fill sizes="(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw" className="scale-105 object-cover opacity-0 transition duration-700 group-hover:scale-100 group-hover:opacity-100" />
         )}
-        <div className="absolute left-3 top-3 flex flex-col gap-1.5">
+        <div className="absolute left-3 top-3 flex flex-col gap-1.5 transition-transform duration-500 ease-[var(--ease-cosmic)] group-hover:translate-x-0.5">
           {product.certified && <span className="inline-flex items-center gap-1 rounded-full bg-midnight/80 px-2.5 py-1 text-[10px] font-semibold text-gold backdrop-blur"><BadgeCheck className="h-3 w-3" />Certified</span>}
           {off > 0 && <span className="rounded-full bg-gold px-2.5 py-1 text-[10px] font-bold text-midnight">{off}% OFF</span>}
         </div>
@@ -59,6 +59,7 @@ export function ProductCard({ product }: { product: Product }) {
         <h3 className="mt-1.5 line-clamp-2 text-sm font-medium leading-snug sm:text-[15px]">
           <Link href={`/shop/${product.slug}`} className="hover:text-gold">{product.name}</Link>
         </h3>
+        <Link href={`/shop/${product.slug}`} tabIndex={-1} aria-hidden className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-gold opacity-80 transition-opacity group-hover:opacity-100">View product <ArrowRight className="h-3.5 w-3.5" /></Link>
         <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-4">
           <Price k={`product:${product.slug}`} price={product.price} original={product.originalPrice} size="sm" />
           <AddToCartButton compact disabled={!product.inStock} line={{ kind: "product", slug: product.slug, name: product.name, price: product.price, image: product.images[0] }} />
@@ -70,9 +71,9 @@ export function ProductCard({ product }: { product: Product }) {
 
 export function CourseCard({ course }: { course: Course }) {
   return (
-    <article data-reveal className="group card-cosmic flex h-full flex-col overflow-hidden">
+    <article className="group card-cosmic flex h-full flex-col overflow-hidden transition-[transform,box-shadow,border-color] duration-[400ms] ease-[var(--ease-cosmic)] hover:-translate-y-1.5 hover:border-gold/35 hover:shadow-[var(--shadow-glow)] motion-reduce:hover:translate-y-0">
       <Link href={`/courses/${course.slug}`} className="relative block aspect-[16/10] overflow-hidden">
-        <Image src={course.image} alt={course.title} fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover transition duration-1000 group-hover:scale-105" />
+        <Image src={course.image} alt={course.title} fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover transition-transform duration-700 ease-[var(--ease-cosmic)] group-hover:scale-[1.05]" />
         <span className="absolute left-4 top-4 chip bg-card/90 backdrop-blur">{course.level}</span>
       </Link>
       <div className="flex flex-1 flex-col p-6">
@@ -82,7 +83,7 @@ export function CourseCard({ course }: { course: Course }) {
         <p className="mt-2 line-clamp-3 text-sm text-lavender">{course.shortDescription}</p>
         <div className="mt-auto flex items-end justify-between gap-3 pt-6">
           <div><Price k={`course:${course.slug}`} price={course.price} original={course.originalPrice} size="sm" /><span className="block text-[11px] text-lavender">Inclusive of certificate</span></div>
-          <Link href={`/courses/${course.slug}`} className="btn-ghost px-4 py-2 text-xs">View Course</Link>
+          <Link href={`/courses/${course.slug}`} className="btn-ghost px-4 py-2 text-xs">View Course <ArrowRight className="h-3.5 w-3.5" /></Link>
         </div>
       </div>
     </article>

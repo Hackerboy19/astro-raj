@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Astro Raj | Vedic Astrology & Spiritual Guidance by Astrologer Rajat Thakur", template: "%s | Astro Raj – Astrologer Rajat Thakur" },
   description:
-    "Personalized Vedic Astrology consultation, Kundli analysis, authentic online pujas, and certified gemstones by Astrologer Rajat Thakur in Rishikesh. 12+ years experience in Shri Vidya Upasana.",
+    "Personalized Vedic Astrology consultation, Kundli analysis, authentic online pujas, and certified gemstones by Astrologer Rajat Thakur in Rishikesh. Rooted in the Shri Vidya tradition.",
   applicationName: "Astro Raj",
   alternates: { canonical: "/" },
   openGraph: { type: "website", siteName: "Astro Raj", locale: "en_IN", images: [{ url: "/images/astrologer-rajat-study-portrait-framed.jpg", width: 896, height: 1080, alt: "Astrologer Rajat Thakur" }] },

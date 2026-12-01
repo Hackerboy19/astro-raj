@@ -144,7 +144,7 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
         <ol className="flex border-b border-gold/10" aria-label="Booking progress">
           {steps.map((s, i) => (
             <li key={s} className="flex-1">
-              <div className={`h-1 transition-colors duration-500 ${i <= idx ? "bg-gold" : "bg-gold/10"}`} />
+              <div className="h-1 bg-line"><div className="h-full origin-left bg-terracotta transition-transform duration-500 ease-[var(--ease-cosmic)]" style={{ transform: `scaleX(${i <= idx ? 1 : 0})`, transitionDelay: i === idx ? "120ms" : "0ms" }} /></div>
               <p className={`hidden px-2 py-3 text-center text-[11px] uppercase tracking-[0.14em] sm:block ${i === idx ? "text-gold" : i < idx ? "text-ivory" : "text-lavender"}`} aria-current={i === idx ? "step" : undefined}>{STEP_LABELS[s]}</p>
             </li>
           ))}

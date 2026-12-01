@@ -2,8 +2,11 @@
 /**
  * Global GSAP + ScrollTrigger orchestration.
  * Declarative hooks in markup:
- *   data-reveal                 fade/slide in when scrolled into view (batched, staggered)
- *   data-reveal="scale"         gentle scale-in variant
+ *   data-reveal                 rise in when scrolled into view (batched, staggered)
+ *   data-reveal="left|right"    slide in from the side · "scale" settle in · "fade" opacity only
+ *   data-stagger                reveal the element's children one after another (cards, lists)
+ *   data-split                  heading words rise from clipped lines (markup from <SplitText>)
+ *   data-mask[="side"]          image wipe reveal with a slow zoom settle
  *   data-parallax="0.15"        scrubbed vertical parallax (fraction of element height)
  *   data-count="10000"          animated statistic (data-suffix="+")
  *   data-draw                   SVG stroke draw-on (paths inside)
@@ -33,10 +36,14 @@ export default function MotionRoot() {
 
         const revealEls = gsap.utils.toArray<HTMLElement>("[data-reveal]");
         const countEls = gsap.utils.toArray<HTMLElement>("[data-count]");
+        const staggerEls = gsap.utils.toArray<HTMLElement>("[data-stagger]");
+        const splitEls = gsap.utils.toArray<HTMLElement>("[data-split]");
 
         if (!motion) {
           root.classList.remove("js-motion");
           gsap.set(revealEls, { clearProps: "all", opacity: 1, y: 0 });
+          staggerEls.forEach((el) => gsap.set(el.children, { clearProps: "all" }));
+          splitEls.forEach((el) => el.classList.add("is-in"));
           countEls.forEach((el) => (el.textContent = fmt.format(Number(el.dataset.count)) + (el.dataset.suffix ?? "")));
           return;
         }
@@ -47,13 +54,31 @@ export default function MotionRoot() {
           once: true,
           onEnter: (batch) =>
             gsap.to(batch, {
-              opacity: 1, y: 0, scale: 1, duration: 1.1, ease: "power3.out",
+              opacity: 1, x: 0, y: 0, scale: 1, duration: 0.9, ease: "power3.out",
               stagger: { each: 0.09 },
               delay: (i, el: HTMLElement) => Number(el.dataset.revealDelay ?? 0) || i * 0,
               overwrite: true,
             }),
         });
-        revealEls.filter((el) => el.dataset.reveal === "scale").forEach((el) => gsap.set(el, { scale: 0.94 }));
+
+        // Staggered children (cards, lists, markers)
+        staggerEls.forEach((el) => {
+          gsap.to(el.children, {
+            opacity: 1, y: 0, duration: 0.75, ease: "power3.out", stagger: Number(el.dataset.stagger) || 0.08,
+            scrollTrigger: { trigger: el, start: "top 86%", once: true },
+          });
+        });
+
+        // Word reveals: CSS transitions do the work; we only flip a class when the heading enters
+        const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+        }), { rootMargin: "0px 0px -6% 0px" });
+        splitEls.forEach((el) => io.observe(el));
+        // Safety net for very fast scrolling/jumps: anything already above the fold line is revealed
+        let raf = 0;
+        const sweep = () => { raf = 0; splitEls.forEach((el) => { if (!el.classList.contains("is-in") && el.getBoundingClientRect().top < window.innerHeight * 0.94) el.classList.add("is-in"); }); };
+        const onScroll = () => { if (!raf) raf = requestAnimationFrame(sweep); };
+        window.addEventListener("scroll", onScroll, { passive: true });
 
         // Statistics count-up
         countEls.forEach((el) => {
@@ -90,7 +115,7 @@ export default function MotionRoot() {
           });
         });
 
-        // Parallax (desktop pointer devices only — keeps mobile smooth)
+        // Parallax (desktop pointer devices only — keeps mobile and tablets smooth)
         if (desktop) {
           gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
             const amt = Number(el.dataset.parallax || 0.15);
@@ -100,6 +125,7 @@ export default function MotionRoot() {
             });
           });
         }
+        return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); if (raf) cancelAnimationFrame(raf); };
       },
     );
 

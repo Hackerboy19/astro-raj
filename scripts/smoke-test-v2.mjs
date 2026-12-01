@@ -82,7 +82,7 @@ try {
   ok("cart with an un-priced item falls back to INR (never mixed)", qMix.data?.currency === "INR" && qMix.data.currencyFallback === true);
 
   const istToday = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
-  const d = new Date(istToday + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + 9 + Math.floor(Math.random() * 15));
+  const d = new Date(istToday + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + 8 + Math.floor(Math.random() * 6));
   const slotDate = d.toISOString().slice(0, 10);
   const slots = await j("GET", `/api/slots?date=${slotDate}&urgency=normal`);
   const slotTime = slots.data.slots[Math.floor(Math.random() * slots.data.slots.length)];

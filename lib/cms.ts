@@ -26,7 +26,7 @@ export const CMS_KEYS = [
   { key: "homeSeo", label: "Homepage SEO", help: "Title and meta description for the homepage.",
     schema: z.object({ title: str(70), description: str(170) }).nullable(),
     default: { title: "Astro Raj | Vedic Astrology & Spiritual Guidance by Astrologer Rajat Thakur",
-      description: "Personalized Vedic Astrology consultation, Kundli analysis, authentic online pujas, and certified gemstones by Astrologer Rajat Thakur in Rishikesh. 12+ years experience in Shri Vidya Upasana." } },
+      description: "Personalized Vedic Astrology consultation, Kundli analysis, authentic online pujas, and certified gemstones by Astrologer Rajat Thakur in Rishikesh. Rooted in the Shri Vidya tradition." } },
 ] as const;
 
 export type CmsKey = (typeof CMS_KEYS)[number]["key"];

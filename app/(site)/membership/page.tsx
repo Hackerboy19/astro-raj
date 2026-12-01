@@ -7,7 +7,8 @@ import { Money } from "@/lib/prices-client";
 import { activePlans } from "@/lib/server/content-store";
 import { resolvePrice } from "@/lib/server/prices";
 
-export const revalidate = 300;
+// Rendered per request: the page appears or 404s the moment admin publishes or withdraws a plan.
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Astro Raj Membership", description: "Premium membership plans by Astrologer Rajat Thakur.", alternates: { canonical: "/membership" } };
 
 export default async function MembershipPage() {

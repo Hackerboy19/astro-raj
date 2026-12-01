@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Menu, Phone, ShoppingBag, X, MessageCircle, ArrowRight } from "lucide-react";
+import { ChevronDown, Phone, ShoppingBag, X, MessageCircle, ArrowRight } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { inr } from "@/lib/format";
 import { CurrencySwitcher } from "@/lib/prices-client";
@@ -84,9 +84,10 @@ export default function Header({
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className={`relative whitespace-nowrap rounded-full px-2.5 py-2 text-[13.5px] font-medium tracking-wide transition-colors ${isActive(item.href) ? "text-gold" : "text-ivory hover:text-gold"}`}
+                    className={`group/nav relative whitespace-nowrap rounded-full px-2.5 py-2 text-[13.5px] font-medium tracking-wide transition-colors duration-200 ${isActive(item.href) ? "text-gold" : "text-ivory hover:text-gold"}`}
                   >
                     {item.label}
+                    {!isActive(item.href) && <span aria-hidden className="absolute inset-x-2.5 bottom-1 h-px origin-left scale-x-0 bg-gold/60 transition-transform duration-300 group-hover/nav:scale-x-100" />}
                     {isActive(item.href) && <motion.span layoutId="nav-dot" className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-gold" />}
                   </Link>
                 </li>
@@ -102,10 +103,14 @@ export default function Header({
               {count > 0 && <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[10px] font-bold text-midnight">{count}</span>}
             </button>
             <a href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Rajat Thakur" className="hidden h-10 w-10 place-items-center rounded-full border border-line text-[#1f8f55] transition hover:border-[#1f8f55] sm:grid xl:hidden 2xl:grid"><MessageCircle className="h-[18px] w-[18px]" /></a>
-            <Link href="/book-consultation" className="btn-gold hidden px-5 py-2.5 text-[13px] sm:inline-flex">Book Consultation<span className="hidden 2xl:inline">&nbsp;with Rajat Thakur</span></Link>
+            <Link href="/book-consultation" className="btn-gold hidden whitespace-nowrap px-5 py-2.5 text-[13px] sm:inline-flex">Book Consultation<span className="hidden 2xl:inline">&nbsp;with Rajat Thakur</span></Link>
             <button type="button" onClick={() => setMobileOpen(true)} aria-label="Open menu" aria-expanded={mobileOpen}
-              className="grid h-10 w-10 place-items-center rounded-full border border-line text-gold xl:hidden">
-              <Menu className="h-5 w-5" />
+              className="group grid h-10 w-10 place-items-center rounded-full border border-line text-gold transition hover:border-gold/50 xl:hidden">
+              <span aria-hidden className="flex w-5 flex-col items-end gap-[5px]">
+                <span className="h-[1.5px] w-5 rounded bg-current transition-all duration-300 group-hover:w-3" />
+                <span className="h-[1.5px] w-3.5 rounded bg-current transition-all duration-300 group-hover:w-5" />
+                <span className="h-[1.5px] w-5 rounded bg-current transition-all duration-300 group-hover:w-4" />
+              </span>
             </button>
           </div>
         </div>

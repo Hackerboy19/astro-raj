@@ -1,3 +1,5 @@
+import SplitText from "@/components/motion/SplitText";
+import Mandala from "@/components/motion/Mandala";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -16,7 +18,9 @@ export function SectionHeading({
           <span className="h-px w-8 bg-gold/60" />
         </div>
       )}
-      <h2 data-reveal className={cn("display-lg", tone === "light" ? "text-ink" : "text-ivory")}>{title}</h2>
+      {typeof title === "string"
+        ? <SplitText className={cn("display-lg", tone === "light" ? "text-ink" : "text-ivory")} segments={[title]} />
+        : <h2 data-reveal className={cn("display-lg", tone === "light" ? "text-ink" : "text-ivory")}>{title}</h2>}
       {lead && <p data-reveal className={cn("mt-5 text-base leading-relaxed sm:text-lg", tone === "light" ? "text-lavender" : "text-lavender")}>{lead}</p>}
     </div>
   );
@@ -63,7 +67,8 @@ export function PageHero({
   eyebrow, title, lead, image, children, crumbs,
 }: { eyebrow?: string; title: ReactNode; lead?: ReactNode; image?: string; children?: ReactNode; crumbs?: { label: string; href?: string }[] }) {
   return (
-    <section className="relative overflow-hidden bg-cosmic-radial pt-32 pb-16 sm:pt-40 sm:pb-24">
+    <section className="paper relative isolate overflow-hidden bg-cosmic-radial pt-32 pb-16 sm:pt-40 sm:pb-24">
+      <Mandala className="pointer-events-none absolute -right-56 -top-40 -z-10 h-[640px] w-[640px] text-gold-deep/[0.1]" />
       {image && (
         <div className="absolute inset-0 -z-0 opacity-25">
           <Image src={image} alt="" fill priority quality={45} sizes="100vw" className="object-cover" data-parallax="0.12" />
@@ -73,8 +78,10 @@ export function PageHero({
       <div className="container-x relative">
         {crumbs && <Breadcrumbs items={crumbs} />}
         {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
-        <h1 className="display-xl max-w-4xl">{title}</h1>
-        {lead && <p className="lead mt-6 max-w-2xl">{lead}</p>}
+        {typeof title === "string"
+          ? <SplitText as="h1" mode="hero" delay={0.05} className="display-xl max-w-4xl" segments={[title]} />
+          : <h1 className="display-xl max-w-4xl rise-in">{title}</h1>}
+        {lead && <p className="lead mt-6 max-w-2xl rise-in" style={{ animationDelay: "0.35s" }}>{lead}</p>}
         {children}
       </div>
     </section>

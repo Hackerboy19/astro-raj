@@ -2,6 +2,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import WhatsAppFab from "@/components/layout/WhatsAppFab";
 import StickyBookBar from "@/components/layout/StickyBookBar";
+import ScrollProgress from "@/components/motion/ScrollProgress";
 import { getContent, activePlans } from "@/lib/server/content-store";
 import { site, CATEGORY_PAGES, SERVICE_NAMES, whatsappLink, pricingMatrix } from "@/lib/content";
 
@@ -11,6 +12,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const [announcement, plans] = await Promise.all([getContent("announcement"), activePlans().catch(() => [])]);
   return (
     <>
+      <ScrollProgress />
       <Header
         nav={[
           { label: "Home", href: "/" },

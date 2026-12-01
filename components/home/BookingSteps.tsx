@@ -24,7 +24,7 @@ export default function BookingSteps() {
         scrollTrigger: { trigger: ref.current, start: "top 75%", end: "bottom 55%", scrub: 0.5 },
       });
       gsap.utils.toArray<HTMLElement>("[data-step]").forEach((el, i) => {
-        gsap.from(el, { opacity: 0, y: 30, duration: 0.9, ease: "power3.out", delay: i * 0.06, scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+        gsap.from(el, { opacity: 0, y: 24, duration: 0.8, ease: "power3.out", delay: i * 0.08, scrollTrigger: { trigger: el, start: "top 88%", once: true } });
         ScrollTrigger.create({ trigger: el, start: "top 65%", onEnter: () => el.classList.add("is-lit"), onLeaveBack: () => el.classList.remove("is-lit") });
       });
     }, ref);
@@ -33,13 +33,14 @@ export default function BookingSteps() {
 
   return (
     <ol ref={ref} className="relative grid gap-6 lg:grid-cols-5 lg:gap-4">
-      <span aria-hidden data-line className="absolute left-7 top-0 h-full w-px origin-top bg-gradient-to-b from-gold via-gold/60 to-transparent lg:left-0 lg:top-7 lg:h-px lg:w-full lg:origin-left lg:bg-gradient-to-r" />
+      <span aria-hidden data-line className="absolute left-7 top-0 h-full w-px origin-top bg-gradient-to-b from-terracotta via-gold/50 to-transparent lg:left-0 lg:top-7 lg:h-px lg:w-full lg:origin-left lg:bg-gradient-to-r" />
       {STEPS.map((s, i) => (
-        <li key={s.title} data-step className="group relative flex gap-5 lg:flex-col lg:gap-6 [&.is-lit_.step-orb]:border-gold [&.is-lit_.step-orb]:bg-gold [&.is-lit_.step-orb]:text-midnight [&.is-lit_.step-orb]:shadow-[var(--shadow-glow)]">
-          <span className="step-orb relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-full border border-gold/40 bg-midnight text-gold transition-all duration-700">
-            <s.icon className="h-5 w-5" />
+        <li key={s.title} data-step className="group relative flex gap-5 lg:flex-col lg:gap-6 [&.is-lit_.step-orb]:scale-110 [&.is-lit_.step-orb]:border-terracotta [&.is-lit_.step-orb]:bg-terracotta [&.is-lit_.step-orb]:text-card [&.is-lit_.step-orb]:shadow-[var(--shadow-glow)] [&.is-lit_.step-card]:border-gold/35 [&.is-lit_.step-num]:text-gold/25">
+          <span className="step-orb relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-full border border-line bg-card text-gold transition-all duration-500 ease-[var(--ease-cosmic)]">
+            <s.icon className="h-5 w-5 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" />
           </span>
-          <div className="card-cosmic flex-1 p-5">
+          <div className="step-card card-cosmic relative flex-1 overflow-hidden p-5 transition-colors duration-500">
+            <span aria-hidden className="step-num pointer-events-none absolute -right-1 -top-4 font-[family-name:var(--font-display)] text-7xl text-gold/[0.08] transition-colors duration-700">{i + 1}</span>
             <p className="font-[family-name:var(--font-label)] text-[11px] tracking-[0.24em] text-gold">STEP {String(i + 1).padStart(2, "0")}</p>
             <h3 className="mt-2 font-[family-name:var(--font-display)] text-xl leading-snug">{s.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-lavender">{s.text}</p>
