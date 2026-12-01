@@ -1,4 +1,5 @@
 "use client";
+import MarketingOptIn, { useOptIn } from "@/components/ui/MarketingOptIn";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePrices } from "@/lib/prices-client";
 import { formatMoney } from "@/lib/currency";
@@ -44,6 +45,7 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
   const [phoneNo, setPhoneNo] = useState("");
   const [country, setCountry] = useState("India");
   const [consent, setConsent] = useState(false);
+  const [optIn, setOptIn] = useOptIn();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [formError, setFormError] = useState("");
@@ -128,7 +130,7 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
           serviceSlug, currency, mode, callType: mode === "online" ? callType : undefined, duration: mode === "online" ? duration : undefined,
           urgency: mode === "online" ? urgency : undefined, slotDate, slotTime, userTimezone: userTz, birthDate, birthTime, birthTimeUnsure: unsure,
           birthPlace: place && { label: place.label, latitude: place.latitude, longitude: place.longitude, timezone: place.timezone },
-          query, name, email, phone: phoneNo, country, consent,
+          query, name, email, phone: phoneNo, country, consent, ...optIn,
         }),
       });
       const data = await res.json();
@@ -305,6 +307,7 @@ export default function BookingEngine({ services, pricing, whatsapp, phone }: Pr
                       <span>I agree to the <Link href="/terms-and-conditions" className="text-gold underline">Terms</Link>, <Link href="/refund-policy" className="text-gold underline">Refund & Cancellation Policy</Link> and <Link href="/privacy-policy" className="text-gold underline">Privacy Policy</Link>, and understand astrology offers spiritual guidance, not medical, legal or financial advice.</span>
                     </label>
                   </Field>
+                  <MarketingOptIn value={optIn} onChange={setOptIn} />
                 </div>
               )}
 

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { recordConsent } from "@/lib/server/consent";
 import { serviceBookingSchema, fieldErrors } from "@/lib/validation";
 import { getService } from "@/lib/content";
 import { db, newId, upsertCustomer } from "@/lib/server/db";
@@ -33,6 +34,7 @@ export async function POST(req: Request) {
   try {
     if (sql) {
       const customerId = await upsertCustomer(sql, { email: v.email, name: v.name, phone: v.phone, country: v.country });
+      await recordConsent(v.email, { marketingEmail: v.marketingEmail, marketingWhatsapp: v.marketingWhatsapp }, "service-form");
       await sql`insert into service_bookings (id, customer_id, service_slug, category, name, email, phone, country, mode, preferred_date, details, amount)
         values (${id}, ${customerId}, ${service.slug}, ${service.categoryId}, ${v.name}, ${v.email}, ${v.phone}, ${v.country}, ${v.mode}, ${v.preferredDate || null},
                 ${sql.json(details)}, ${service.priceStartingFrom})`;

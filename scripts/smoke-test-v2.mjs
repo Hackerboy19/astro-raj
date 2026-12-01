@@ -189,7 +189,7 @@ try {
   if (ord.data?.payment) await pay("order", ord.data.id, ord.data.payment);
   const [en] = await sql`select status from enrolments where email = ${learner} and course_slug = ${course}`;
   ok("course purchase enrols student", en?.status === "active", JSON.stringify(en));
-  const player = await fetch(BASE + `/account/courses/${course}`, { headers: { cookie: custCookie(learner) } });
+  const player = await fetch(BASE + `/account/courses/${course}?l=${lesson.id}`, { headers: { cookie: custCookie(learner) } });
   const ph = await player.text();
   ok("enrolled student sees course player with video", player.status === 200 && ph.includes(lt) && ph.includes("youtube"));
   const outsider = await fetch(BASE + `/account/courses/${course}`, { headers: { cookie: custCookie("outsider@example.com") } });

@@ -1,6 +1,6 @@
 import "server-only";
 import { getCourse, getProduct } from "@/lib/content";
-import { resolvePrice, stockOverride, supportedCurrencies } from "./prices";
+import { resolvePrice, stockOverride, stockQty, supportedCurrencies } from "./prices";
 import { db } from "./db";
 
 /**
@@ -31,6 +31,8 @@ export async function priceCart(items: { kind: "product" | "course"; slug: strin
         if (!p) { problems.push(`Unknown product ${it.slug}`); continue; }
         const inStock = (await stockOverride(p.slug)) ?? p.inStock;
         if (!inStock) { problems.push(`${p.name} is currently unavailable`); continue; }
+        const left = await stockQty(p.slug);
+        if (left != null && it.qty > left) { problems.push(`Only ${left} × ${p.name} left in stock`); continue; }
         const pr = await resolvePrice(`product:${p.slug}`, ccy);
         if (!pr) { missing = true; continue; }
         lines.push({ kind: "product", slug: p.slug, name: p.name, unitPrice: pr.amount, qty: it.qty });

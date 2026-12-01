@@ -10,7 +10,12 @@ export const placeSchema = z.object({
   label: z.string().max(160), latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180), timezone: z.string().max(60),
 });
 
-export const contactFields = { name, email, phone, country: z.string().trim().max(60).optional().default("") };
+export const contactFields = {
+  name, email, phone, country: z.string().trim().max(60).optional().default(""),
+  // Optional, unticked-by-default marketing consent (separate from the required terms consent)
+  marketingEmail: z.boolean().optional().default(false),
+  marketingWhatsapp: z.boolean().optional().default(false),
+};
 
 export const consultationBookingSchema = z.object({
   serviceSlug: z.string().max(80),
@@ -63,6 +68,8 @@ export const addressSchema = z.object({
 export const orderSchema = z.object({
   items: z.array(z.object({ kind: z.enum(["product", "course"]), slug: z.string().max(140), qty: z.number().int().min(1).max(10) })).min(1).max(40),
   name, email, phone,
+  marketingEmail: z.boolean().optional().default(false),
+  marketingWhatsapp: z.boolean().optional().default(false),
   address: addressSchema.optional(),
   currency: z.string().length(3).toUpperCase().optional(),
   coupon: z.string().trim().toUpperCase().max(30).optional().or(z.literal("")),

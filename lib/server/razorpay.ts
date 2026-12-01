@@ -56,6 +56,44 @@ export async function refundPayment(paymentId: string, amountInr?: number) {
   return data as { id: string; amount: number; status: string };
 }
 
+/** All payment attempts on an order — used to reconcile orders whose checkout callback and webhook never arrived. */
+export async function fetchOrderPayments(orderId: string) {
+  const r = await fetch(`${API()}/v1/orders/${encodeURIComponent(orderId)}/payments`, { headers: { Authorization: auth() }, cache: "no-store" });
+  if (!r.ok) throw new Error(`Could not fetch payments for ${orderId}`);
+  return ((await r.json()) as { items: { id: string; order_id: string; amount: number; currency: string; status: string; method?: string }[] }).items;
+}
+
+/* ---------- Subscriptions (https://razorpay.com/docs/api/payments/subscriptions/) ----------
+ * Requires Subscriptions to be enabled on the Razorpay account and a plan created there (plan_xxx).
+ * Enabled in this app only when RAZORPAY_SUBSCRIPTIONS=1. */
+export const subscriptionsEnabled = () => razorpayEnabled() && process.env.RAZORPAY_SUBSCRIPTIONS === "1";
+
+export async function createSubscription(planId: string, totalCount: number, notes: Record<string, string>) {
+  const r = await fetch(`${API()}/v1/subscriptions`, {
+    method: "POST", headers: { Authorization: auth(), "Content-Type": "application/json" },
+    body: JSON.stringify({ plan_id: planId, total_count: totalCount, customer_notify: 1, notes }), cache: "no-store",
+  });
+  const data = await r.json();
+  if (!r.ok) throw new Error(`Razorpay subscription failed: ${data?.error?.description ?? r.status}`);
+  return data as { id: string; status: string; plan_id: string; short_url?: string };
+}
+
+export async function cancelSubscription(subscriptionId: string, atCycleEnd = true) {
+  const r = await fetch(`${API()}/v1/subscriptions/${encodeURIComponent(subscriptionId)}/cancel`, {
+    method: "POST", headers: { Authorization: auth(), "Content-Type": "application/json" },
+    body: JSON.stringify({ cancel_at_cycle_end: atCycleEnd ? 1 : 0 }), cache: "no-store",
+  });
+  const data = await r.json();
+  if (!r.ok) throw new Error(data?.error?.description ?? "Cancellation failed");
+  return data as { id: string; status: string; current_end?: number };
+}
+
+/** Subscription checkout signature: HMAC_SHA256(payment_id + "|" + subscription_id, key_secret). */
+export function verifySubscriptionSignature(paymentId: string, subscriptionId: string, signature: string) {
+  const expected = crypto.createHmac("sha256", KEY_SECRET()).update(`${paymentId}|${subscriptionId}`).digest("hex");
+  return safeEqual(expected, signature);
+}
+
 function safeEqual(a: string, b: string) {
   const ab = Buffer.from(a), bb = Buffer.from(b ?? "");
   return ab.length === bb.length && crypto.timingSafeEqual(ab, bb);

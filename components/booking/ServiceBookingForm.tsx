@@ -1,4 +1,5 @@
 "use client";
+import MarketingOptIn, { useOptIn } from "@/components/ui/MarketingOptIn";
 import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -12,6 +13,7 @@ export default function ServiceBookingForm({ slug, title, category, price, onlin
   const [mode, setMode] = useState<"online" | "offline">(online ? "online" : "offline");
   const [f, setF] = useState<Record<string, string>>({ country: "India" });
   const [consent, setConsent] = useState(false);
+  const [optIn, setOptIn] = useOptIn();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
@@ -22,7 +24,7 @@ export default function ServiceBookingForm({ slug, title, category, price, onlin
     e.preventDefault();
     setBusy(true); setMsg(""); setErrors({});
     try {
-      const r = await fetch("/api/service-bookings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ serviceSlug: slug, mode, ...f, consent }) });
+      const r = await fetch("/api/service-bookings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ serviceSlug: slug, mode, ...f, consent, ...optIn }) });
       const d = await r.json();
       if (!r.ok) { setMsg(d.error); setErrors(d.fields ?? {}); return; }
       setDoneId(d.id);
@@ -103,6 +105,7 @@ export default function ServiceBookingForm({ slug, title, category, price, onlin
         <span>I agree to the <Link href="/terms-and-conditions" className="text-gold underline">Terms</Link> and <Link href="/refund-policy" className="text-gold underline">Refund Policy</Link> (puja bookings cannot be cancelled once samagri is prepared).</span>
       </label>
       {errors.consent && <p role="alert" className="text-xs text-danger">{errors.consent}</p>}
+      <MarketingOptIn value={optIn} onChange={setOptIn} />
       {msg && <p role="alert" className="rounded-xl border border-danger/40 bg-danger/10 p-3 text-sm text-danger">{msg}</p>}
       <button type="submit" disabled={busy} className="btn-gold w-full">{busy && <Loader2 className="h-4 w-4 animate-spin" />}Request Booking · from {price}</button>
       <p className="text-center text-[11px] text-lavender">No payment now — the team confirms muhurat and final dakshina first.</p>

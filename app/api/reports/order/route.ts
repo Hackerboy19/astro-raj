@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { recordConsent } from "@/lib/server/consent";
 import { reportOrderSchema, fieldErrors } from "@/lib/validation";
 import { db, newId, upsertCustomer } from "@/lib/server/db";
 import { resolvePrice, supportedCurrencies, currencyFromRequest } from "@/lib/server/prices";
@@ -26,12 +27,13 @@ export async function POST(req: Request) {
 
   const id = newId("C").replace("AR-C-", "AR-R-");
   const customerId = await upsertCustomer(sql, { email: v.email, name: v.name, phone: v.phone, country: v.country });
+  await recordConsent(v.email, { marketingEmail: v.marketingEmail, marketingWhatsapp: v.marketingWhatsapp }, "report-form");
   await sql`insert into report_orders (id, report_code, customer_id, name, email, phone, country, birth, partner, questions, currency, amount)
             values (${id}, ${type.code}, ${customerId}, ${v.name}, ${v.email}, ${v.phone}, ${v.country}, ${sql.json(v.birth)}, ${v.partner ? sql.json(v.partner) : null}, ${v.questions ?? null}, ${currency}, ${price.amount})`;
   try {
     const order = await createRazorpayOrder(price.amount, id, { entity: "report", id }, currency);
     await sql`update report_orders set razorpay_order_id = ${order.id} where id = ${id}`;
-    await recordPaymentIntent("report", id, order.id, price.amount);
+    await recordPaymentIntent("report", id, order.id, price.amount, currency);
     return NextResponse.json({ id, amount: price.amount, currency, payment: { provider: "razorpay", keyId: publicKeyId(), orderId: order.id, amount: order.amount, currency: order.currency } });
   } catch (e) {
     console.error("report order payment init failed", id, (e as Error).message);

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { recordConsent } from "@/lib/server/consent";
 import { consultationBookingSchema, fieldErrors } from "@/lib/validation";
 import { getService, getTier, isConsultationService } from "@/lib/content";
 import { db, newId, upsertCustomer } from "@/lib/server/db";
@@ -56,6 +57,7 @@ export async function POST(req: Request) {
             and (payment_status = 'paid' or created_at > now() - interval '20 minutes')`;
         if (taken > 0) return true;
         const customerId = await upsertCustomer(tx as unknown as typeof sql, { email: v.email, name: v.name, phone: v.phone, country: v.country });
+        await recordConsent(v.email, { marketingEmail: v.marketingEmail, marketingWhatsapp: v.marketingWhatsapp }, "consultation-form");
         await tx`
           insert into consultation_bookings (id, customer_id, name, email, phone, country, service_slug, mode, call_type, duration_minutes, urgency, tier_id, amount, currency,
             slot_date, slot_time, user_timezone, birth_date, birth_time, birth_time_unsure, birth_place, query, status, payment_status)
@@ -79,7 +81,7 @@ export async function POST(req: Request) {
         const order = await createRazorpayOrder(amount, id, { entity: "consultation", id, service: service.slug }, currency);
         if (sql) {
           await sql`update consultation_bookings set razorpay_order_id = ${order.id} where id = ${id}`;
-          await recordPaymentIntent("consultation", id, order.id, amount);
+          await recordPaymentIntent("consultation", id, order.id, amount, currency);
         }
         return NextResponse.json({ id, amount, currency, payment: { provider: "razorpay", keyId: publicKeyId(), orderId: order.id, amount: order.amount, currency: order.currency } });
       } catch (e) {

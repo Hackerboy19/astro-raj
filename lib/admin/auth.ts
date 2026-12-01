@@ -14,7 +14,7 @@ import { db } from "@/lib/server/db";
 export const MODULES = [
   ["bookings", "Consultations"], ["rituals", "Pooja · Vastu · Diksha"], ["orders", "Orders"], ["payments", "Payments"], ["refunds", "Issue refunds"],
   ["customers", "Customers (CRM)"], ["enquiries", "Enquiries"], ["reports", "Kundli reports"], ["memberships", "Memberships"], ["academy", "Courses & students"],
-  ["inventory", "Products & inventory"], ["pricing", "Pricing"], ["coupons", "Coupons & referrals"], ["cms", "Website content"], ["analytics", "Analytics"],
+  ["inventory", "Products & inventory"], ["pricing", "Pricing"], ["coupons", "Coupons & referrals"], ["cms", "Website content"], ["analytics", "Analytics & revenue"], ["marketing", "Marketing & segments"],
   ["staff", "Staff & permissions"], ["settings", "System"],
 ] as const;
 export type Module = (typeof MODULES)[number][0];

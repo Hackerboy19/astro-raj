@@ -347,3 +347,120 @@ create table if not exists testimonials (
   updated_at timestamptz not null default now()
 );
 create index if not exists testimonials_pub_idx on testimonials (published, sort);
+
+-- ============================================================
+-- v4: monetisation — consent & CRM, transaction logs, invoices, subscriptions,
+--     inventory quantities, pooja quote payments, quizzes & assignments, reminders
+-- ============================================================
+alter table customers add column if not exists marketing_email boolean not null default false;
+alter table customers add column if not exists marketing_whatsapp boolean not null default false;
+alter table customers add column if not exists reminders boolean not null default true;   -- service reminders (transactional)
+alter table customers add column if not exists consent_at timestamptz;
+alter table customers add column if not exists consent_source text;
+alter table customers add column if not exists unsubscribed_at timestamptz;
+
+alter table payments add column if not exists attribution jsonb;                          -- {source,medium,campaign,coupon,ga_cid}
+create index if not exists payments_status_created on payments (status, created_at);
+
+create table if not exists payment_events (
+  id                  bigserial primary key,
+  razorpay_order_id   text,
+  razorpay_payment_id text,
+  subscription_id     text,
+  event               text not null,          -- order.created | checkout.verified | webhook.<event> | reconcile.captured | refund.created …
+  source              text not null,          -- checkout | webhook | reconcile | admin
+  amount              numeric(12,2),
+  payload             jsonb,
+  created_at          timestamptz not null default now()
+);
+create index if not exists payment_events_order on payment_events (razorpay_order_id);
+
+create table if not exists invoices (
+  number      text primary key,               -- AR/2026-27/000001
+  entity      text not null,
+  entity_id   text not null,
+  issued_at   timestamptz not null default now(),
+  currency    text not null default 'INR',
+  amount      numeric(12,2) not null,
+  tax         jsonb,                          -- snapshot of tax settings used (null = no tax applied)
+  unique (entity, entity_id)
+);
+create sequence if not exists invoice_seq;
+
+create table if not exists notification_log (
+  id          bigserial primary key,
+  kind        text not null,                  -- booking_reminder | renewal_reminder | course_nudge | abandoned_checkout | followup | quote_ready | status_update
+  entity_id   text not null,
+  email       text,
+  sent        boolean not null default false,
+  created_at  timestamptz not null default now(),
+  unique (kind, entity_id)
+);
+
+alter table membership_plans add column if not exists billing text not null default 'one_time';  -- one_time | recurring
+alter table membership_plans add column if not exists billing_interval text;                       -- monthly | yearly (recurring only)
+alter table membership_plans add column if not exists razorpay_plan_id text;                       -- plan_xxx from Razorpay Subscriptions
+alter table memberships add column if not exists razorpay_subscription_id text;
+alter table memberships add column if not exists cancel_at_period_end boolean not null default false;
+alter table memberships add column if not exists renewals int not null default 0;
+create unique index if not exists memberships_sub on memberships (razorpay_subscription_id) where razorpay_subscription_id is not null;
+
+alter table service_bookings add column if not exists pay_token text;
+alter table service_bookings add column if not exists quoted_at timestamptz;
+alter table service_bookings add column if not exists scheduled_for text;
+
+alter table enquiries add column if not exists topic text;
+alter table enquiries add column if not exists reference text;
+
+create table if not exists course_quizzes (
+  id           serial primary key,
+  course_slug  text not null,
+  title        text not null,
+  questions    jsonb not null,                -- [{q, options:[..], answer:index}]
+  pass_percent int not null default 70 check (pass_percent between 1 and 100),
+  sort         int not null default 0,
+  created_at   timestamptz not null default now()
+);
+create table if not exists quiz_attempts (
+  id          bigserial primary key,
+  quiz_id     int not null references course_quizzes(id) on delete cascade,
+  email       text not null,
+  score       int not null,
+  passed      boolean not null,
+  answers     jsonb not null,
+  created_at  timestamptz not null default now()
+);
+create table if not exists course_assignments (
+  id           serial primary key,
+  course_slug  text not null,
+  title        text not null,
+  brief        text not null,
+  sort         int not null default 0,
+  created_at   timestamptz not null default now()
+);
+create table if not exists assignment_submissions (
+  id            bigserial primary key,
+  assignment_id int not null references course_assignments(id) on delete cascade,
+  email         text not null,
+  body          text not null,
+  link          text,
+  status        text not null default 'submitted',  -- submitted | approved | needs_changes
+  feedback      text,
+  created_at    timestamptz not null default now(),
+  reviewed_at   timestamptz
+);
+
+-- Report catalogue additions (inactive and unpriced until the business approves them)
+insert into report_types (code, name, summary, delivery, turnaround, needs_partner, active, sort) values
+  ('annual-prediction', 'Annual Prediction (Varshaphal) Report', 'Year-ahead reading from your solar return chart and running dashas, written personally by Astrologer Rajat Thakur.', 'expert', 'Prepared personally by Rajat Thakur', false, false, 5)
+on conflict (code) do nothing;
+
+-- Proposed membership plans (brief: ₹199 / ₹499 / ₹999 per month) — inactive, prices inactive, benefits to be approved
+insert into membership_plans (code, name, summary, benefits, duration_days, active, sort, billing, billing_interval) values
+  ('starter',    'Starter',    'Proposed plan — benefits awaiting business approval.', '[]'::jsonb, 30, false, 1, 'recurring', 'monthly'),
+  ('premium',    'Premium',    'Proposed plan — benefits awaiting business approval.', '[]'::jsonb, 30, false, 2, 'recurring', 'monthly'),
+  ('mentorship', 'Mentorship', 'Proposed plan — benefits awaiting business approval.', '[]'::jsonb, 30, false, 3, 'recurring', 'monthly')
+on conflict (code) do nothing;
+insert into price_list (key, currency, amount, active) values
+  ('membership:starter', 'INR', 199, false), ('membership:premium', 'INR', 499, false), ('membership:mentorship', 'INR', 999, false)
+on conflict do nothing;

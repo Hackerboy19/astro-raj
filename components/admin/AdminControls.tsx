@@ -58,16 +58,18 @@ export function PromptAction({ label, body, fields, confirm, className = "" }: {
   );
 }
 
-export function OverrideForm({ slug, price, inStock, basePrice, baseInStock }: { slug: string; price: number | null; inStock: boolean | null; basePrice: number; baseInStock: boolean }) {
+export function OverrideForm({ slug, price, inStock, stockQty, basePrice, baseInStock }: { slug: string; price: number | null; inStock: boolean | null; stockQty?: number | null; basePrice: number; baseInStock: boolean }) {
   const { run, pending, err } = useAction();
   const [p, setP] = useState(price != null ? String(price) : "");
   const [s, setS] = useState(inStock == null ? "default" : inStock ? "yes" : "no");
+  const [q, setQ] = useState(stockQty != null ? String(stockQty) : "");
   return (
-    <form className="flex flex-wrap items-center gap-2" onSubmit={(e) => { e.preventDefault(); run({ action: "override", slug, price: p ? Number(p) : null, inStock: s === "default" ? null : s === "yes" }); }}>
+    <form className="flex flex-wrap items-center gap-2" onSubmit={(e) => { e.preventDefault(); run({ action: "override", slug, price: p ? Number(p) : null, inStock: s === "default" ? null : s === "yes", stockQty: q === "" ? null : Number(q) }); }}>
       <input aria-label="Price override" inputMode="decimal" placeholder={String(basePrice)} value={p} onChange={(e) => setP(e.target.value)} className="w-24 rounded-lg border border-gold/20 bg-midnight px-2 py-1 text-xs" />
       <select aria-label="Stock" value={s} onChange={(e) => setS(e.target.value)} className="rounded-lg border border-gold/20 bg-midnight px-2 py-1 text-xs">
         <option value="default">Catalogue ({baseInStock ? "in stock" : "out"})</option><option value="yes">In stock</option><option value="no">Out of stock</option>
       </select>
+      <input aria-label="Quantity on hand" inputMode="numeric" placeholder="Qty (untracked)" value={q} onChange={(e) => setQ(e.target.value.replace(/\D/g, ""))} className="w-28 rounded-lg border border-gold/20 bg-midnight px-2 py-1 text-xs" />
       <button disabled={pending} className="rounded-lg border border-gold/30 px-2.5 py-1 text-xs text-gold">{pending ? "…" : "Save"}</button>
       {err && <span className="text-[10px] text-danger">{err}</span>}
     </form>

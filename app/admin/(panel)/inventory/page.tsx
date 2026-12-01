@@ -11,7 +11,7 @@ export const metadata = { title: "Products & Inventory" };
 export default async function Inventory({ searchParams }: { searchParams: Promise<{ category?: string; q?: string }> }) {
   await requireAdmin("inventory");
   const sp = await searchParams;
-  const { rows, error } = await q<{ slug: string; price: string | null; in_stock: boolean | null }>(`select slug, price, in_stock from product_overrides`);
+  const { rows, error } = await q<{ slug: string; price: string | null; in_stock: boolean | null; stock_qty: number | null }>(`select slug, price, in_stock, stock_qty from product_overrides`);
   const ov = new Map(rows.map((r) => [r.slug, r]));
   const term = (sp.q ?? "").toLowerCase();
   const list = products.filter((p) => (!sp.category || p.category === sp.category) && (!term || p.name.toLowerCase().includes(term) || (p.sku ?? "").toLowerCase().includes(term)));
@@ -25,7 +25,7 @@ export default async function Inventory({ searchParams }: { searchParams: Promis
         </form>
       </AdminHeader>
       <DbNotice error={error} />
-      <Table head={["Product", "SKU", "Category", "Catalogue price", "Live price / stock override"]} empty={!list.length}>
+      <Table head={["Product", "SKU", "Category", "Catalogue price", "Live price / stock / quantity on hand"]} empty={!list.length}>
         {list.map((p) => {
           const o = ov.get(p.slug);
           return (
@@ -34,7 +34,7 @@ export default async function Inventory({ searchParams }: { searchParams: Promis
               <Td className="font-mono text-xs">{p.sku ?? "—"}</Td>
               <Td className="text-xs">{p.categoryLabel}</Td>
               <Td>{inr(p.price)}{p.originalPrice ? <><br /><s className="text-xs text-lavender">{inr(p.originalPrice)}</s></> : null}</Td>
-              <Td><OverrideForm slug={p.slug} price={o?.price != null ? Number(o.price) : null} inStock={o?.in_stock ?? null} basePrice={p.price} baseInStock={p.inStock} /></Td>
+              <Td><OverrideForm slug={p.slug} price={o?.price != null ? Number(o.price) : null} inStock={o?.in_stock ?? null} stockQty={o?.stock_qty ?? null} basePrice={p.price} baseInStock={p.inStock} /></Td>
             </tr>
           );
         })}

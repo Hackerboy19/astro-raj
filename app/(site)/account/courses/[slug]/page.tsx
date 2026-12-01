@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { CheckCircle2, Circle, Lock, PlayCircle } from "lucide-react";
 import { LessonComplete } from "@/components/revenue/AccountClient";
+import { Assignment, Quiz } from "@/components/revenue/CourseWork";
 import { currentCustomer } from "@/lib/server/customer-auth";
 import { db } from "@/lib/server/db";
 import { getCourse } from "@/lib/content";
@@ -33,6 +34,11 @@ export default async function CoursePlayer({ params, searchParams }: { params: P
   const wanted = (await searchParams).l;
   const current = lessons.find((l) => String(l.id) === wanted && canSee(l)) ?? lessons.find(canSee);
   const modules = [...new Set(lessons.map((l) => l.module_title))];
+  // Quizzes and assignments are for enrolled students only; correct answers stay on the server
+  const quizzes = enrolled ? await sql<{ id: number; title: string; pass_percent: number; questions: { q: string; options: string[] }[] }[]>`select id, title, pass_percent, questions from course_quizzes where course_slug = ${slug} order by sort, id` : [];
+  const attempts = enrolled ? await sql<{ quiz_id: number; score: number; passed: boolean }[]>`select quiz_id, max(score)::int score, bool_or(passed) passed from quiz_attempts where email = ${email} group by 1` : [];
+  const assignments = enrolled ? await sql<{ id: number; title: string; brief: string }[]>`select id, title, brief from course_assignments where course_slug = ${slug} order by sort, id` : [];
+  const subs = enrolled ? await sql<{ assignment_id: number; status: string; feedback: string | null }[]>`select distinct on (assignment_id) assignment_id, status, feedback from assignment_submissions where email = ${email} order by assignment_id, created_at desc` : [];
   return (
     <section className="bg-midnight pb-20 pt-28">
       <div className="container-x">
@@ -51,6 +57,22 @@ export default async function CoursePlayer({ params, searchParams }: { params: P
                 <div><p className="text-xs uppercase tracking-[0.16em] text-gold">{current.module_title}</p><h2 className="font-[family-name:var(--font-display)] text-2xl">{current.title}</h2></div>
                 {enrolled && <LessonComplete lessonId={Number(current.id)} done={done.has(Number(current.id))} />}
               </div>
+            )}
+            {quizzes.length > 0 && (
+              <section className="mt-10"><h2 className="mb-4 font-[family-name:var(--font-display)] text-2xl">Quizzes</h2>
+                <div className="space-y-4">{quizzes.map((z) => (
+                  <details key={z.id} className="card-cosmic p-5"><summary className="cursor-pointer font-semibold">{z.title}{attempts.find((a) => a.quiz_id === z.id)?.passed ? " ✓" : ""}</summary>
+                    <div className="mt-4"><Quiz quiz={{ id: Number(z.id), title: z.title, passPercent: z.pass_percent, questions: z.questions.map((x) => ({ q: x.q, options: x.options })) }} best={attempts.find((a) => a.quiz_id === z.id) ?? null} /></div></details>
+                ))}</div>
+              </section>
+            )}
+            {assignments.length > 0 && (
+              <section className="mt-10"><h2 className="mb-4 font-[family-name:var(--font-display)] text-2xl">Assignments</h2>
+                <div className="space-y-4">{assignments.map((a) => (
+                  <details key={a.id} className="card-cosmic p-5"><summary className="cursor-pointer font-semibold">{a.title}{subs.find((x) => x.assignment_id === a.id)?.status === "approved" ? " ✓" : ""}</summary>
+                    <div className="mt-4"><Assignment a={{ id: Number(a.id), title: a.title, brief: a.brief }} last={subs.find((x) => x.assignment_id === a.id) ?? null} /></div></details>
+                ))}</div>
+              </section>
             )}
           </div>
           <aside className="card-cosmic max-h-[70vh] overflow-y-auto p-4">

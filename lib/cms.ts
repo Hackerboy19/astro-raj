@@ -27,6 +27,15 @@ export const CMS_KEYS = [
     schema: z.object({ title: str(70), description: str(170) }).nullable(),
     default: { title: "Astro Raj | Vedic Astrology & Spiritual Guidance by Astrologer Rajat Thakur",
       description: "Personalized Vedic Astrology consultation, Kundli analysis, authentic online pujas, and certified gemstones by Astrologer Rajat Thakur in Rishikesh. Rooted in the Shri Vidya tradition." } },
+  { key: "invoice", label: "Invoice & tax settings", help: "Seller details printed on invoices. GST is applied ONLY when enabled with a GSTIN and the rate your accountant has approved; otherwise a payment receipt without tax is issued.",
+    schema: z.object({ legalName: str(120), address: str(300), gstin: z.string().trim().max(15).default(""), gstEnabled: z.boolean(), gstRatePercent: z.number().min(0).max(28), pricesIncludeTax: z.boolean(), placeOfSupply: z.string().trim().max(60).default("Uttarakhand") }).nullable(),
+    default: { legalName: "Astro Raj (Astrologer Rajat Thakur)", address: "Shisham Jhari, near Hemkund Sahib Gurudwara, Muni Ki Reti, Rishikesh, Uttarakhand 249137, India", gstin: "", gstEnabled: false, gstRatePercent: 18, pricesIncludeTax: true, placeOfSupply: "Uttarakhand" } },
+  { key: "followUpOffer", label: "Follow-up consultation offer", help: "Optional email a set number of days after a consultation is marked completed, sent only to customers who opted in to emails. It invites a follow-up booking at the published prices — no discount is implied.",
+    schema: z.object({ enabled: z.boolean(), daysAfter: z.number().int().min(1).max(60), message: str(400) }).nullable(),
+    default: { enabled: false, daysAfter: 7, message: "If you would like to revisit your questions or follow up on the guidance from your session, Astrologer Rajat Thakur is available for a follow-up consultation." } },
+  { key: "memberContent", label: "Members-only content", help: "Shown in the account dashboard to customers with an active, paid membership only.",
+    schema: z.object({ title: str(120), body: z.string().trim().max(4000), links: z.array(z.object({ label: str(80), href: z.string().trim().url().max(400) })).max(20) }).nullable(),
+    default: { title: "Member resources", body: "", links: [] } },
 ] as const;
 
 export type CmsKey = (typeof CMS_KEYS)[number]["key"];

@@ -1,4 +1,5 @@
 "use client";
+import MarketingOptIn, { useOptIn } from "@/components/ui/MarketingOptIn";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,6 +19,7 @@ export default function Checkout() {
   const [coupon, setCoupon] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState("");
   const [consent, setConsent] = useState(false);
+  const [optIn, setOptIn] = useOptIn();
   const [quote, setQuote] = useState<Quote | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
@@ -48,7 +50,7 @@ export default function Checkout() {
     setBusy(true); setErr(""); setErrors({});
     try {
       const body = {
-        items, name: f.name, email: f.email, phone: f.phone, coupon: appliedCoupon, notes: f.notes, consent,
+        items, name: f.name, email: f.email, phone: f.phone, coupon: appliedCoupon, notes: f.notes, consent, ...optIn,
         address: hasPhysical ? { line1: f.line1, line2: f.line2, city: f.city, state: f.state, postalCode: f.postalCode, country: f.country } : undefined,
       };
       const r = await fetch("/api/orders", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -131,6 +133,7 @@ export default function Checkout() {
             <span>I agree to the <Link href="/terms-and-conditions" className="text-gold underline">Terms</Link> and <Link href="/refund-policy" className="text-gold underline">Refund Policy</Link>.</span>
           </label>
           {errors.consent && <p role="alert" className="mt-1 text-xs text-danger">{errors.consent}</p>}
+          <MarketingOptIn value={optIn} onChange={setOptIn} className="mt-3" />
           {err && <p role="alert" className="mt-4 rounded-xl border border-danger/40 bg-danger/10 p-3 text-sm text-danger">{err}</p>}
           <button type="submit" disabled={busy || !quote} className="btn-gold mt-5 w-full py-3.5">
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}

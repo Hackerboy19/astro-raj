@@ -1,10 +1,11 @@
 "use client";
+import MarketingOptIn, { useOptIn } from "@/components/ui/MarketingOptIn";
 import { useState } from "react";
 import Link from "next/link";
 import { Check, Download, Loader2, Lock } from "lucide-react";
 import PlaceSearch, { type Place } from "@/components/kundli/PlaceSearch";
 import { Money, usePrices } from "@/lib/prices-client";
-import { payWithRazorpay, verifyPayment } from "@/lib/razorpay-client";
+import { payWithRazorpay, verifyPayment, verifySubscription } from "@/lib/razorpay-client";
 
 type Birth = { name: string; date: string; time: string; unsure: boolean; place: Place | null };
 const empty = (): Birth => ({ name: "", date: "", time: "", unsure: false, place: null });
@@ -59,6 +60,7 @@ export function PaidReportForm({ code, name, needsPartner, inr }: { code: string
   const [p, setP] = useState<Birth>(empty());
   const [c, setC] = useState({ email: "", phone: "", country: "", questions: "" });
   const [consent, setConsent] = useState(false);
+  const [optIn, setOptIn] = useOptIn();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [done, setDone] = useState("");
@@ -67,7 +69,7 @@ export function PaidReportForm({ code, name, needsPartner, inr }: { code: string
     if (!b.place || (needsPartner && !p.place)) { setErr("Please pick the place of birth from the list."); return; }
     setBusy(true);
     try {
-      const r = await fetch("/api/reports/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, currency, birth: toApi(b), partner: needsPartner ? toApi(p) : null, questions: c.questions, name: b.name, email: c.email, phone: c.phone, country: c.country, consent }) });
+      const r = await fetch("/api/reports/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...optIn, code, currency, birth: toApi(b), partner: needsPartner ? toApi(p) : null, questions: c.questions, name: b.name, email: c.email, phone: c.phone, country: c.country, consent }) });
       const d = await r.json();
       if (!r.ok) throw new Error(d.error ?? "Could not place the order");
       const res = await payWithRazorpay({ ...d.payment, description: name, prefill: { name: b.name, email: c.email, contact: c.phone } });
@@ -87,6 +89,7 @@ export function PaidReportForm({ code, name, needsPartner, inr }: { code: string
       </div>
       <div><label htmlFor={`${code}-q`} className="label">Questions for Rajat Thakur (optional)</label><textarea id={`${code}-q`} rows={3} className="input" value={c.questions} onChange={(e) => setC({ ...c, questions: e.target.value })} /></div>
       <label className="flex gap-2 text-xs text-lavender"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 accent-[#a95732]" /><span>I agree to the <Link href="/terms-and-conditions" className="text-gold underline">Terms</Link> and <Link href="/refund-policy" className="text-gold underline">Refund Policy</Link>.</span></label>
+      <MarketingOptIn value={optIn} onChange={setOptIn} />
       {err && <p role="alert" className="text-sm text-danger">{err}</p>}
       <button disabled={busy} className="btn-gold">{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}Order & Pay <Money k={`report:${code}`} inr={inr} showCompare={false} /></button>
     </form>
@@ -97,6 +100,7 @@ export function MembershipBuy({ plan, name, inr }: { plan: string; name: string;
   const { currency } = usePrices();
   const [f, setF] = useState({ name: "", email: "", phone: "", country: "" });
   const [consent, setConsent] = useState(false);
+  const [optIn, setOptIn] = useOptIn();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [done, setDone] = useState(false);
@@ -105,14 +109,16 @@ export function MembershipBuy({ plan, name, inr }: { plan: string; name: string;
     <form className="space-y-3" onSubmit={async (e) => {
       e.preventDefault(); setBusy(true); setErr("");
       try {
-        const r = await fetch("/api/memberships", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan, currency, ...f, consent }) });
+        const r = await fetch("/api/memberships", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan, currency, ...f, consent, ...optIn }) });
         const d = await r.json(); if (!r.ok) throw new Error(d.error ?? "Could not start membership");
         const res = await payWithRazorpay({ ...d.payment, description: `${name} membership`, prefill: { name: f.name, email: f.email, contact: f.phone } });
-        await verifyPayment("membership", d.id, res); setDone(true);
+        if (d.recurring) await verifySubscription(d.id, res); else await verifyPayment("membership", d.id, res);
+        setDone(true);
       } catch (e2) { setErr((e2 as Error).message); } finally { setBusy(false); }
     }}>
       {(["name", "email", "phone", "country"] as const).map((k) => <input key={k} aria-label={k} placeholder={k === "phone" ? "Phone / WhatsApp" : k[0].toUpperCase() + k.slice(1)} type={k === "email" ? "email" : k === "phone" ? "tel" : "text"} required={k !== "country"} className="input" value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} />)}
       <label className="flex gap-2 text-xs text-lavender"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 accent-[#a95732]" />I agree to the Terms and Refund Policy.</label>
+      <MarketingOptIn value={optIn} onChange={setOptIn} />
       {err && <p role="alert" className="text-xs text-danger">{err}</p>}
       <button disabled={busy} className="btn-gold w-full">{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}Join for <Money k={`membership:${plan}`} inr={inr} showCompare={false} /></button>
     </form>

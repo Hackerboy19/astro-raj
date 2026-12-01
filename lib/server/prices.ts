@@ -26,25 +26,29 @@ export const ALL_CATALOG_KEYS = () => [
   ...courses.map((c) => `course:${c.slug}`), ...products.map((p) => `product:${p.slug}`),
 ];
 
-type Cache = { at: number; rows: Map<string, PriceRow & { active: boolean }>; legacy: Map<string, { price: number | null; inStock: boolean | null }> };
-let cache: Cache | null = null;
+type Cache = { at: number; rows: Map<string, PriceRow & { active: boolean }>; legacy: Map<string, { price: number | null; inStock: boolean | null; qty: number | null }> };
+// Kept on globalThis so every route bundle in the server process shares one cache (and one invalidation)
+const G = globalThis as unknown as { __arPrices?: Cache | null };
+let cache: Cache | null = G.__arPrices ?? null;
 
-export function invalidatePrices() { cache = null; }
+export function invalidatePrices() { cache = null; G.__arPrices = null; }
 
 async function load(): Promise<Cache> {
+  cache = G.__arPrices ?? cache;
   if (cache && Date.now() - cache.at < 30_000) return cache;
   const rows = new Map<string, PriceRow & { active: boolean }>();
-  const legacy = new Map<string, { price: number | null; inStock: boolean | null }>();
+  const legacy = new Map<string, { price: number | null; inStock: boolean | null; qty: number | null }>();
   const sql = db();
   if (sql) {
     try {
       for (const r of await sql<{ key: string; currency: string; amount: string; compare_at: string | null; active: boolean }[]>`select * from price_list`)
         rows.set(`${r.key}|${r.currency}`, { amount: Number(r.amount), compareAt: r.compare_at == null ? null : Number(r.compare_at), active: r.active });
-      for (const r of await sql<{ slug: string; price: string | null; in_stock: boolean | null }[]>`select slug, price, in_stock from product_overrides`)
-        legacy.set(r.slug, { price: r.price == null ? null : Number(r.price), inStock: r.in_stock });
+      for (const r of await sql<{ slug: string; price: string | null; in_stock: boolean | null; stock_qty: number | null }[]>`select slug, price, in_stock, stock_qty from product_overrides`)
+        legacy.set(r.slug, { price: r.price == null ? null : Number(r.price), inStock: r.in_stock, qty: r.stock_qty });
     } catch { /* tables missing → catalogue defaults */ }
   }
   cache = { at: Date.now(), rows, legacy };
+  G.__arPrices = cache;
   return cache;
 }
 
@@ -62,7 +66,22 @@ export async function resolvePrice(key: string, currency = "INR"): Promise<Price
   return base;
 }
 
-export async function stockOverride(slug: string) { return (await load()).legacy.get(slug)?.inStock ?? null; }
+/** Admin stock state: an explicit out-of-stock flag, or a tracked quantity that has reached zero, wins over the catalogue. */
+export async function stockOverride(slug: string) {
+  const o = (await load()).legacy.get(slug);
+  if (!o) return null;
+  const live = o.qty != null ? await stockQty(slug) : null;
+  if (live != null && live <= 0) return false;
+  return o.inStock ?? (o.qty != null ? true : null);
+}
+/** Tracked quantity on hand, or null when the product is not quantity-tracked. */
+export async function stockQty(slug: string) {
+  // Read live (not cached) so checkout never sells stock that was just bought
+  const sql = db();
+  if (!sql) return null;
+  try { const [r] = await sql<{ stock_qty: number | null }[]>`select stock_qty from product_overrides where slug = ${slug}`; return r?.stock_qty ?? null; }
+  catch { return (await load()).legacy.get(slug)?.qty ?? null; }
+}
 
 /** Full price map for a currency (used by the client price provider). */
 export async function priceMap(currency: string, extraKeys: string[] = []) {

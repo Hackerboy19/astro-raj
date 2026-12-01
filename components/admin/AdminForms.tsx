@@ -75,16 +75,20 @@ export function CmsEditor({ k, value, defaults }: { k: string; value: unknown; d
   );
 }
 
-export function PlanForm({ plan }: { plan?: { code: string; name: string; summary: string; benefits: string[]; duration_days: number; active: boolean; sort: number } }) {
+export function PlanForm({ plan }: { plan?: { code: string; name: string; summary: string; benefits: string[]; duration_days: number; active: boolean; sort: number; billing?: string; billing_interval?: string | null; razorpay_plan_id?: string | null } }) {
   const { run, pending, msg } = useRun();
-  const [f, setF] = useState({ code: plan?.code ?? "", name: plan?.name ?? "", summary: plan?.summary ?? "", benefits: (plan?.benefits ?? []).join("\n"), durationDays: String(plan?.duration_days ?? 365), active: plan?.active ?? false, sort: String(plan?.sort ?? 0) });
+  const [f, setF] = useState({ code: plan?.code ?? "", name: plan?.name ?? "", summary: plan?.summary ?? "", benefits: (plan?.benefits ?? []).join("\n"), durationDays: String(plan?.duration_days ?? 365), active: plan?.active ?? false, sort: String(plan?.sort ?? 0), billing: plan?.billing ?? "one_time", billingInterval: plan?.billing_interval ?? "monthly", razorpayPlanId: plan?.razorpay_plan_id ?? "" });
   return (
-    <form className="grid gap-2 sm:grid-cols-6" onSubmit={(e) => { e.preventDefault(); run({ action: "plan", code: f.code, name: f.name, summary: f.summary, benefits: f.benefits.split("\n").map((b) => b.trim()).filter(Boolean), durationDays: Number(f.durationDays), active: f.active, sort: Number(f.sort) }); }}>
+    <form className="grid gap-2 sm:grid-cols-6" onSubmit={(e) => { e.preventDefault(); run({ action: "plan", code: f.code, name: f.name, summary: f.summary, benefits: f.benefits.split("\n").map((b) => b.trim()).filter(Boolean), durationDays: Number(f.durationDays), active: f.active, sort: Number(f.sort), billing: f.billing, billingInterval: f.billing === "recurring" ? f.billingInterval : null, razorpayPlanId: f.razorpayPlanId || null }); }}>
       <input required disabled={!!plan} placeholder="code (e.g. annual-seeker)" value={f.code} onChange={(e) => setF({ ...f, code: e.target.value })} className={inputCls} />
       <input required placeholder="Plan name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} className={`${inputCls} sm:col-span-2`} />
       <input required type="number" min="1" placeholder="Days" value={f.durationDays} onChange={(e) => setF({ ...f, durationDays: e.target.value })} className={inputCls} />
       <input type="number" placeholder="Sort" value={f.sort} onChange={(e) => setF({ ...f, sort: e.target.value })} className={inputCls} />
       <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={f.active} onChange={(e) => setF({ ...f, active: e.target.checked })} />Published</label>
+      <select aria-label="Billing" value={f.billing} onChange={(e) => setF({ ...f, billing: e.target.value })} className={`${inputCls} sm:col-span-2`}><option value="one_time">Prepaid period (renew manually)</option><option value="recurring">Auto-renewing (Razorpay Subscriptions)</option></select>
+      {f.billing === "recurring" && <><select aria-label="Interval" value={f.billingInterval} onChange={(e) => setF({ ...f, billingInterval: e.target.value })} className={inputCls}><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select>
+        <input placeholder="Razorpay plan id (plan_…)" value={f.razorpayPlanId} onChange={(e) => setF({ ...f, razorpayPlanId: e.target.value.trim() })} className={`${inputCls} sm:col-span-3`} /></>}
+      {f.billing === "recurring" && <p className="text-[11px] text-lavender sm:col-span-6">Create the plan with the same amount in Razorpay → Subscriptions → Plans, paste its id, and set RAZORPAY_SUBSCRIPTIONS=1. Until then this plan is sold as a prepaid period of the days above.</p>}
       <input placeholder="Short summary" value={f.summary} onChange={(e) => setF({ ...f, summary: e.target.value })} className={`${inputCls} sm:col-span-6`} />
       <textarea rows={3} placeholder="Benefits — one per line" value={f.benefits} onChange={(e) => setF({ ...f, benefits: e.target.value })} className={`${inputCls} sm:col-span-6`} />
       <div className="flex items-center gap-3 sm:col-span-6"><button disabled={pending} className="btn-gold px-4 py-1.5 text-xs">{plan ? "Update plan" : "Create plan"}</button><Msg m={msg} /></div>
@@ -194,4 +198,62 @@ export function TestimonialImport() {
       <Msg m={msg} />
     </div>
   );
+}
+
+/** Quiz editor. Format per question block (blank line between questions):
+ *  Q: question text
+ *  - wrong option
+ *  * correct option        */
+const quizToText = (qs: { q: string; options: string[]; answer: number }[]) => qs.map((x) => [`Q: ${x.q}`, ...x.options.map((o, i) => `${i === x.answer ? "*" : "-"} ${o}`)].join("\n")).join("\n\n");
+const textToQuiz = (t: string) => t.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean).map((b) => {
+  const lines = b.split("\n").map((l) => l.trim()).filter(Boolean);
+  const q = (lines.find((l) => /^q:/i.test(l)) ?? lines[0]).replace(/^q:\s*/i, "");
+  const opts = lines.filter((l) => /^[-*]\s/.test(l));
+  return { q, options: opts.map((o) => o.slice(2).trim()), answer: Math.max(0, opts.findIndex((o) => o.startsWith("*"))) };
+});
+
+export function QuizForm({ courseSlug, quiz }: { courseSlug: string; quiz?: { id: number; title: string; pass_percent: number; sort: number; questions: { q: string; options: string[]; answer: number }[] } }) {
+  const { run, pending, msg } = useRun();
+  const [f, setF] = useState({ title: quiz?.title ?? "", passPercent: String(quiz?.pass_percent ?? 70), sort: String(quiz?.sort ?? 0), text: quiz ? quizToText(quiz.questions) : "Q: \n- \n* \n- " });
+  return (
+    <form className="grid gap-2 sm:grid-cols-6" onSubmit={(e) => { e.preventDefault(); run({ action: "quiz", id: quiz?.id, courseSlug, title: f.title, passPercent: Number(f.passPercent), sort: Number(f.sort), questions: textToQuiz(f.text) }, quiz ? "Saved" : "Quiz added"); }}>
+      <input required placeholder="Quiz title" value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} className={`${inputCls} sm:col-span-4`} />
+      <input type="number" min="1" max="100" aria-label="Pass mark %" value={f.passPercent} onChange={(e) => setF({ ...f, passPercent: e.target.value })} className={inputCls} />
+      <input type="number" aria-label="Sort" value={f.sort} onChange={(e) => setF({ ...f, sort: e.target.value })} className={inputCls} />
+      <textarea rows={8} required value={f.text} onChange={(e) => setF({ ...f, text: e.target.value })} className={`${inputCls} font-mono sm:col-span-6`} aria-label="Questions" />
+      <p className="text-[11px] text-lavender sm:col-span-6">One block per question: “Q: question”, then options starting with “- ”; mark the correct one with “* ”. Leave a blank line between questions.</p>
+      <div className="flex items-center gap-3 sm:col-span-6"><button disabled={pending} className="btn-gold px-4 py-1.5 text-xs">{quiz ? "Save quiz" : "Add quiz"}</button><Msg m={msg} /></div>
+    </form>
+  );
+}
+
+export function AssignmentForm({ courseSlug, a }: { courseSlug: string; a?: { id: number; title: string; brief: string; sort: number } }) {
+  const { run, pending, msg } = useRun();
+  const [f, setF] = useState({ title: a?.title ?? "", brief: a?.brief ?? "", sort: String(a?.sort ?? 0) });
+  return (
+    <form className="grid gap-2 sm:grid-cols-6" onSubmit={(e) => { e.preventDefault(); run({ action: "assignment", id: a?.id, courseSlug, title: f.title, brief: f.brief, sort: Number(f.sort) }, a ? "Saved" : "Assignment added"); }}>
+      <input required placeholder="Assignment title" value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} className={`${inputCls} sm:col-span-5`} />
+      <input type="number" aria-label="Sort" value={f.sort} onChange={(e) => setF({ ...f, sort: e.target.value })} className={inputCls} />
+      <textarea rows={3} required placeholder="What the student should do" value={f.brief} onChange={(e) => setF({ ...f, brief: e.target.value })} className={`${inputCls} sm:col-span-6`} />
+      <div className="flex items-center gap-3 sm:col-span-6"><button disabled={pending} className="btn-gold px-4 py-1.5 text-xs">{a ? "Save" : "Add assignment"}</button><Msg m={msg} /></div>
+    </form>
+  );
+}
+
+export function SubmissionReview({ id }: { id: number }) {
+  const { run, pending, msg } = useRun();
+  const [fb, setFb] = useState("");
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <input placeholder="Feedback (optional)" value={fb} onChange={(e) => setFb(e.target.value)} className={`${inputCls} min-w-48 flex-1`} />
+      <button disabled={pending} onClick={() => run({ action: "submissionReview", id, status: "approved", feedback: fb }, "Approved")} className="btn-gold px-3 py-1.5 text-xs">Approve</button>
+      <button disabled={pending} onClick={() => run({ action: "submissionReview", id, status: "needs_changes", feedback: fb }, "Sent back")} className="rounded-lg border border-line px-3 py-1.5 text-xs">Needs changes</button>
+      <Msg m={msg} />
+    </div>
+  );
+}
+
+export function RunAction({ body, label, done }: { body: Record<string, unknown>; label: string; done: string }) {
+  const { run, pending, msg } = useRun();
+  return <span className="inline-flex items-center gap-3"><button disabled={pending} onClick={() => run(body, done)} className="btn-gold px-4 py-1.5 text-xs">{pending ? "Working…" : label}</button><Msg m={msg} /></span>;
 }

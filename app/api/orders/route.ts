@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { recordConsent } from "@/lib/server/consent";
 import { orderSchema, fieldErrors } from "@/lib/validation";
 import { applyCoupon, isIndia, priceCart, round2, shippingConfig } from "@/lib/server/commerce";
 import { db, newId, upsertCustomer } from "@/lib/server/db";
@@ -44,6 +45,7 @@ export async function POST(req: Request) {
   const id = newId("O");
   try {
     const customerId = await upsertCustomer(sql, { email: o.email, name: o.name, phone: o.phone, country });
+    await recordConsent(o.email, { marketingEmail: o.marketingEmail, marketingWhatsapp: o.marketingWhatsapp }, "order-form");
     const status = needsShippingQuote ? "awaiting_shipping_quote" : "pending_payment";
     await sql`insert into orders (id, customer_id, name, email, phone, shipping_address, items, subtotal, shipping, discount, coupon_code, total, currency, country, status, admin_notes)
       values (${id}, ${customerId}, ${o.name}, ${o.email}, ${o.phone}, ${o.address ? sql.json(o.address) : null}, ${sql.json(lines)}, ${subtotal}, ${shipping},
@@ -61,7 +63,7 @@ export async function POST(req: Request) {
     try {
       const rzp = await createRazorpayOrder(total, id, { entity: "order", id }, currency);
       await sql`update orders set razorpay_order_id = ${rzp.id} where id = ${id}`;
-      await recordPaymentIntent("order", id, rzp.id, total);
+      await recordPaymentIntent("order", id, rzp.id, total, currency, coupon.code);
       return NextResponse.json({ id, ...quote, status, payment: { provider: "razorpay", keyId: publicKeyId(), orderId: rzp.id, amount: rzp.amount, currency: rzp.currency } });
     } catch (e) {
       console.error("razorpay order failed", id, (e as Error).message);

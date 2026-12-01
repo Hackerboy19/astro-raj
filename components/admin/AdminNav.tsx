@@ -1,14 +1,14 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, CalendarCheck, CreditCard, Crown, FileText, Flame, GraduationCap, IndianRupee, Inbox, LayoutTemplate, LineChart, Package, Settings, ShieldCheck, ShoppingCart, Tag, Users, Quote } from "lucide-react";
+import { BarChart3, CalendarCheck, CreditCard, Crown, FileText, Flame, GraduationCap, IndianRupee, Inbox, LayoutTemplate, LineChart, Package, Settings, ShieldCheck, ShoppingCart, Tag, Users, Quote, TrendingUp, Megaphone } from "lucide-react";
 
 const ITEMS = [
   ["/admin", "Overview", BarChart3, null], ["/admin/bookings", "Consultations", CalendarCheck, "bookings"], ["/admin/rituals", "Pooja · Vastu · Diksha", Flame, "rituals"],
   ["/admin/reports", "Kundli reports", FileText, "reports"], ["/admin/orders", "Orders", ShoppingCart, "orders"], ["/admin/payments", "Payments & Refunds", CreditCard, "payments"],
   ["/admin/customers", "Customers (CRM)", Users, "customers"], ["/admin/enquiries", "Enquiries", Inbox, "enquiries"], ["/admin/memberships", "Memberships", Crown, "memberships"],
   ["/admin/academy", "Courses & students", GraduationCap, "academy"], ["/admin/inventory", "Products & Inventory", Package, "inventory"], ["/admin/pricing", "Pricing & currencies", IndianRupee, "pricing"],
-  ["/admin/coupons", "Coupons & referrals", Tag, "coupons"], ["/admin/content", "Website content", LayoutTemplate, "cms"], ["/admin/testimonials", "Testimonials", Quote, "cms"], ["/admin/analytics", "Analytics", LineChart, "analytics"],
+  ["/admin/coupons", "Coupons & referrals", Tag, "coupons"], ["/admin/content", "Website content", LayoutTemplate, "cms"], ["/admin/testimonials", "Testimonials", Quote, "cms"], ["/admin/revenue", "Revenue", TrendingUp, "analytics"], ["/admin/analytics", "Analytics", LineChart, "analytics"], ["/admin/marketing", "Marketing", Megaphone, "marketing"],
   ["/admin/staff", "Staff & permissions", ShieldCheck, "staff"], ["/admin/settings", "System", Settings, "settings"],
 ] as const;
 

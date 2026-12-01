@@ -11,7 +11,7 @@ export const emailEnabled = () => Boolean(process.env.RESEND_API_KEY && process.
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-function layout(title: string, rows: [string, string][], footer = "") {
+function layout(title: string, rows: [string, string][], footer = "", unsubscribeUrl?: string) {
   return `<!doctype html><html><body style="margin:0;background:#faf7f0;font-family:Arial,sans-serif;color:#38291f">
   <div style="max-width:560px;margin:0 auto;padding:32px 24px">
     <p style="letter-spacing:4px;color:#9c4f2d;font-size:11px;margin:0 0 8px">ASTRO RAJ · RISHIKESH</p>
@@ -21,6 +21,7 @@ function layout(title: string, rows: [string, string][], footer = "") {
     </table>
     <p style="color:#6f5f51;font-size:13px;line-height:1.6;margin-top:20px">${footer}</p>
     <p style="color:#6f5f51;font-size:12px;margin-top:24px">Questions? WhatsApp ${esc(site.phone)} · ${esc(site.email)}</p>
+    ${unsubscribeUrl ? `<p style="color:#6f5f51;font-size:11px;margin-top:12px">You receive this because you opted in to updates from Astro Raj. <a href="${unsubscribeUrl}" style="color:#9c4f2d">Unsubscribe</a> at any time.</p>` : ""}
   </div></body></html>`;
 }
 
@@ -47,3 +48,13 @@ export async function notify(kind: "booking" | "service" | "order" | "enquiry", 
   const results = await Promise.all(jobs);
   return results.some(Boolean);
 }
+
+/**
+ * One email to one customer (reminders, follow-ups, quotes). `footerHtml` is trusted markup built by our own code.
+ * Marketing emails must pass an unsubscribe URL; transactional service messages (reminders for something the
+ * customer booked) may omit it.
+ */
+export async function sendCustomerEmail(to: string, subject: string, title: string, rows: [string, string][], footerHtml = "", unsubscribeUrl?: string) {
+  return send(to, subject, layout(title, rows, footerHtml, unsubscribeUrl));
+}
+export const escapeHtml = esc;
